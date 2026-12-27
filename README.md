@@ -55,6 +55,14 @@ cd src && <model project>/tools/venv/bin/python cow.py <model project> && python
 
 `src/volume.py`, `bones.py`, `parts.py`, `pack.py` and `models/` made the simpler shapes of the first version. The page no longer uses them. They stay because the [making-of page](making-of.html) describes them.
 
+## Licence
+
+Copy it, change it, publish your own version, also commercially.
+
+- **Code, texts, translations and drawings:** [MIT](LICENSE). Keep the licence file.
+- **The 3D cow** (`assets/cow.js`, `src/data.json` and pictures of it): [CC BY 4.0](assets/cow-LICENSE.txt), because it is built from other people's scans. Keep the credits listed under [Cow model](#cow-model), on the page or next to it.
+- **three.js and the Sofia Sans font** keep their own licences, linked below.
+
 ## Sources and credits
 
 - Steak sections: [Texas A&M Meat Science](https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/)
