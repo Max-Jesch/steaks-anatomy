@@ -282,8 +282,7 @@ const ZNS={de:BACK.de.map(b=>['de-'+b[0].toLowerCase(),b[1],b[2]]),us:[['chuck-e
 const zoneIn=(k,s)=>ZNS[k].find(z=>s<z[2])||ZNS[k][ZNS[k].length-1], zone=s=>zoneIn(S.sys,s), onBack=()=>ZNS[S.sys].some(z=>z[0]===S.cut);
 const PM={long:s=>s<5.5?'long_chuck':s<12.5?'long_rib':'long_loin',spin:s=>s<5.5?'spin_chuck':'spin_rib',comp:s=>s<5.5?'comp_chuck':'comp_rib',mult:s=>s<5.5?'mult_chuck':s<12.5?'mult_rib':'mult_loin',ilio:s=>s<5.5?'ilio_chuck':s<12.5?'ilio_rib':'ilio_loin',psoas:()=>'psoas',glut:()=>'sirloin'};
 let dirty=true;const wake=()=>{dirty=true};
-const grow=()=>$('#app').classList.toggle('big',!back());
-function targets(){if(!sliding)grow();const c=byId[S.cut],sel=new Set(c.p.map(p=>p==='glut'?'sirloin':p));const only=S.mus&&onBack()?PM[S.mus](S.s):null;
+function targets(){const c=byId[S.cut],sel=new Set(c.p.map(p=>p==='glut'?'sirloin':p));const only=S.mus&&onBack()?PM[S.mus](S.s):null;
   for(const k in parts){const p=parts[k];let to=S.view==='hide'||S.view==='organs'?0:S.view==='all'?(k==='cover'?+S.cover:1):sel.has(k)?(only&&only!==k?.0:1):0;if(S.cut==='porterhouse'&&k==='sirloin'&&!only&&S.view==='cut')to=0;
     p.to=to;const rg=c.rg&&S.view==='cut'&&sel.has(k)?[Xs(c.rg[1]),Xs(c.rg[0])]:[-9,9];p.u.uRg.value.set(...rg);p.xr.forEach(x=>x.visible=(S.view==='cut'||S.view==='hide')&&k!=='neck'&&k!=='cheek'&&sel.has(k)&&(!only||only===k)&&!(c.id==='porterhouse'&&k==='sirloin'));
     p.vis=S.view==='hide'?sel.has(k):S.view==='organs'?false:!p.loose||S.view==='all'&&(k!=='cover'||S.cover);const b=onBack()&&S.view==='cut'&&sel.has(k);p.u.uBandOn.value=b?1:0;p.u.uBand.value=Xs(S.s)}
@@ -296,20 +295,25 @@ const LIFT=small.matches?.29:.34;
 const HULL=(()=>{const o=[],best=[];for(let i=0;i<96;i++){const y=1-(i+.5)/48,q=Math.sqrt(1-y*y),f=i*2.39996;best.push([q*Math.cos(f),y,q*Math.sin(f),-9,null])}
   outer.forEach(m=>{const a=m.geometry.attributes.position,z=m.scale.z,n=Math.max(1,a.count/110|0);for(let i=0;i<a.count;i+=1){const p=[a.getX(i),a.getY(i),a.getZ(i)*z];if(i%n===0)o.push(p);if(i%3===0||a.count<900)for(const b of best){const d=p[0]*b[0]+p[1]*b[1]+p[2]*b[2];if(d>b[3]){b[3]=d;b[4]=p}}}});return o.concat(best.map(b=>b[4]))})();
 // the closest camera, and the shift on screen, at which the whole animal is in view without running under the buttons
-function fit(az,el){const w=stage.clientWidth,h=stage.clientHeight,f=h/2/Math.tan(Math.PI/12),a=az*Math.PI/180,e=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ty=back()?.12:-.04,B=stage.getBoundingClientRect(),m=small.matches?7:12,e0=small.matches?7:clamp(w*.035,12,34);
+function fit(az,el,v){const w=stage.clientWidth,h=stage.clientHeight,f=h/2/Math.tan(Math.PI/12),a=az*Math.PI/180,e=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ty=back()?.12:-.04,B=stage.getBoundingClientRect(),m=small.matches?7:12,e0=small.matches?7:clamp(w*.035,12,34);
   const P=HULL.slice();if(back())for(const s of [5,9,13,18.8])for(const x of [-.13,.13])for(const y of [-.1,.1])P.push([Xs(s)+x,Y0(s)+LIFT+y,0]);
   const Q=P.map(p=>{const x=p[0]-.02,y=p[1]-ty,z=p[2];return[x*ca-z*sa,y*ce-(x*sa+z*ca)*se,y*se+(x*sa+z*ca)*ce]});
-  const box=[...document.querySelectorAll('.tools>*,.lang>*')].filter(b=>b.offsetWidth).map(b=>{const r=b.getBoundingClientRect();return[r.left-B.left-m,r.top-B.top-m,r.right-B.left+m,r.bottom-B.top+m]}).filter(b=>b[3]>0&&b[1]<h), list=small.matches?0:$('#picker').getBoundingClientRect().right-B.left, l=list+e0,n=16;
+  const box=[...document.querySelectorAll('.tools>*,.lang>*')].filter(b=>b.offsetWidth).map(b=>{const r=b.getBoundingClientRect();return[r.left-B.left-m,r.top-B.top-m,r.right-B.left+m,r.bottom-B.top+m]}).filter(b=>b[3]>0&&b[1]<v), list=small.matches?0:$('#picker').getBoundingClientRect().right-B.left, l=list+e0,n=16;
   const at=d=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const q=Q.map(p=>{const k=f/(d-p[2]),x=w/2+p[0]*k,y=h/2-p[1]*k;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);return[x,y]});
-    const ax=l-x0,bx=w-e0-x1,ay=e0-y0,by=h-e0-y1;if(ax>bx||ay>by)return null;let r=null,c=1e9;
+    const ax=l-x0,bx=w-e0-x1,ay=e0-y0+(small.matches&&S.view==='cut'&&!back()?18:0),by=v-e0-y1;if(ax>bx||ay>by)return null;let r=null,c=1e9;
     for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const ox=lerp(ax,bx,i/n),oy=lerp(ay,by,j/n),k=Math.hypot(ox-(ax+bx)/2,oy-(ay+by)/2);if(k<c&&!box.some(b=>q.some(p=>p[0]+ox>b[0]&&p[0]+ox<b[2]&&p[1]+oy>b[1]&&p[1]+oy<b[3]))){c=k;r=[d,ox,oy]}}return r};
   let lo=1.5,hi=12,r=at(hi)||[hi,0,0];for(let i=0;i<13;i++){const d=(lo+hi)/2,q=at(d);if(q){r=q;hi=d}else lo=d}return r}
 const back=()=>onBack()&&S.view==='cut';
-function flyTo(v){let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];[T.d,T.ox,T.oy]=fit(v[0],v[1]);T.t.set(.02,back()?.12:-.04,0);wake()}
+// phone: the picture opens large. Scrolling hides its lower edge, down to a height that leaves room for the steak and the slider, and the animal shrinks along with it, so it is always in view as a whole
+let big=[3,0,0],low=big,hid=0,kp=0;const least=()=>back()?.6:.74, mix=k=>[1/lerp(1/big[0],1/low[0],k),lerp(big[1],low[1],k),lerp(big[2],low[2],k)];
+function pin(set){const h=stage.clientHeight,max=small.matches?h*(1-least()):0,c=max?clamp(stage.getBoundingClientRect().bottom-$('#tray').getBoundingClientRect().top,0,max):0,k=max?c/max:0;if(c!==hid){hid=c;stage.style.setProperty('--hid',c.toFixed(1)+'px');wake()}
+  if(!set&&k!==kp){const a=mix(kp),b=mix(k);for(const o of [C,T]){o.d=clamp(1/Math.max(.05,1/o.d+1/b[0]-1/a[0]),.7,12);o.ox+=b[1]-a[1];o.oy+=b[2]-a[2]}}kp=k}
+addEventListener('scroll',()=>pin(),{passive:true});
+function flyTo(v){let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];const h=stage.clientHeight;big=fit(v[0],v[1],small.matches?$('.tools').offsetTop:h);low=small.matches?fit(v[0],v[1],h*least()):big;pin(true);[T.d,T.ox,T.oy]=mix(kp);T.t.set(.02,back()?.12:-.04,0);wake()}
 function goView(){touched=false;if(S.view==='cut')flyTo(small.matches&&back()?[30,15]:byId[S.cut].v); // flatter on a phone, where height is scarce
   else flyTo([32,14])}
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;wake()};
-let touched=false;new ResizeObserver(()=>{size();if(!touched)goView()}).observe(stage);
+let touched=false;new ResizeObserver(()=>{size();touched?pin():goView()}).observe(stage);
 const ptr=new Map();let moved=0,pinch=0;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cv.classList.add('drag')});
 cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){hover(e);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)touched=true;
@@ -342,8 +346,8 @@ function overlay(){const g=S.org&&ORGANS[S.org];place(tOrg,g?proj(S.at.x,S.at.y,
   }else{place(tA,null);place(tB,null);
     if(S.view==='all'||S.view==='organs'){place(tCut,null);ln.style.display='none';return}
     const bs=anchor(parts[c.p[0]]),a=proj(bs.x,bs.y,bs.z*near);tCut.hidden=false;if(tCut.firstChild.textContent!==c.n)tCut.firstChild.textContent=c.n;
-    // the name stays inside the picture and clear of the buttons beside it
-    const hw=tCut.firstChild.offsetWidth/2+6,sg=$('#view'),b=[a[0],Math.max(a[1]-stage.clientHeight*.27,small.matches?22:44)],R0=small.matches&&b[1]-16<sg.offsetTop+sg.offsetHeight+$('.tools').offsetTop?sg.offsetLeft+$('.tools').offsetLeft:stage.clientWidth;b[0]=clamp(b[0],hw,R0-hw);
+    // the name stays inside the picture
+    const hw=tCut.firstChild.offsetWidth/2+6,b=[a[0],Math.max(a[1]-(stage.clientHeight-hid)*.27,small.matches?22:44)];b[0]=clamp(b[0],hw,stage.clientWidth-hw);
     place(tCut,b);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+14)}}
 // ---------- frame loop, draws only when something changed
 let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt)/1000,.05);lt=t;if(document.hidden)return;
@@ -407,7 +411,7 @@ $('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   choose(onBack()?zoneIn(to,S.s)[0]:to==='us'?c.us[0]:c.eu.g[0]||'de-hochrippe',false,false);if(v!=='cut'){S.view=v;targets();panel(false)}});
 $('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go,bk=onBack()&&zoneIn(byId[id].sys,S.s)[0]===id;choose(id,!bk);(bk?$('#s'):$('#name')).focus({preventScroll:true});if(!bk)toTop()});
 // phone: after picking a cut further down the page, bring its name up under the pinned strip
-function toTop(){if(!small.matches)return;const d=$('#tray').getBoundingClientRect().top-stage.getBoundingClientRect().bottom;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
+function toTop(){if(!small.matches)return;const e=stage.getBoundingClientRect(),y=e.bottom-e.height*(1-least());if(onBack()&&$('#ruler').getBoundingClientRect().bottom>y+60)return;const d=$('#tray').getBoundingClientRect().top-y;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
 $('#cuts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){choose(b.dataset.c);toTop()}});
 $('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType!=='touch'&&S.view!=='hide'){S.hov=b?b.dataset.c:null;wake()}});$('#cuts').addEventListener('pointerleave',()=>{S.hov=null;wake()});
 // dragging: from the handle at once, from anywhere else on the slider or the country bars as soon as the finger moves sideways. A tap on the slider jumps there
@@ -417,12 +421,10 @@ $('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button')
   ru.addEventListener('pointerdown',e=>{if(d||e.button)return;ate=false;const knob=e.target===$('#knob'),row=!!e.target.closest('.land'),k=$('#knob').getBoundingClientRect(),dx=e.clientX-(k.left+k.width/2);d={id:e.pointerId,x:e.clientX,off:Math.abs(dx)<28?dx:0,row,on:false}; // near the handle or its line, the handle keeps its place under the finger
     if(knob||!row&&e.pointerType==='mouse'){start();if(!knob){d.off=0;go(e.clientX)}if(e.pointerType==='mouse'){e.preventDefault();sl.focus({preventScroll:true})}}});
   ru.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!d.on){if(Math.abs(e.clientX-d.x)<5)return;start()}ate=true;go(e.clientX-d.off)});
-  const end=e=>{if(!d||e.pointerId!==d.id)return;if(!d.on&&!d.row&&e.type==='pointerup')go(e.clientX);d=null;ru.classList.remove('drag');calmDown()};
+  const end=e=>{if(!d||e.pointerId!==d.id)return;if(!d.on&&!d.row&&e.type==='pointerup')go(e.clientX);d=null;ru.classList.remove('drag')};
   ru.addEventListener('pointerup',end);ru.addEventListener('pointercancel',end);
   ru.addEventListener('click',e=>{if(ate){ate=false;e.stopPropagation();e.preventDefault()}},true)}
 $('#s').addEventListener('input',e=>{sliding=1;S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut,vw=S.view!=='cut';if(ch||vw){S.cut=z;S.mus=null;S.view='cut';if(z==='t-bone'||z==='porterhouse')setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();if(vw)goView();panel(ch)});
-// from another view the picture shrinks to its steak size, but only after the finger lets go, and the slider stays where it is
-const calmDown=()=>{const y=$('#ruler').getBoundingClientRect().top;grow();const d=$('#ruler').getBoundingClientRect().top-y;if(d)scrollBy(0,d)};$('#s').addEventListener('change',calmDown);
 $('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)muscle(b.dataset.m)});
 function muscle(k){S.mus=S.mus===k?null:k;setFace();targets();panel(false)}
 $('#face').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),x=fcx+((e.clientX-r.left)/r.width-.5)*WW,y=fcy+(.5-(e.clientY-r.top)/r.height)*WH,k=NM.find(k=>cur[k]&&inside(cur[k],x,y));if(k)muscle(k);else if(S.mus)muscle(S.mus)});

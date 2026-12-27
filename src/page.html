@@ -67,7 +67,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .de b{font-weight:600;color:var(--ink)}
 html:not([lang=en]) .onback .de{min-height:2.9em}
 .steak{display:flex;flex-direction:column;gap:10px}
-.more{display:contents}
 .face{position:relative;width:100%;aspect-ratio:4/3;max-height:max(150px,calc(100vh - 380px));max-height:max(150px,calc(100svh - 380px));border-radius:8px;background:var(--room);overflow:hidden}
 .face canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .face svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -96,7 +95,7 @@ input:focus-visible~.grab b{outline:2px solid var(--stamp);outline-offset:2px}
 @media (pointer:coarse){.ruler{--h:44px}.grab b{width:30px;height:38px;margin:-19px 0 0 -15px;border-radius:8px}.grab b:after{inset:11px 11px}}
 .ruler input{margin-left:var(--g);width:calc(100% - var(--g));margin-bottom:2px}
 .land{display:flex;align-items:center;font-size:12.5px;line-height:21px}
-.land>span{flex:none;width:var(--g);color:var(--mute)}
+.land>span{white-space:nowrap;flex:none;width:var(--g);color:var(--mute)}
 .zs{position:relative;flex:1;height:21px;margin:0 5px}
 .zs>*{position:absolute;top:0;height:21px;padding:0 0 0 6px;border-radius:3px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--mute);font-style:normal;white-space:nowrap;overflow:hidden;text-shadow:0 0 3px var(--tray),0 0 3px var(--tray)}
 .zs .nar{padding:0;text-align:center;font-size:12px;letter-spacing:-.015em}
@@ -159,28 +158,24 @@ details a{color:var(--stamp)}
   .cuts section,.cuts ul{display:contents}.cuts h2{display:none}
   .cuts li{flex:none}
   .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:5px 12px;white-space:nowrap}
-  .stage{position:sticky;top:calc(var(--safe) + var(--strip));z-index:1;height:clamp(168px,30vh,340px);height:clamp(168px,30svh,340px);border-bottom:1px solid var(--line)}
-  .big .stage{height:clamp(224px,42vh,560px);height:clamp(224px,42svh,560px)}
-  .tools{inset:8px max(8px,env(safe-area-inset-right,0px)) 8px auto;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;pointer-events:none}.tools>*{pointer-events:auto}
-  .tools .seg{order:-1;flex-direction:column}.tools .seg button{padding:6px 10px;font-size:13px}.tools .seg button+button{border-left:0;border-top:1px solid var(--line)}
-  .tools .chip{font-size:13px;padding:6px 10px}
-  .tag.org{left:8px;right:8px;top:auto;bottom:8px}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
-  .tray{border-left:0;overflow:visible;min-height:100vh;min-height:100svh;padding:14px var(--pr) 0 var(--pl);gap:16px}
+  .stage{position:sticky;top:calc(var(--safe) + var(--strip));z-index:1;height:clamp(270px,50vh,600px);height:clamp(270px,50svh,600px);clip-path:inset(0 0 var(--hid,0px) 0)}
+  .stage:after{content:"";position:absolute;left:0;right:0;bottom:var(--hid,0px);height:1px;background:var(--line)}
+  /* the view buttons belong to the large picture; the steak slides over them */
+  .tools{left:8px;right:max(8px,env(safe-area-inset-right,0px));bottom:8px;justify-content:center;gap:6px}.tools .seg button{padding:6px 11px;font-size:13px;white-space:nowrap}.tools .chip{font-size:13px;padding:6px 10px}
+  .tag.org{left:8px;right:8px;top:auto;bottom:max(48px,calc(8px + var(--hid,0px)))}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
+  .tray{border-left:0;overflow:visible;min-height:100vh;min-height:100svh;padding:14px var(--pr) 34px var(--pl);gap:16px}
   .name{font-size:42px}.de{font-size:14px}
   .tray.onback{padding-top:9px;gap:9px}
   .onback header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}html[lang] .onback .de{margin:0;min-height:4.05em;align-content:center;font-size:13px;line-height:1.35}
   .steak{gap:8px}.knife{gap:3px}.face{aspect-ratio:auto;height:clamp(150px,calc(70vh - 250px),calc(75vw - 24px));height:clamp(150px,calc(70svh - 250px),calc(75vw - 24px));max-height:none}
   #partsec{margin-top:8px}
-  /* only from here on does the page slide over the animal */
-  .more{display:flex;flex-direction:column;gap:20px;position:relative;z-index:2;background:var(--tray);margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));padding:18px var(--pr) 34px var(--pl);border-top:1px solid var(--line)}
 }
 @media (max-width:860px) and (min-width:600px) and (min-height:521px){
-  .stage{height:clamp(200px,36vh,460px);height:clamp(200px,36svh,460px)}
   .steak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;align-items:center}.face{height:auto;aspect-ratio:4/3}.steak .row{align-self:start}
 }
 @media (max-width:560px){.lang button i{display:none}.lang button b{display:inline}}
 </style>
-<div class="app" id="app">
+<div class="app">
   <header class="top">
     <div class="brand"><h1>{{NAME}}</h1><p>{{intro}}</p></div>
     <div class="lang"><select id="lang" aria-label="{{language}}">{{LANGS}}</select><button type="button" id="langhint" hidden></button></div>
@@ -216,7 +211,6 @@ details a{color:var(--stamp)}
     </section>
     <section id="partsec"><h3 class="h">{{slice}}</h3><ul class="parts" id="parts"></ul></section>
     <dl id="facts"></dl>
-    <div class="more">
     <section class="eu" id="eu"></section>
     <section class="rank" id="rank"></section>
     <details><summary>{{acc}}</summary>
@@ -227,7 +221,6 @@ details a{color:var(--stamp)}
       <p>{{sources}}: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">{{s_steak}}</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">{{s_usda}}</a>, <a href="https://meat.tamu.edu/?p=4435">{{s_rank}}</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">{{s_ama}}</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">{{s_dlg}}</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">{{s_at}}</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">{{s_fr}}</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">{{s_uk}}</a>, <a href="https://www.usa-beef.org/wp-content/uploads/2020/07/1063.GU%C3%8DA_beef-cuts_espa%C3%B1ol_09oct13.pdf">{{s_es}}</a>, <a href="https://faghta-giagias.blogspot.com/2012/03/blog-post_15.html">{{s_gr}}</a>.</p>
       <p>{{scans}}: {{s_scans}} <a href="https://github.com/Max-Jesch/steaks-anatomy#cow-model">{{s_all}}</a>.</p>
     </details>
-    </div>
   </aside>
 </div>
 <script src="{{ROOT}}assets/three.min.js"></script>
