@@ -14,6 +14,7 @@ Also in [German](https://max-jesch.github.io/steaks-anatomy/de/), [Greek](https:
 - See on one ruler where the US, Germany, Austria, France and Britain cut the same back, and what your slice is called in each.
 - Switch between boneless and bone-in, and between the cut alone, all muscles, the organs and the live cow.
 - Point at any muscle or organ to see its name.
+- Zoom in on any spot with two fingers or the mouse wheel. Move the cow with two fingers, the right mouse button or Shift.
 - Every cut shows where it is, what the muscle does, how it looks on the plate, how to cook it, its names in Germany, Austria, France, Italy, Spain, Greece and Britain where a reliable one was found, and its tenderness where it was measured.
 
 ## How accurate is it?

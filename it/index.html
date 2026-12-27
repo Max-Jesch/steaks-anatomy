@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stage{grid-area:1/1;position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 55% 48%,var(--room2),var(--room))}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
 #gl.drag{cursor:grabbing}
-.brand{grid-area:1/1;place-self:start;z-index:1;margin:20px 0 0 max(20px,env(safe-area-inset-left,0px));pointer-events:none}
+.brand{grid-area:1/1;place-self:start;z-index:2;margin:20px 0 0 max(20px,env(safe-area-inset-left,0px));pointer-events:none}
 .brand h1{margin:0;font:800 34px/.9 var(--display);letter-spacing:.01em}
 .brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:min(30ch,24vw);line-height:1.3}
 .lang{grid-area:1/1;place-self:start end;margin:18px 20px 0 0;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;z-index:1}
@@ -74,6 +74,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuts button:hover{background:color-mix(in srgb,var(--stamp) 12%,transparent)}
 .cuts button[aria-pressed=true]{background:var(--stamp);color:var(--tray);font-weight:600}
 .tools{position:absolute;right:20px;bottom:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* how to zoom and move with a mouse, until it has been done once */
+.tip{display:none;position:absolute;right:20px;bottom:66px;max-width:calc(100% - 230px);margin:0;text-align:right;color:var(--mute);font-size:13px;line-height:1.3;pointer-events:none}
+@media (min-width:861px) and (min-height:521px) and (hover:hover) and (pointer:fine){.tip{display:block}}
+/* close up, the cow runs behind the cut list, so the list gets a backdrop */
+@media (min-width:861px),(max-height:520px) and (min-width:561px){.picker:before{content:"";position:absolute;z-index:-1;inset:-106px -70px -20px -20px;background:linear-gradient(90deg,var(--room) 60%,transparent);opacity:0;transition:opacity .25s}.close .picker:before{opacity:.92}}
 .seg{display:flex;background:var(--tray);border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .seg button{padding:7px 13px;font-size:14px;font-weight:500;color:var(--mute)}
 .seg button+button{border-left:1px solid var(--line)}
@@ -218,9 +223,10 @@ details a{color:var(--stamp)}
     <nav class="cuts" id="cuts" aria-label="Tagli"></nav>
   </div>
   <main class="stage" id="stage">
-    <canvas id="gl" tabindex="0" aria-label="Mucca in 3D. Trascina per girarla, scorri o pizzica per ingrandire, clicca su un muscolo per vedere il suo taglio."></canvas>
+    <canvas id="gl" tabindex="0" aria-label="Mucca in 3D. Trascina per girarla, scorri o pizzica per ingrandire, trascina con il tasto destro o con due dita per spostarla, clicca su un muscolo per vedere il suo taglio."></canvas>
     <svg id="lead" aria-hidden="true"><line id="leadl" x1="0" y1="0" x2="0" y2="0"/></svg>
     <div id="tags"></div>
+    <p class="tip" id="tip">Rotella per ingrandire. Trascina con Maiusc o il tasto destro per spostare.</p>
     <div class="tools">
       <button type="button" class="chip" id="cover" aria-pressed="false" hidden>Muscoli sottili di copertura</button>
       <div class="seg" role="group" aria-label="Vista" id="view">
@@ -849,30 +855,63 @@ const HULL=(()=>{const o=[],best=[];for(let i=0;i<96;i++){const y=1-(i+.5)/48,q=
 function fit(az,el,v){const w=stage.clientWidth,h=stage.clientHeight,f=h/2/Math.tan(Math.PI/12),a=az*Math.PI/180,e=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ty=back()?.12:-.04,B=stage.getBoundingClientRect(),m=small.matches?7:12,e0=small.matches?7:clamp(w*.035,12,34);
   const P=HULL.slice();if(back())for(const s of [5,9,13,18.8])for(const x of [-.13,.13])for(const y of [-.1,.1])P.push([Xs(s)+x,Y0(s)+LIFT+y,0]);
   const Q=P.map(p=>{const x=p[0]-.02,y=p[1]-ty,z=p[2];return[x*ca-z*sa,y*ce-(x*sa+z*ca)*se,y*se+(x*sa+z*ca)*ce]});
-  const box=[...document.querySelectorAll('.tools>*,.lang>*')].filter(b=>b.offsetWidth).map(b=>{const r=b.getBoundingClientRect();return[r.left-B.left-m,r.top-B.top-m,r.right-B.left+m,r.bottom-B.top+m]}).filter(b=>b[3]>0&&b[1]<v), list=small.matches?0:$('#picker').getBoundingClientRect().right-B.left, l=list+e0,n=16;
+  const box=[...document.querySelectorAll('.tools>*,.lang>*,.tip')].filter(b=>b.offsetWidth).map(b=>{const r=b.getBoundingClientRect();return[r.left-B.left-m,r.top-B.top-m,r.right-B.left+m,r.bottom-B.top+m]}).filter(b=>b[3]>0&&b[1]<v), list=small.matches?0:$('#picker').getBoundingClientRect().right-B.left, l=list+e0,n=16;
   const at=d=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const q=Q.map(p=>{const k=f/(d-p[2]),x=w/2+p[0]*k,y=h/2-p[1]*k;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);return[x,y]});
     const ax=l-x0,bx=w-e0-x1,ay=e0-y0+(small.matches&&S.view==='cut'&&!back()?18:0),by=v-e0-y1;if(ax>bx||ay>by)return null;let r=null,c=1e9;
     for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const ox=lerp(ax,bx,i/n),oy=lerp(ay,by,j/n),k=Math.hypot(ox-(ax+bx)/2,oy-(ay+by)/2);if(k<c&&!box.some(b=>q.some(p=>p[0]+ox>b[0]&&p[0]+ox<b[2]&&p[1]+oy>b[1]&&p[1]+oy<b[3]))){c=k;r=[d,ox,oy]}}return r};
   let lo=1.5,hi=12,r=at(hi)||[hi,0,0];for(let i=0;i<13;i++){const d=(lo+hi)/2,q=at(d);if(q){r=q;hi=d}else lo=d}return r}
 const back=()=>onBack()&&S.view==='cut';
 // phone: the picture opens large. Scrolling hides its lower edge, down to a height that leaves room for the steak and the slider, and the animal shrinks along with it, so it is always in view as a whole
-let big=[3,0,0],low=big,hid=0,kp=0;const least=()=>back()?.6:.74, mix=k=>[1/lerp(1/big[0],1/low[0],k),lerp(big[1],low[1],k),lerp(big[2],low[2],k)];
+const NEAR=.42;let pace=6.5,big=[3,0,0],low=big,hid=0,kp=0;const least=()=>back()?.6:.74, mix=k=>[1/lerp(1/big[0],1/low[0],k),lerp(big[1],low[1],k),lerp(big[2],low[2],k)];
 function pin(set){const h=stage.clientHeight,max=small.matches?h*(1-least()):0,c=max?clamp(stage.getBoundingClientRect().bottom-$('#tray').getBoundingClientRect().top,0,max):0,k=max?c/max:0;if(c!==hid){hid=c;stage.style.setProperty('--hid',c.toFixed(1)+'px');wake()}
-  if(!set&&k!==kp){const a=mix(kp),b=mix(k);for(const o of [C,T]){o.d=clamp(1/Math.max(.05,1/o.d+1/b[0]-1/a[0]),.7,12);o.ox+=b[1]-a[1];o.oy+=b[2]-a[2]}}kp=k}
+  if(!set&&k!==kp){const a=mix(kp),b=mix(k);for(const o of [C,T]){o.d=clamp(1/Math.max(.05,1/o.d+1/b[0]-1/a[0]),NEAR,12);o.ox+=b[1]-a[1];o.oy+=b[2]-a[2]}}kp=k}
 addEventListener('scroll',()=>pin(),{passive:true});
-function flyTo(v){let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];const h=stage.clientHeight;big=fit(v[0],v[1],small.matches?$('.tools').offsetTop:h);low=small.matches?fit(v[0],v[1],h*least()):big;pin(true);[T.d,T.ox,T.oy]=mix(kp);T.t.set(.02,back()?.12:-.04,0);wake()}
+function flyTo(v){pace=6.5;let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];const h=stage.clientHeight;big=fit(v[0],v[1],small.matches?$('.tools').offsetTop:h);low=small.matches?fit(v[0],v[1],h*least()):big;pin(true);[T.d,T.ox,T.oy]=mix(kp);T.t.set(.02,back()?.12:-.04,0);wake()}
 function goView(){touched=false;if(S.view==='cut')flyTo(small.matches&&back()?[30,15]:byId[S.cut].v); // flatter on a phone, where height is scarce
   else flyTo([32,14])}
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;wake()};
 let touched=false;new ResizeObserver(()=>{size();touched?pin():goView()}).observe(stage);
-const ptr=new Map();let moved=0,pinch=0;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cv.classList.add('drag')});
+// ---------- moving the view
+// C.t is the point the camera looks at and turns around, C.d the distance to it. Zooming moves the camera along the line through the pointer, so what is under the pointer stays there
+const RAD=Math.PI/180,axes=o=>{const a=o.az*RAD,e=o.el*RAD,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);return{r:[ca,0,-sa],u:[-se*sa,ce,-se*ca],f:[ce*sa,se,ce*ca]}};
+const dot=(a,x,y,z)=>a[0]*x+a[1]*y+a[2]*z, slide=(v,a,s)=>{v.x+=a[0]*s;v.y+=a[1]*s;v.z+=a[2]*s}, px=()=>2*Math.tan(Math.PI/12)/stage.clientHeight, ramp=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}, zoomed=()=>mix(kp)[0]/T.d;
+// how far the surface at a place on the screen lies in front of C.t
+function surface(x,y){const r=cv.getBoundingClientRect();mp.set((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2);rc.setFromCamera(mp,cam);const h=S.view==='organs'&&rc.intersectObjects(pickO.filter(m=>m.visible),false)[0]||rc.intersectObjects(outer,false)[0];return h?dot(axes(C).f,h.point.x-C.t.x,h.point.y-C.t.y,h.point.z-C.t.z):null}
+// moves C.t along the line of sight. The camera stays where it is, so nothing changes on screen
+function depth(s){for(const o of [C,T]){const q=Math.min(s,o.d-.1);slide(o.t,axes(o).f,q);o.d-=q}}
+const middle=()=>{const f=axes(C).f;return Math.abs(f[2])>.3?clamp(-C.t.z/f[2],-1,1):0}; // the middle plane of the animal
+const grip=(x,y)=>{const s=surface(x,y);depth(s===null?middle():s)};
+// C.t stays inside the outline of the animal, or a smaller copy of it, so the cow cannot get lost
+function hold(g){const a=axes(T),hy=back()?.12:-.04;for(const k of ['r','u','f']){let lo=0,hi=0;for(const p of HULL){const s=dot(a[k],p[0]-.02,p[1]-hy,p[2]);if(s<lo)lo=s;if(s>hi)hi=s}const s=dot(a[k],T.t.x-.02,T.t.y-hy,T.t.z);slide(T.t,a[k],clamp(s,lo*g,hi*g)-s)}}
+const viewed=()=>{touched=true;$('#tip').hidden=true;wake()};
+function pan(dx,dy){const a=axes(T),s=T.d*px();slide(T.t,a.r,-dx*s);slide(T.t,a.u,dy*s);hold(1);viewed()}
+// out: how much this is meant as zooming out, which brings the whole animal back to the middle
+function zoom(q,x,y,out=q>1?1:0){const r=cv.getBoundingClientRect(),a=axes(T),d=clamp(T.d*q,NEAR,Math.max(NEAR,mix(kp)[0]*1.35)),s=(T.d-d)*px();
+  slide(T.t,a.r,(x-r.left-r.width/2-T.ox)*s);slide(T.t,a.u,-(y-r.top-r.height/2-T.oy)*s);T.d=d;hold(lerp(1,clamp((zoomed()-1)/1.2,0,1),out));viewed()}
+const mid=()=>{const r=cv.getBoundingClientRect();return[r.left+r.width/2+T.ox,r.top+r.height/2+T.oy]};
+// turning: around the middle of the animal, and when close up around a point nearer to the surface in view. The camera stays outside the body
+function aim(){const m=middle(),s=surface(...mid());depth(s===null?m:lerp(m,s,.5*ramp(1.2,2.5,zoomed())))}
+function turn(x,y){T.az+=x;T.el=clamp(T.el+y,-60,85);const f=axes(T).f;for(let i=0;i<60;i++){const X=T.t.x+f[0]*T.d,Y=T.t.y+f[1]*T.d-.05,Z=T.t.z+f[2]*T.d;if(Math.abs(X)>.95||Y*Y/.4+Z*Z/.32>1)break;T.d+=.02}wake()}
+const ptr=new Map();let moved=0,mode='',two=null;
+const pair=()=>{const[a,b]=[...ptr.values()];return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,q:Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))}};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.classList.add('drag');
+  if(ptr.size===1){moved=0;mode=e.button||e.shiftKey||e.ctrlKey?'pan':'tap';if(mode==='pan')grip(e.clientX,e.clientY)}
+  else{moved=99;mode=ptr.size===2?'two':'';if(mode){two=pair();two.q0=two.q;grip(two.x,two.y)}}});
 cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){hover(e);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)touched=true;
-  if(ptr.size===2){const[a,b]=[...ptr.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)T.d=clamp(T.d*pinch/q,.7,12);pinch=q}else{T.az-=dx*.32;T.el=clamp(T.el+dy*.28,-60,85)}wake()});
-const up=e=>{const had=ptr.delete(e.pointerId);pinch=0;if(!ptr.size)cv.classList.remove('drag');if(had&&moved<7&&e.type==='pointerup'){const h=ray(e);if(S.view==='organs'){S.org=h&&h.o!==S.org?h.o:null;S.at=h&&h.at;wake()}else if(h&&h.c){if(S.view==='hide')S.view='cut';choose(h.c,false)}}};
+  if(mode==='two')two.on=true;
+  else if(mode==='pan'){pace=30;pan(dx,dy)}
+  else if(mode){if(mode==='tap'){mode='turn';aim()}pace=6.5;turn(-dx*.32,dy*.28)}});
+// the fingers report one after the other, so they are read together once per frame, or a quick move would look like a pinch
+function fingers(){if(mode!=='two'||!two.on)return;const n=pair();pace=30;zoom(two.q/n.q,two.x,two.y,ramp(.95,.75,n.q/two.q0));pan(n.x-two.x,n.y-two.y);n.q0=two.q0;two=n}
+// after a two-finger gesture the finger that lifts last does nothing
+const up=e=>{fingers();const had=ptr.delete(e.pointerId),pick=mode==='tap'||mode==='turn';if(mode==='two'||!ptr.size)mode='';if(!ptr.size)cv.classList.remove('drag');if(had&&pick&&moved<7&&e.type==='pointerup'){const h=ray(e);if(S.view==='organs'){S.org=h&&h.o!==S.org?h.o:null;S.at=h&&h.at;wake()}else if(h&&h.c){if(S.view==='hide')S.view='cut';choose(h.c,false)}}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{S.hov=null;S.tip='';S.ho=null;hovTag();wake()});
-cv.addEventListener('wheel',e=>{e.preventDefault();T.d=clamp(T.d*Math.exp(e.deltaY*.0012),.7,12);wake()},{passive:false});
-cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(k){T.az+=k[0];T.el=clamp(T.el+k[1],-60,85);e.preventDefault();wake()}else if(e.key==='+'||e.key==='-'){T.d=clamp(T.d*(e.key==='+'?.9:1.1),.7,12);wake()}});
+cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
+// wheel, and pinching on a trackpad, which browsers report as a wheel with ctrl held, or in Safari as a gesture
+let wt=0,wx=0,wy=0,gs=1;const near=(x,y)=>{const t=performance.now();if(t-wt>250||Math.hypot(x-wx,y-wy)>12){grip(x,y);wx=x;wy=y}wt=t};
+cv.addEventListener('wheel',e=>{e.preventDefault();if(ptr.size)return;const d=e.deltaY*(e.deltaMode?33:1);const fine=e.ctrlKey&&Math.abs(d)<50;near(e.clientX,e.clientY);pace=fine?24:13;zoom(Math.exp(clamp(d*(fine?.01:.0016),-.5,.5)),e.clientX,e.clientY)},{passive:false});
+cv.addEventListener('gesturestart',e=>{e.preventDefault();gs=e.scale||1});cv.addEventListener('gesturechange',e=>{e.preventDefault();if(ptr.size)return;near(e.clientX,e.clientY);pace=24;zoom(gs/e.scale,e.clientX,e.clientY);gs=e.scale});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){e.preventDefault();pace=6.5;if(e.shiftKey)pan(-k[0]*40,k[1]*40);else{aim();turn(k[0]*8,k[1]*6)}}else if('+-='.includes(e.key)){e.preventDefault();pace=6.5;grip(...mid());zoom(e.key==='-'?1.18:.85,...mid())}});
 const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
 function ray(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(mp,cam);
   if(S.view==='organs'){const a=rc.intersectObjects(pickO.filter(m=>m.visible),false),h=a.find(x=>x.object.userData.o!=='diaphragm')||a[0];return h?{o:h.object.userData.o,at:h.point.clone()}:null}
@@ -901,12 +940,12 @@ function overlay(){const g=S.org&&ORGANS[S.org];place(tOrg,g?proj(S.at.x,S.at.y,
     const hw=tCut.firstChild.offsetWidth/2+6,b=[a[0],Math.max(a[1]-(stage.clientHeight-hid)*.27,small.matches?22:44)];b[0]=clamp(b[0],hw,stage.clientWidth-hw);
     place(tCut,b);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+14)}}
 // ---------- frame loop, draws only when something changed
-let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt)/1000,.05);lt=t;if(document.hidden)return;
+let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt)/1000,.05);lt=t;if(document.hidden)return;fingers();
   if(hq){const e=hq;hq=null;const r=cv.getBoundingClientRect();hxy=[e.clientX-r.left,e.clientY-r.top];const h=ptr.size?null:ray(e),id=h&&h.c||null;S.tip=!h?'':h.o?ORGANS[h.o][0]:h.m+(id?'':', '+L.ui.nocut);S.ho=h&&h.o;if(id!==S.hov||S.view==='organs'){S.hov=id;dirty=true}hovTag()}
   if(!dirty&&!faceDirty)return;dirty=false;
   if(faceDirty)drawFace();
-  const k=calm||BOOT?1:1-Math.exp(-dtm*6.5);let mv=0;const ap=(o,f,to,e)=>{const d=to-o[f];if(Math.abs(d)>e){o[f]+=d*k;mv=1}else o[f]=to};
-  ['az','el'].forEach(f=>ap(C,f,T[f],.02));ap(C,'d',T.d,.0008);ap(C,'ox',T.ox,.2);ap(C,'oy',T.oy,.2);['x','y','z'].forEach(f=>ap(C.t,f,T.t[f],.0003));
+  const k=calm||BOOT?1:1-Math.exp(-dtm*6.5),kc=calm||BOOT?1:1-Math.exp(-dtm*pace);let mv=0;const ap=(o,f,to,e,q=k)=>{const d=to-o[f];if(Math.abs(d)>e){o[f]+=d*q;mv=1}else o[f]=to};
+  ['az','el'].forEach(f=>ap(C,f,T[f],.02,kc));ap(C,'d',T.d,.0004,kc);ap(C,'ox',T.ox,.2,kc);ap(C,'oy',T.oy,.2,kc);['x','y','z'].forEach(f=>ap(C.t,f,T.t[f],.0002,kc));
   const hp=S.hov?byId[S.hov].p:[];$('#cover').setAttribute('aria-pressed',S.cover);
   for(const n in parts){const p=parts[n],u=p.u;ap(u.uSolid,'value',p.to,.012);ap(u.uHov,'value',S.hov&&hp.includes(n)&&own()[n]===S.hov&&!(S.view==='cut'&&S.hov===S.cut)?1:0,.02);const so=u.uSolid.value>.45,vis=p.vis!==false||u.uSolid.value>.02;
     p.mat.depthWrite=so;p.ms.forEach(m=>{m.visible=vis;m.renderOrder=so?2:4})}
@@ -915,6 +954,7 @@ let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt
   for(const b in bones)bones[b].forEach((m,i)=>m.visible=b==='b:skull'||peelU.value>.03&&(b[0]!=='t'||S.view==='all')&&!(open&&/ribs$/.test(b)&&i===near));
   cam.setViewOffset(stage.clientWidth,stage.clientHeight,-C.ox,-C.oy,stage.clientWidth,stage.clientHeight);cam.position.set(C.t.x+C.d*Math.cos(e)*Math.sin(a),C.t.y+C.d*Math.sin(e),C.t.z+C.d*Math.cos(e)*Math.cos(a));cam.lookAt(C.t);cam.updateMatrixWorld();
   slab.visible=onBack()&&S.view==='cut';if(slab.visible){const x=Xs(S.s);slab.position.set(x+.02,Y0(S.s)+LIFT,0);const sc=1.25;slab.scale.set(sc*WW/24,sc*WH/18,sc);slab.rotation.set(0,0,0);const w=((C.az%360)+360)%360,face=w>270?w-360:w;slab.rotation.order='YXZ';slab.rotation.y=(face+(Math.sin(a)>=0?-1:1)*-16)*Math.PI/180;slab.rotation.x=-(C.el*.55)*Math.PI/180}
+  $('.app').classList.toggle('close',mix(kp)[0]/C.d>1.1||Math.hypot(C.t.x-.02,C.t.z)>.2);
   R.render(scene,cam);overlay();if(mv)dirty=true}
 // ---------- panel
 const rn=s=>{const i=Math.round(s);return s<13.45?tr('rib',i):tr('lumbar',clamp(i-13,1,6))};

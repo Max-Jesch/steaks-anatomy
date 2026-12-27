@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stage{grid-area:1/1;position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 55% 48%,var(--room2),var(--room))}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
 #gl.drag{cursor:grabbing}
-.brand{grid-area:1/1;place-self:start;z-index:1;margin:20px 0 0 max(20px,env(safe-area-inset-left,0px));pointer-events:none}
+.brand{grid-area:1/1;place-self:start;z-index:2;margin:20px 0 0 max(20px,env(safe-area-inset-left,0px));pointer-events:none}
 .brand h1{margin:0;font:800 34px/.9 var(--display);letter-spacing:.01em}
 .brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:min(30ch,24vw);line-height:1.3}
 .lang{grid-area:1/1;place-self:start end;margin:18px 20px 0 0;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;z-index:1}
@@ -43,6 +43,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cuts button:hover{background:color-mix(in srgb,var(--stamp) 12%,transparent)}
 .cuts button[aria-pressed=true]{background:var(--stamp);color:var(--tray);font-weight:600}
 .tools{position:absolute;right:20px;bottom:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* how to zoom and move with a mouse, until it has been done once */
+.tip{display:none;position:absolute;right:20px;bottom:66px;max-width:calc(100% - 230px);margin:0;text-align:right;color:var(--mute);font-size:13px;line-height:1.3;pointer-events:none}
+@media (min-width:861px) and (min-height:521px) and (hover:hover) and (pointer:fine){.tip{display:block}}
+/* close up, the cow runs behind the cut list, so the list gets a backdrop */
+@media (min-width:861px),(max-height:520px) and (min-width:561px){.picker:before{content:"";position:absolute;z-index:-1;inset:-106px -70px -20px -20px;background:linear-gradient(90deg,var(--room) 60%,transparent);opacity:0;transition:opacity .25s}.close .picker:before{opacity:.92}}
 .seg{display:flex;background:var(--tray);border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .seg button{padding:7px 13px;font-size:14px;font-weight:500;color:var(--mute)}
 .seg button+button{border-left:1px solid var(--line)}
@@ -188,6 +193,7 @@ details a{color:var(--stamp)}
     <canvas id="gl" tabindex="0" aria-label="{{canvas}}"></canvas>
     <svg id="lead" aria-hidden="true"><line id="leadl" x1="0" y1="0" x2="0" y2="0"/></svg>
     <div id="tags"></div>
+    <p class="tip" id="tip">{{mouse}}</p>
     <div class="tools">
       <button type="button" class="chip" id="cover" aria-pressed="false" hidden>{{cover}}</button>
       <div class="seg" role="group" aria-label="{{view}}" id="view">
