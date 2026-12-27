@@ -18,7 +18,7 @@ const tr=(k,...a)=>L.ui[k].replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const D=COW_DATA, bin=atob(D.buf), Z8=new Uint8Array(bin.length);
 for(let i=0;i<bin.length;i++)Z8[i]=bin.charCodeAt(i);
 const COW=Object.fromEntries(decodeCow(D,inflate(Z8,D.raw)).map(p=>[p.id,p]));
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:860px)');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:860px) and (min-height:521px),(max-width:560px)');
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:false})}catch(e){stage.insertAdjacentHTML('beforeend',`<p class="err">${L.ui.errgl}</p>`);return}
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=THREE.LinearEncoding;
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.05,20);
@@ -114,9 +114,10 @@ Object.keys(COW).filter(k=>k.startsWith('m:')).forEach((k,i)=>{const id=k.slice(
 const both=(k,mat,order)=>{const g=geo(k);return(COW[k].mirror?[1,-1]:[1]).map(sg=>{const m=new THREE.Mesh(g,mat);m.scale.z=sg;m.renderOrder=order;root.add(m);return m})};
 const bones={};Object.keys(COW).filter(k=>/^[bct]:/.test(k)).forEach(k=>{const c={b:[.93,.89,.79],c:[.80,.84,.86],t:[.90,.87,.80]}[k[0]];bones[k]=both(k,mk(boneFS,{uA:V(1),uHorn:V(+(k==='b:skull')),uC:V(new THREE.Vector3(...c))},{}),1)});
 const organs={},pickO=[];Object.keys(ORGANS).forEach(id=>{const glass=id==='diaphragm',u={uC:V(new THREE.Vector3(...ORGANS[id][1])),uHov:V(0),uA:V(glass?.3:1)};const ms=both(id==='udder'?'h:udder':'o:'+id,mk(organFS,u,glass?{transparent:true,depthWrite:false,side:THREE.FrontSide}:{}),glass?4:1);ms.forEach(m=>{m.userData.o=id;m.visible=false;pickO.push(m)});organs[id]={u,ms}});
-both('h:hoof',mk(hoofFS,{},{}),1);both('h:eye',mk(eyeFS,{},{}),1);
+both('h:eye',mk(eyeFS,{},{}),1);
 const peelU=V(1), fullU=V(0), hideU=(p,k)=>({uPeel:peelU,uFull:fullU,uK:V(k),uCheek:parts.cheek.u.uSolid,uPass:V(p),uG:V(G0)});
-[['h:skin',0],['h:ear',1],['h:switch',1]].forEach(([k,w])=>{both(k,mk(hideFS,hideU(0,w),{}),0);both(k,mk(hideFS,hideU(1,w),{transparent:true,depthWrite:false}),5)});
+const outer=[];[['h:skin',0],['h:ear',1],['h:switch',1]].forEach(([k,w])=>{outer.push(...both(k,mk(hideFS,hideU(0,w),{}),0));both(k,mk(hideFS,hideU(1,w),{transparent:true,depthWrite:false}),5)});
+outer.push(...both('h:hoof',mk(hoofFS,{},{}),1),...bones['b:skull']);
 // ground shadow
 const shU={uS:V(.2)};const sh=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.9),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:shU,vertexShader:VS,fragmentShader:`varying vec2 vU;uniform float uS;void main(){vec2 q=(vU-.5)*2.;float a=exp(-dot(q*vec2(1.5,2.),q*vec2(1.5,2.)));vec2 f=vec2(abs(q.y)-.22,0.);float l=0.;l+=exp(-(pow((q.x-.19)*9.,2.)+pow(f.x*9.,2.)));l+=exp(-(pow((q.x+.53)*9.,2.)+pow(f.x*9.,2.)));gl_FragColor=vec4(.05,.08,.14,uS*(a*.8+l*.9)*(1.-smoothstep(.8,1.,length(q))));}`}));
 sh.rotation.x=-Math.PI/2;sh.position.y=-.801;sh.renderOrder=-1;root.add(sh);
@@ -126,7 +127,7 @@ function outline(k,s){const K=D.keys[k],S=K.s;if(s<S[0]||s>S[S.length-1])return 
 function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const L=[],U=[];for(const p of P){while(L.length>1&&x(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)}for(const p of P.reverse()){while(U.length>1&&x(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}U.pop();L.pop();return L.concat(U)}
 function resamp(P,n){const S=[0];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];S.push(S[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const T=S[P.length],o=[];let i=0;for(let k=0;k<n;k++){const q=T*k/n;while(S[i+1]<q)i++;const a=P[i],b=P[(i+1)%P.length],t=(q-S[i])/((S[i+1]-S[i])||1);o.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t)])}return o}
 const ROWS=11,tex=new Float32Array(NP*ROWS*4),dt=new THREE.DataTexture(tex,NP,ROWS,THREE.RGBAFormat,THREE.FloatType);dt.minFilter=dt.magFilter=THREE.NearestFilter;
-const FW=small.matches?800:1040,FH=FW*.75,mkRT=(w,h)=>new THREE.WebGLRenderTarget(w,h,{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}),rt=mkRT(FW,FH);
+let WA=4/3;const FW=innerWidth<861?800:1040,FHs=()=>Math.round(FW/WA),mkRT=(w,h)=>new THREE.WebGLRenderTarget(w,h,{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}),rt=mkRT(FW,FHs());
 const fU={uD:V(dt),uB:V(NM.concat('hull').map(()=>new THREE.Vector4())),uC:V(new THREE.Vector2()),uBone:V(0),uV:V(new THREE.Vector4()),uF:V(new THREE.Vector4()),uE:V(99),uGap:V(0),uT:V(0),uHl:V(-1),uPx:V(WW/FW),uW:V(new THREE.Vector2(24,18))};
 const faceM=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:fU,depthTest:false,depthWrite:false,vertexShader:`out vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`precision highp float;in vec2 q;out vec4 oc;uniform sampler2D uD;uniform vec4 uB[8];uniform vec2 uC;uniform float uBone,uT,uHl,uPx;uniform vec4 uV,uF;uniform float uE,uGap;uniform vec2 uW;`+NOISE+`
 vec2 P(int r,int j){return texelFetch(uD,ivec2(j,r),0).xy;}
@@ -228,8 +229,11 @@ void main(){vec2 p=uC+(q-.5)*uW;
  if(uHl>=0.){float on=(mi==int(uHl+.5)&&isM>.5)?1.:0.;col=mix(mix(vec3(dot(col,vec3(.33))),col,.35)*.55+.28,col*1.06,on);}
  oc=vec4(clamp(col,0.,1.),al);}`});
 const fs=new THREE.Scene(),fc=new THREE.Camera();const fq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),faceM);fq.frustumCulled=false;fs.add(fq);
-const fctx=$('#face').getContext('2d');$('#face').width=FW;$('#face').height=FH;const sized=(w,h,t)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');return{w,h,rt:t,c,x,px:new Uint8Array(w*h*4),img:x.createImageData(w,h)}},FINE=sized(FW,FH,rt),FAST=sized(FW/2.5|0,FH/2.5|0,mkRT(FW/2.5|0,FH/2.5|0)); // FAST: while the knife moves
+const fctx=$('#face').getContext('2d');const sized=(w,h,t)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');t.setSize(w,h);return{w,h,rt:t,c,x,px:new Uint8Array(w*h*4),img:x.createImageData(w,h)}},rtq=mkRT(8,8);let FINE,FAST; // FAST: while the knife moves
+function faceShape(){const h=FHs();$('#face').width=FW;$('#face').height=h;FINE=sized(FW,h,rt);FAST=sized(FW/2.5|0,h/2.5|0,rtq);$('#facel').setAttribute('viewBox',`0 0 400 ${(400/WA).toFixed(1)}`)}
+faceShape();
 let cur={}, fcx=0,fcy=0;
+new ResizeObserver(e=>{const r=e[0].contentRect;if(!r.width||!r.height||Math.abs(r.width/r.height-WA)<.004)return;WA=r.width/r.height;faceShape();setFace();wake()}).observe($('.face'));
 function setFace(){const s=S.s;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P=outline(k,s);if(k==='comp'&&P&&s>8.4)P=null;if(k==='psoas'&&(s<13.4||S.cut==='de-roastbeef'&&!S.bone)||k==='glut'&&s<17.7||k==='spin'&&s>12.95||k==='ilio'&&s>15.1)P=null;const b=fU.uB.value[i];if(!P){b.set(0,0,-1,-1);return}
     cur[k]=P;put(i,P,b);all=all.concat(P);if(k!=='psoas')top=top.concat(P)});
   // rib or transverse process follows the underside of the top muscles
@@ -247,24 +251,24 @@ function setFace(){const s=S.s;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P
   fU.uV.value.set(cy,cr,loin?2.45:2.05,sm(.38,.47,mid));fU.uGap.value=clamp((mid-.3)/.2,0,1);fU.uE.value=loin?99:um-.1; // a rib ends in a saw cut
   let H=all.slice();H.push([.1,Math.min(...top.map(p=>p[1]))+.6],[.1,Math.max(...top.map(p=>p[1]))-.3]);H=resamp(hull(H),NP);for(let q=0;q<4;q++)H=H.map((p,j)=>{const a=H[(j+NP-1)%NP],b=H[(j+1)%NP];return[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]});put(7,H,fU.uB.value[7]);
   if(S.bone)H=H.concat(L.map(p=>[p[0],p[1]-.6]),[[0,-4.9],[2,-4.9]]);
-  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-.6;fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(18,Math.max(...ys)-Math.min(...ys)+5.2);WW=WH*4/3;fcx=Math.min(fcx,WW*.3);fU.uW.value.set(WW,WH);
+  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-.6;fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(18,Math.max(...ys)-Math.min(...ys)+5.2);WW=WH*WA;fcx=Math.min(fcx,WW*.3);fU.uW.value.set(WW,WH);
   dt.needsUpdate=true;fU.uC.value.set(fcx,fcy);fU.uT.value=s;fU.uBone.value=S.bone;fU.uHl.value=S.mus?NM.indexOf(S.mus):-1;faceDirty=true;labels()}
 function put(r,P,b){let a=1e9,c=1e9,d=-1e9,e=-1e9;P.forEach((p,j)=>{const o=(r*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];a=Math.min(a,p[0]);d=Math.max(d,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1])});b.set((a+d)/2,(c+e)/2,(d-a)/2,(e-c)/2)}
 let faceDirty=true;
 let sliding=0,settle=0;
 function drawFace(){faceDirty=false;const f=sliding?FAST:FINE,{w,h,px}=f;clearTimeout(settle);if(sliding)settle=setTimeout(()=>{sliding=0;faceDirty=true},140);
   fU.uPx.value=WW/w;R.setRenderTarget(f.rt);R.setClearColor(0,0);R.clear();R.render(fs,fc);R.readRenderTargetPixels(f.rt,0,0,w,h,px);R.setRenderTarget(null);slabM.forEach(m=>m.material.uniforms.t.value=f.rt.texture);
-  const o=f.img.data,row=w*4;for(let y=0;y<h;y++)o.set(px.subarray((h-1-y)*row,(h-y)*row),y*row);if(f===FINE)fctx.putImageData(f.img,0,0);else{f.x.putImageData(f.img,0,0);fctx.clearRect(0,0,FW,FH);fctx.drawImage(f.c,0,0,FW,FH)}}
+  const o=f.img.data,row=w*4;for(let y=0;y<h;y++)o.set(px.subarray((h-1-y)*row,(h-y)*row),y*row);if(f===FINE)fctx.putImageData(f.img,0,0);else{f.x.putImageData(f.img,0,0);fctx.clearRect(0,0,FW,FINE.h);fctx.drawImage(f.c,0,0,FW,FINE.h)}}
 const cen=P=>{let x=0,y=0;P.forEach(p=>{x+=p[0];y+=p[1]});return[x/P.length,y/P.length]};
-function labels(){const X=u=>200+(u-fcx)/WW*400,Y=v=>150-(v-fcy)/WH*300;let h='';const lab=(k,a,b,anc)=>{const t=FACE[k].n;h+=`<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/><text x="${(b[0]+(anc==='end'?-4:anc==='start'?4:0)).toFixed(1)}" y="${(b[1]+(anc==='middle'?-5:4)).toFixed(1)}" text-anchor="${anc}">${t}</text>`};
+function labels(){const vh=400/WA,X=u=>200+(u-fcx)/WW*400,Y=v=>vh/2-(v-fcy)/WH*vh;let h='';const lab=(k,a,b,anc)=>{const t=FACE[k].n;h+=`<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/><text x="${(b[0]+(anc==='end'?-4:anc==='start'?4:0)).toFixed(1)}" y="${(b[1]+(anc==='middle'?-5:4)).toFixed(1)}" text-anchor="${anc}">${t}</text>`};
   const c=cur;['long','psoas','glut'].forEach(k=>{if(!c[k])return;const m=cen(c[k]),w=fU.uB.value[NM.indexOf(k)];if(w.w>1.05)h+=`<text class="on" text-anchor="middle" x="${X(m[0]).toFixed(1)}" y="${(Y(m[1])+5).toFixed(1)}">${FACE[k].n}</text>`;else lab(k,m,[X(m[0])+58,Y(m[1])+24],'start')});
-  if(c.spin&&S.s<12.95){const P=c.spin,a=P.reduce((q,p)=>p[1]>q[1]?p:q),m=cen(P);const at=[lerp(a[0],m[0],.6),lerp(a[1],m[1],.55)];lab('spin',at,[X(at[0])+34,Y(a[1])-19],'start')}
+  if(c.spin&&S.s<12.95){const P=c.spin,a=P.reduce((q,p)=>p[1]>q[1]?p:q),m=cen(P);const at=[lerp(a[0],m[0],.6),lerp(a[1],m[1],.55)];lab('spin',at,[X(at[0])+34,Math.max(Y(a[1])-19,11)],'start')}
   const lx=X(0)-10;
   if(c.mult){const m=cen(c.mult);lab('mult',m,[lx,Y(m[1])+(c.comp?30:8)],'end')}
   if(c.comp){const m=cen(c.comp);lab('comp',m,[lx,Y(m[1])-6],'end')}
-  if(c.ilio&&S.s<15.2){const m=cen(c.ilio);lab('ilio',m,[Math.min(X(m[0])+16,338),Y(m[1])+(S.bone?52:36)],'middle0');}
+  if(c.ilio&&S.s<15.2){const m=cen(c.ilio);const y=Y(m[1]),low=vh-21;if(low-y<27&&X(m[0])+38+FACE.ilio.n.length*7<396)lab('ilio',m,[X(m[0])+34,Math.min(y+9,vh-12)],'start');else lab('ilio',m,[Math.min(X(m[0])+16,338),Math.min(y+(S.bone?52:36),low)],'middle0');}
   h=h.replace(/text-anchor="middle0"/,'text-anchor="middle" dy="13"');
-  h+=`<line class="bar" x1="14" x2="${(14+5/WW*400).toFixed(1)}" y1="286" y2="286"/><text x="14" y="279">5 ${L.ui.cm}</text>`;$('#facel').innerHTML=h}
+  h+=`<line class="bar" x1="14" x2="${(14+5/WW*400).toFixed(1)}" y1="${(vh-14).toFixed(1)}" y2="${(vh-14).toFixed(1)}"/><text x="14" y="${(vh-21).toFixed(1)}">5 ${L.ui.cm}</text>`;$('#facel').innerHTML=h}
 function inside(P,x,y){let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])r=!r;return r}
 // ---------- floating slice: real size, lifted out of the back
 const slab=new THREE.Group(),slabM=[];for(let i=0;i<15;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.24,.18),new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{t:V(rt.texture),k:V(i===14?1:.62+.02*i),o:V(1)},vertexShader:VS,fragmentShader:`varying vec2 vU;uniform sampler2D t;uniform float k,o;void main(){vec4 c=texture2D(t,vU);if(c.a<.5)discard;gl_FragColor=vec4(c.rgb*k,o);}`}));m.position.z=-.028+i*.002;m.renderOrder=8;slab.add(m);slabM.push(m)}
@@ -278,31 +282,42 @@ const ZNS={de:BACK.de.map(b=>['de-'+b[0].toLowerCase(),b[1],b[2]]),us:[['chuck-e
 const zoneIn=(k,s)=>ZNS[k].find(z=>s<z[2])||ZNS[k][ZNS[k].length-1], zone=s=>zoneIn(S.sys,s), onBack=()=>ZNS[S.sys].some(z=>z[0]===S.cut);
 const PM={long:s=>s<5.5?'long_chuck':s<12.5?'long_rib':'long_loin',spin:s=>s<5.5?'spin_chuck':'spin_rib',comp:s=>s<5.5?'comp_chuck':'comp_rib',mult:s=>s<5.5?'mult_chuck':s<12.5?'mult_rib':'mult_loin',ilio:s=>s<5.5?'ilio_chuck':s<12.5?'ilio_rib':'ilio_loin',psoas:()=>'psoas',glut:()=>'sirloin'};
 let dirty=true;const wake=()=>{dirty=true};
-function targets(){const c=byId[S.cut],sel=new Set(c.p.map(p=>p==='glut'?'sirloin':p));const only=S.mus&&onBack()?PM[S.mus](S.s):null;
+const grow=()=>$('#app').classList.toggle('big',!back());
+function targets(){if(!sliding)grow();const c=byId[S.cut],sel=new Set(c.p.map(p=>p==='glut'?'sirloin':p));const only=S.mus&&onBack()?PM[S.mus](S.s):null;
   for(const k in parts){const p=parts[k];let to=S.view==='hide'||S.view==='organs'?0:S.view==='all'?(k==='cover'?+S.cover:1):sel.has(k)?(only&&only!==k?.0:1):0;if(S.cut==='porterhouse'&&k==='sirloin'&&!only&&S.view==='cut')to=0;
     p.to=to;const rg=c.rg&&S.view==='cut'&&sel.has(k)?[Xs(c.rg[1]),Xs(c.rg[0])]:[-9,9];p.u.uRg.value.set(...rg);p.xr.forEach(x=>x.visible=(S.view==='cut'||S.view==='hide')&&k!=='neck'&&k!=='cheek'&&sel.has(k)&&(!only||only===k)&&!(c.id==='porterhouse'&&k==='sirloin'));
     p.vis=S.view==='hide'?sel.has(k):S.view==='organs'?false:!p.loose||S.view==='all'&&(k!=='cover'||S.cover);const b=onBack()&&S.view==='cut'&&sel.has(k);p.u.uBandOn.value=b?1:0;p.u.uBand.value=Xs(S.s)}
   peelTo=S.view==='hide'?0:1;fullTo=S.view==='all'||S.view==='organs'?1:0;for(const k in organs)organs[k].ms.forEach(m=>m.visible=S.view==='organs'||S.view==='hide'&&k==='udder');if(S.view!=='organs')S.org=null;$('#cover').hidden=S.view!=='all';wake()}
 let peelTo=1,fullTo=0;
 // ---------- camera
-const C={az:38,el:24,d:3,t:new THREE.Vector3(.02,.1,0)},T={az:38,el:24,d:3,t:new THREE.Vector3(.02,.1,0)};
-// distance at which the whole animal fits beside the cut list, for a given turn
-function fit(az,el){const w=stage.clientWidth,h=stage.clientHeight,t=Math.tan(Math.PI/12),c=Math.abs(Math.cos(az*Math.PI/180)),s=Math.abs(Math.sin(az*Math.PI/180)),W=2.44*c+.84*s,H=(back()?2.08:1.62)+.35*Math.abs(Math.sin(el*Math.PI/180)),fw=small.matches?w-20:w-205,fh=small.matches?h-70:h-40;
-  return Math.max(W/(2*t*fw/h),H/(2*t*fh/h))+.34*c+.85*s}
+const C={az:38,el:24,d:3,ox:0,oy:0,t:new THREE.Vector3(.02,.1,0)},T={az:38,el:24,d:3,ox:0,oy:0,t:new THREE.Vector3(.02,.1,0)};
+const LIFT=small.matches?.29:.34;
+// points on the animal: a spread over its surface, plus the outermost ones in 96 directions
+const HULL=(()=>{const o=[],best=[];for(let i=0;i<96;i++){const y=1-(i+.5)/48,q=Math.sqrt(1-y*y),f=i*2.39996;best.push([q*Math.cos(f),y,q*Math.sin(f),-9,null])}
+  outer.forEach(m=>{const a=m.geometry.attributes.position,z=m.scale.z,n=Math.max(1,a.count/110|0);for(let i=0;i<a.count;i+=1){const p=[a.getX(i),a.getY(i),a.getZ(i)*z];if(i%n===0)o.push(p);if(i%3===0||a.count<900)for(const b of best){const d=p[0]*b[0]+p[1]*b[1]+p[2]*b[2];if(d>b[3]){b[3]=d;b[4]=p}}}});return o.concat(best.map(b=>b[4]))})();
+// the closest camera, and the shift on screen, at which the whole animal is in view without running under the buttons
+function fit(az,el){const w=stage.clientWidth,h=stage.clientHeight,f=h/2/Math.tan(Math.PI/12),a=az*Math.PI/180,e=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ty=back()?.12:-.04,B=stage.getBoundingClientRect(),m=small.matches?7:12,e0=small.matches?7:clamp(w*.035,12,34);
+  const P=HULL.slice();if(back())for(const s of [5,9,13,18.8])for(const x of [-.13,.13])for(const y of [-.1,.1])P.push([Xs(s)+x,Y0(s)+LIFT+y,0]);
+  const Q=P.map(p=>{const x=p[0]-.02,y=p[1]-ty,z=p[2];return[x*ca-z*sa,y*ce-(x*sa+z*ca)*se,y*se+(x*sa+z*ca)*ce]});
+  const box=[...document.querySelectorAll('.tools>*,.lang>*')].filter(b=>b.offsetWidth).map(b=>{const r=b.getBoundingClientRect();return[r.left-B.left-m,r.top-B.top-m,r.right-B.left+m,r.bottom-B.top+m]}).filter(b=>b[3]>0&&b[1]<h), list=small.matches?0:$('#picker').getBoundingClientRect().right-B.left, l=list+e0,n=16;
+  const at=d=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const q=Q.map(p=>{const k=f/(d-p[2]),x=w/2+p[0]*k,y=h/2-p[1]*k;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);return[x,y]});
+    const ax=l-x0,bx=w-e0-x1,ay=e0-y0,by=h-e0-y1;if(ax>bx||ay>by)return null;let r=null,c=1e9;
+    for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const ox=lerp(ax,bx,i/n),oy=lerp(ay,by,j/n),k=Math.hypot(ox-(ax+bx)/2,oy-(ay+by)/2);if(k<c&&!box.some(b=>q.some(p=>p[0]+ox>b[0]&&p[0]+ox<b[2]&&p[1]+oy>b[1]&&p[1]+oy<b[3]))){c=k;r=[d,ox,oy]}}return r};
+  let lo=1.5,hi=12,r=at(hi)||[hi,0,0];for(let i=0;i<13;i++){const d=(lo+hi)/2,q=at(d);if(q){r=q;hi=d}else lo=d}return r}
 const back=()=>onBack()&&S.view==='cut';
-function flyTo(v){let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];T.d=fit(v[0],v[1]);T.t.set(.02,back()?.12:-.04,0);wake()}
-function goView(){touched=false;if(S.view==='cut')flyTo(byId[S.cut].v);else flyTo([32,14])}
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
-  const l=small.matches?0:Math.min(170,w*.2);cam.setViewOffset(w,h,-l*.56,0,w,h);cam.updateProjectionMatrix();wake()};
+function flyTo(v){let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];[T.d,T.ox,T.oy]=fit(v[0],v[1]);T.t.set(.02,back()?.12:-.04,0);wake()}
+function goView(){touched=false;if(S.view==='cut')flyTo(small.matches&&back()?[30,15]:byId[S.cut].v); // flatter on a phone, where height is scarce
+  else flyTo([32,14])}
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;wake()};
 let touched=false;new ResizeObserver(()=>{size();if(!touched)goView()}).observe(stage);
 const ptr=new Map();let moved=0,pinch=0;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cv.classList.add('drag')});
 cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){hover(e);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)touched=true;
-  if(ptr.size===2){const[a,b]=[...ptr.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)T.d=clamp(T.d*pinch/q,.7,7);pinch=q}else{T.az-=dx*.32;T.el=clamp(T.el+dy*.28,-60,85)}wake()});
+  if(ptr.size===2){const[a,b]=[...ptr.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)T.d=clamp(T.d*pinch/q,.7,12);pinch=q}else{T.az-=dx*.32;T.el=clamp(T.el+dy*.28,-60,85)}wake()});
 const up=e=>{const had=ptr.delete(e.pointerId);pinch=0;if(!ptr.size)cv.classList.remove('drag');if(had&&moved<7&&e.type==='pointerup'){const h=ray(e);if(S.view==='organs'){S.org=h&&h.o!==S.org?h.o:null;S.at=h&&h.at;wake()}else if(h&&h.c){if(S.view==='hide')S.view='cut';choose(h.c,false)}}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{S.hov=null;S.tip='';S.ho=null;hovTag();wake()});
-cv.addEventListener('wheel',e=>{e.preventDefault();T.d=clamp(T.d*Math.exp(e.deltaY*.0012),.7,7);wake()},{passive:false});
-cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(k){T.az+=k[0];T.el=clamp(T.el+k[1],-60,85);e.preventDefault();wake()}else if(e.key==='+'||e.key==='-'){T.d=clamp(T.d*(e.key==='+'?.9:1.1),.7,7);wake()}});
+cv.addEventListener('wheel',e=>{e.preventDefault();T.d=clamp(T.d*Math.exp(e.deltaY*.0012),.7,12);wake()},{passive:false});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(k){T.az+=k[0];T.el=clamp(T.el+k[1],-60,85);e.preventDefault();wake()}else if(e.key==='+'||e.key==='-'){T.d=clamp(T.d*(e.key==='+'?.9:1.1),.7,12);wake()}});
 const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
 function ray(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(mp,cam);
   if(S.view==='organs'){const a=rc.intersectObjects(pickO.filter(m=>m.visible),false),h=a.find(x=>x.object.userData.o!=='diaphragm')||a[0];return h?{o:h.object.userData.o,at:h.point.clone()}:null}
@@ -317,32 +332,34 @@ const place=(t,p,txt)=>{t.hidden=!p;if(p){t.style.transform=`translate(${p[0].to
 // the point of a muscle nearest to its middle, so the line ends on meat even where the muscle is curved
 function anchor(p){if(p.at)return p.at;const c=p.g.boundingSphere.center,a=p.g.attributes.position,v=new THREE.Vector3();let d=9;p.at=c.clone();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const q=Math.hypot(v.x-c.x,v.y-c.y)-.15*(v.z-c.z);if(q<d){d=q;p.at.copy(v)}}return p.at}
 let hxy=[0,0];function hovTag(){const c=S.hov&&byId[S.hov];const t=S.tip;place(tHov,t?hxy:null);if(t)tHov.firstChild.innerHTML=(c?`<b>${c.n}</b>`:'')+(c&&t===c.n?'':`<i>${t}</i>`);cv.style.cursor=t&&!ptr.size?'pointer':''}
-function overlay(){const g=S.org&&ORGANS[S.org];document.querySelectorAll('.brand,.lang').forEach(e=>e.classList.toggle('off',!!g&&small.matches));place(tOrg,g?proj(S.at.x,S.at.y,S.at.z):null);if(g&&tOrg.dataset.o!==S.org){tOrg.dataset.o=S.org;tOrg.firstChild.innerHTML=`<b>${g[0]}</b>${g[2]}`}
+function overlay(){const g=S.org&&ORGANS[S.org];place(tOrg,g?proj(S.at.x,S.at.y,S.at.z):null);if(g&&tOrg.dataset.o!==S.org){tOrg.dataset.o=S.org;tOrg.firstChild.innerHTML=`<b>${g[0]}</b>${g[2]}`}
   if(g){const w=stage.clientWidth,e=tOrg.firstChild,q=proj(S.at.x,S.at.y,S.at.z),hw=e.offsetWidth/2+8;if(small.matches){tOrg.style.transform='none'}else tOrg.style.transform=`translate(${clamp(q[0],hw,w-hw).toFixed(1)}px,${Math.max(q[1]-14,e.offsetHeight+8).toFixed(1)}px)`}
   const back=onBack()&&S.view==='cut',ln=$('#leadl'),c=byId[S.cut],near=Math.cos(C.az*Math.PI/180)>=0?1:-1;
   if(back){const a=proj(Xs(S.s),Y0(S.s)+.10,.02*near),b=proj(slab.position.x,slab.position.y,slab.position.z);
     place(tCut,null);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+18);
     const rr=S.cut==='ribeye'?[6,12]:S.cut==='chuck-eye'?[1,5]:c.rr;const f=(t,i)=>{const q=D.ribs[i];place(t,proj(q[0],q[1],(q[2]+.03)*near),tr('rib',i))};
-    if(rr&&!small.matches){f(tA,rr[0]);rr[1]?f(tB,rr[1]):place(tB,null)}else{place(tA,null);place(tB,null)}
+    if(rr&&!small.matches&&stage.clientHeight>560){f(tA,rr[0]);rr[1]?f(tB,rr[1]):place(tB,null)}else{place(tA,null);place(tB,null)}
   }else{place(tA,null);place(tB,null);
     if(S.view==='all'||S.view==='organs'){place(tCut,null);ln.style.display='none';return}
-    const bs=anchor(parts[c.p[0]]),a=proj(bs.x,bs.y,bs.z*near);const b=[a[0],Math.max(a[1]-stage.clientHeight*.27,small.matches?64:44)];
-    place(tCut,b,c.n);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+14)}}
+    const bs=anchor(parts[c.p[0]]),a=proj(bs.x,bs.y,bs.z*near);tCut.hidden=false;if(tCut.firstChild.textContent!==c.n)tCut.firstChild.textContent=c.n;
+    // the name stays inside the picture and clear of the buttons beside it
+    const hw=tCut.firstChild.offsetWidth/2+6,sg=$('#view'),b=[a[0],Math.max(a[1]-stage.clientHeight*.27,small.matches?22:44)],R0=small.matches&&b[1]-16<sg.offsetTop+sg.offsetHeight+$('.tools').offsetTop?sg.offsetLeft+$('.tools').offsetLeft:stage.clientWidth;b[0]=clamp(b[0],hw,R0-hw);
+    place(tCut,b);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+14)}}
 // ---------- frame loop, draws only when something changed
 let lt=0;function frame(t){requestAnimationFrame(frame);const dtm=Math.min((t-lt)/1000,.05);lt=t;if(document.hidden)return;
   if(hq){const e=hq;hq=null;const r=cv.getBoundingClientRect();hxy=[e.clientX-r.left,e.clientY-r.top];const h=ptr.size?null:ray(e),id=h&&h.c||null;S.tip=!h?'':h.o?ORGANS[h.o][0]:h.m+(id?'':', '+L.ui.nocut);S.ho=h&&h.o;if(id!==S.hov||S.view==='organs'){S.hov=id;dirty=true}hovTag()}
   if(!dirty&&!faceDirty)return;dirty=false;
   if(faceDirty)drawFace();
   const k=calm||BOOT?1:1-Math.exp(-dtm*6.5);let mv=0;const ap=(o,f,to,e)=>{const d=to-o[f];if(Math.abs(d)>e){o[f]+=d*k;mv=1}else o[f]=to};
-  ['az','el'].forEach(f=>ap(C,f,T[f],.02));ap(C,'d',T.d,.0008);['x','y','z'].forEach(f=>ap(C.t,f,T.t[f],.0003));
+  ['az','el'].forEach(f=>ap(C,f,T[f],.02));ap(C,'d',T.d,.0008);ap(C,'ox',T.ox,.2);ap(C,'oy',T.oy,.2);['x','y','z'].forEach(f=>ap(C.t,f,T.t[f],.0003));
   const hp=S.hov?byId[S.hov].p:[];$('#cover').setAttribute('aria-pressed',S.cover);
   for(const n in parts){const p=parts[n],u=p.u;ap(u.uSolid,'value',p.to,.012);ap(u.uHov,'value',S.hov&&hp.includes(n)&&own()[n]===S.hov&&!(S.view==='cut'&&S.hov===S.cut)?1:0,.02);const so=u.uSolid.value>.45,vis=p.vis!==false||u.uSolid.value>.02;
     p.mat.depthWrite=so;p.ms.forEach(m=>{m.visible=vis;m.renderOrder=so?2:4})}
   ap(peelU,'value',peelTo,.004);ap(fullU,'value',fullTo,.004);for(const k in organs)ap(organs[k].u.uHov,'value',S.view==='organs'&&(S.org===k||S.ho===k)?1:0,.02);
   const a=C.az*Math.PI/180,e=C.el*Math.PI/180,near=Math.cos(a)>=0?0:1,open=S.view==='organs';
   for(const b in bones)bones[b].forEach((m,i)=>m.visible=b==='b:skull'||peelU.value>.03&&(b[0]!=='t'||S.view==='all')&&!(open&&/ribs$/.test(b)&&i===near));
-  cam.position.set(C.t.x+C.d*Math.cos(e)*Math.sin(a),C.t.y+C.d*Math.sin(e),C.t.z+C.d*Math.cos(e)*Math.cos(a));cam.lookAt(C.t);cam.updateMatrixWorld();
-  slab.visible=onBack()&&S.view==='cut';if(slab.visible){const x=Xs(S.s);slab.position.set(x+.02,Y0(S.s)+.36,0);const sc=small.matches?1.15:1.25;slab.scale.set(sc*WH/18,sc*WH/18,sc);slab.rotation.set(0,0,0);const w=((C.az%360)+360)%360,face=w>270?w-360:w;slab.rotation.order='YXZ';slab.rotation.y=(face+(Math.sin(a)>=0?-1:1)*-16)*Math.PI/180;slab.rotation.x=-(C.el*.55)*Math.PI/180}
+  cam.setViewOffset(stage.clientWidth,stage.clientHeight,-C.ox,-C.oy,stage.clientWidth,stage.clientHeight);cam.position.set(C.t.x+C.d*Math.cos(e)*Math.sin(a),C.t.y+C.d*Math.sin(e),C.t.z+C.d*Math.cos(e)*Math.cos(a));cam.lookAt(C.t);cam.updateMatrixWorld();
+  slab.visible=onBack()&&S.view==='cut';if(slab.visible){const x=Xs(S.s);slab.position.set(x+.02,Y0(S.s)+LIFT,0);const sc=1.25;slab.scale.set(sc*WW/24,sc*WH/18,sc);slab.rotation.set(0,0,0);const w=((C.az%360)+360)%360,face=w>270?w-360:w;slab.rotation.order='YXZ';slab.rotation.y=(face+(Math.sin(a)>=0?-1:1)*-16)*Math.PI/180;slab.rotation.x=-(C.el*.55)*Math.PI/180}
   R.render(scene,cam);overlay();if(mv)dirty=true}
 // ---------- panel
 const rn=s=>{const i=Math.round(s);return s<13.45?tr('rib',i):tr('lumbar',clamp(i-13,1,6))};
@@ -390,7 +407,7 @@ $('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   choose(onBack()?zoneIn(to,S.s)[0]:to==='us'?c.us[0]:c.eu.g[0]||'de-hochrippe',false,false);if(v!=='cut'){S.view=v;targets();panel(false)}});
 $('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go,bk=onBack()&&zoneIn(byId[id].sys,S.s)[0]===id;choose(id,!bk);(bk?$('#s'):$('#name')).focus({preventScroll:true});if(!bk)toTop()});
 // phone: after picking a cut further down the page, bring its name up under the pinned strip
-function toTop(){if(!small.matches)return;const d=$('#tray').getBoundingClientRect().top-$('#picker').getBoundingClientRect().bottom;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
+function toTop(){if(!small.matches)return;const d=$('#tray').getBoundingClientRect().top-stage.getBoundingClientRect().bottom;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
 $('#cuts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){choose(b.dataset.c);toTop()}});
 $('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType!=='touch'&&S.view!=='hide'){S.hov=b?b.dataset.c:null;wake()}});$('#cuts').addEventListener('pointerleave',()=>{S.hov=null;wake()});
 // dragging: from the handle at once, from anywhere else on the slider or the country bars as soon as the finger moves sideways. A tap on the slider jumps there
@@ -400,10 +417,12 @@ $('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button')
   ru.addEventListener('pointerdown',e=>{if(d||e.button)return;ate=false;const knob=e.target===$('#knob'),row=!!e.target.closest('.land'),k=$('#knob').getBoundingClientRect(),dx=e.clientX-(k.left+k.width/2);d={id:e.pointerId,x:e.clientX,off:Math.abs(dx)<28?dx:0,row,on:false}; // near the handle or its line, the handle keeps its place under the finger
     if(knob||!row&&e.pointerType==='mouse'){start();if(!knob){d.off=0;go(e.clientX)}if(e.pointerType==='mouse'){e.preventDefault();sl.focus({preventScroll:true})}}});
   ru.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!d.on){if(Math.abs(e.clientX-d.x)<5)return;start()}ate=true;go(e.clientX-d.off)});
-  const end=e=>{if(!d||e.pointerId!==d.id)return;if(!d.on&&!d.row&&e.type==='pointerup')go(e.clientX);d=null;ru.classList.remove('drag')};
+  const end=e=>{if(!d||e.pointerId!==d.id)return;if(!d.on&&!d.row&&e.type==='pointerup')go(e.clientX);d=null;ru.classList.remove('drag');calmDown()};
   ru.addEventListener('pointerup',end);ru.addEventListener('pointercancel',end);
   ru.addEventListener('click',e=>{if(ate){ate=false;e.stopPropagation();e.preventDefault()}},true)}
-$('#s').addEventListener('input',e=>{sliding=1;S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut;if(ch){S.cut=z;S.mus=null;S.view='cut';if(z==='t-bone'||z==='porterhouse')setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();panel(ch)});
+$('#s').addEventListener('input',e=>{sliding=1;S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut,vw=S.view!=='cut';if(ch||vw){S.cut=z;S.mus=null;S.view='cut';if(z==='t-bone'||z==='porterhouse')setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();if(vw)goView();panel(ch)});
+// from another view the picture shrinks to its steak size, but only after the finger lets go, and the slider stays where it is
+const calmDown=()=>{const y=$('#ruler').getBoundingClientRect().top;grow();const d=$('#ruler').getBoundingClientRect().top-y;if(d)scrollBy(0,d)};$('#s').addEventListener('change',calmDown);
 $('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)muscle(b.dataset.m)});
 function muscle(k){S.mus=S.mus===k?null:k;setFace();targets();panel(false)}
 $('#face').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),x=fcx+((e.clientX-r.left)/r.width-.5)*WW,y=fcy+(.5-(e.clientY-r.top)/r.height)*WH,k=NM.find(k=>cur[k]&&inside(cur[k],x,y));if(k)muscle(k);else if(S.mus)muscle(S.mus)});
@@ -416,7 +435,7 @@ theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',the
 {const sel=$('#lang'),go=k=>{try{localStorage.setItem('lang',k)}catch(e){}const f=location.protocol==='file:'?'index.html':'';location.href=(L.code==='en'?'':'../')+(k==='en'?'':k+'/')+f+location.hash};
   sel.addEventListener('change',()=>go(sel.value));let had=null;try{had=localStorage.getItem('lang')}catch(e){}
   const want=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGS[x]);
-  if(!had&&want&&want!==L.code){const b=$('#langhint');b.textContent=LANGS[want];b.lang=want;b.hidden=false;b.addEventListener('click',()=>go(want))}}
+  if(!had&&want&&want!==L.code){const b=$('#langhint');b.innerHTML=`<i>${LANGS[want]}</i><b>${sel.querySelector(`[value=${want}]`).textContent}</b>`;b.setAttribute('aria-label',LANGS[want]);b.lang=want;b.hidden=false;b.addEventListener('click',()=>go(want))}}
 let BOOT=true;const hs=()=>decodeURIComponent(location.hash.slice(1));
 size();choose(byId[hs()]?hs():L.start);/*DEBUG*/
 addEventListener('hashchange',()=>{const h=hs();if(byId[h]&&h!==S.cut)choose(h)});

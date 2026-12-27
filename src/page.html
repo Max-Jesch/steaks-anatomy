@@ -3,7 +3,7 @@
 @font-face{font-family:"Sofia Sans";src:url({{ROOT}}assets/SofiaSans-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url({{ROOT}}assets/SofiaSansExtraCondensed.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-036F,U+1D00-FFFF}
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url({{ROOT}}assets/SofiaSansExtraCondensed-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
-/* Layout: the animal fills the room; a cut list hangs at the left edge, one white butcher's tray at the right holds the steak and its facts. Phone: animal on top, tray below. */
+/* Layout: the animal fills the room; a cut list hangs at the left edge, one white butcher's tray at the right holds the steak and its facts. Phone: cut strip and animal stay pinned, the steak and the knife slide along under them, so all three are on one screen. */
 :root{
   --room:#dfe6ec; --room2:#f3f6f8; --tray:#ffffff; --ink:#17202b; --mute:#566473; --line:#cbd5de; --stamp:#3c2f9c; --stamp-soft:#e7e4f8; --meat:#b3202c;
   --ghost:.36,.42,.52; --shadow:.20;
@@ -18,19 +18,21 @@ html,body{height:100%}
 body{margin:0;background:var(--room);color:var(--ink);font:400 16px/1.45 var(--text);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--stamp);outline-offset:2px;border-radius:3px}
-.app{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,452px);padding-left:0}
-.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 55% 48%,var(--room2),var(--room))}
+.app{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,452px)}
+.top{display:contents}
+.stage{grid-area:1/1;position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 55% 48%,var(--room2),var(--room))}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
 #gl.drag{cursor:grabbing}
-.brand{position:absolute;top:20px;left:max(20px,env(safe-area-inset-left,0px));pointer-events:none}
+.brand{grid-area:1/1;place-self:start;z-index:1;margin:20px 0 0 max(20px,env(safe-area-inset-left,0px));pointer-events:none}
 .brand h1{margin:0;font:800 34px/.9 var(--display);letter-spacing:.01em}
 .brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:min(30ch,24vw);line-height:1.3}
-.lang{position:absolute;top:18px;right:20px;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;z-index:1}
+.lang{grid-area:1/1;place-self:start end;margin:18px 20px 0 0;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;z-index:1}
 .lang select{-webkit-appearance:none;appearance:none;font:500 14px/1.3 var(--text);color:var(--mute);background:var(--tray) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808d9a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:7px;padding:7px 27px 7px 11px;cursor:pointer}
 .lang select:hover{color:var(--ink)}
-.lang button{font:600 14px/1.3 var(--text);background:var(--stamp);color:var(--tray);border-radius:7px;padding:8px 12px}
+.lang button{font:600 14px/1.3 var(--text);background:var(--stamp);color:var(--tray);border-radius:7px;padding:8px 12px;white-space:nowrap}
+.lang button i{font-style:normal}.lang button b{display:none;font-weight:600}
 /* cutting system and cut list: a column over the animal on a wide screen, a strip that stays pinned on a phone */
-.picker{position:absolute;left:max(13px,env(safe-area-inset-left,0px));top:106px;bottom:20px;width:172px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;pointer-events:none}
+.picker{position:absolute;z-index:1;left:max(13px,env(safe-area-inset-left,0px));top:106px;bottom:20px;width:172px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;pointer-events:none}
 .picker>*{pointer-events:auto}
 #sys{flex:none;margin-left:7px}
 #sys button{padding:5px 9px;font-size:13px}
@@ -59,13 +61,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tag.org b{display:block;font-size:15px}
 #lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #lead line{stroke:var(--stamp);stroke-width:1.5}
-.tray{min-width:0;min-height:0;overflow-y:auto;background:var(--tray);border-left:1px solid var(--line);padding-block:22px 34px;padding-left:26px;padding-right:max(26px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.tray{grid-area:1/2;min-width:0;min-height:0;overflow-y:auto;background:var(--tray);border-left:1px solid var(--line);padding-block:22px 34px;padding-left:26px;padding-right:max(26px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .name{margin:0;font:800 60px/.86 var(--display);letter-spacing:.003em;text-wrap:balance}
 .de{margin:7px 0 0;color:var(--mute);font-size:15px;min-height:1.45em}
 .de b{font-weight:600;color:var(--ink)}
 html:not([lang=en]) .onback .de{min-height:2.9em}
 .steak{display:flex;flex-direction:column;gap:10px}
-.face{position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;background:var(--room);overflow:hidden}
+.more{display:contents}
+.face{position:relative;width:100%;aspect-ratio:4/3;max-height:max(150px,calc(100vh - 380px));max-height:max(150px,calc(100svh - 380px));border-radius:8px;background:var(--room);overflow:hidden}
 .face canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .face svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .face svg line{stroke:var(--ink);stroke-width:1.1;filter:drop-shadow(0 0 .8px var(--room)) drop-shadow(0 0 .8px var(--room))}
@@ -129,34 +132,67 @@ details p{margin:8px 0 0}
 details a{color:var(--stamp)}
 .err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
 @media (max-width:1080px){.onback .de{min-height:2.9em}.app{grid-template-columns:minmax(0,1fr) 380px}.name{font-size:52px}
-  .ruler{--g:{{G2}}px}.land{font-size:12px}.zs>*{padding-left:3px;letter-spacing:-.015em}.zs .nar{padding:0;font-size:11.5px;letter-spacing:-.03em}}
-@media (max-width:1080px) and (min-width:861px),(max-width:480px){.zs .xs{color:transparent;text-shadow:none}}
-@media (max-width:860px){
-  html,body{height:auto}
-  .app{display:block}
-  .stage{height:50vh;height:50svh;min-height:300px;position:sticky;top:env(safe-area-inset-top,0px);z-index:1}
-  .brand{top:12px;left:max(16px,env(safe-area-inset-left,0px))}.brand p{display:none}.brand h1{font-size:27px}
-  .picker{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;left:auto;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:0;padding-left:max(16px,env(safe-area-inset-left,0px));background:var(--room);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  #sys{margin:0}#sys button{padding:7px 9px}#sys span{display:none}
-  .cuts{position:relative;min-width:0;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;margin-left:4px;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px);mask-image:linear-gradient(90deg,transparent,#000 12px)}
+  .ruler{--g:{{G2}}px}.land{font-size:12px}.zs>*{padding-left:3px;letter-spacing:-.015em}.zs .nar{padding:0;font-size:11.5px;letter-spacing:-.03em}.zs .xs{color:transparent;text-shadow:none}}
+/* a phone on its side: two columns like the wide screen, everything smaller */
+@media (max-height:520px) and (min-width:561px){
+  .app{grid-template-columns:minmax(0,1fr) minmax(290px,46vw)}
+  .brand{margin-top:11px}.brand p{display:none}.brand h1{font-size:25px}
+  .lang{margin:7px 10px 0 0}.lang select{font-size:13px;padding:5px 24px 5px 9px;background-position:right 9px center}.lang button{font-size:13px;padding:6px 10px}.lang button i{display:none}.lang button b{display:inline}
+  .picker{top:46px;bottom:6px;width:146px;gap:8px}.cuts button{font-size:14px}#sys button{padding:4px 8px}#sys span{display:none}.cuts{gap:9px}
+  .tools{right:10px;bottom:8px}.tools .seg button{padding:5px 9px;font-size:13px}
+  .tray{padding-block:12px 24px;padding-left:16px;padding-right:max(16px,env(safe-area-inset-right,0px));gap:9px}
+  .name{font-size:32px}.onback header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:36px}.de{margin:4px 0 0;font-size:13px;line-height:1.35}html[lang] .onback .de{margin:0;min-height:0}
+  .steak,.knife{gap:4px}.face{max-height:max(130px,min(194px,calc(100vh - 146px)),calc(100vh - 300px));max-height:max(130px,min(194px,calc(100svh - 146px)),calc(100svh - 300px))}
+}
+@media (max-height:520px) and (min-width:561px) and (max-width:760px){.tools .seg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.tools .seg button{background:var(--tray);border:0}.tools .seg button[aria-pressed=true]{background:var(--stamp-soft)}}
+/* phone and narrow window. The same condition stands in app.js */
+@media (max-width:860px) and (min-height:521px),(max-width:560px){
+  html,body{height:auto}html{overflow-anchor:none;scroll-padding-top:calc(max(168px,30vh) + 62px)}
+  .app{display:block;--strip:50px;--safe:env(safe-area-inset-top,0px);--pl:max(16px,env(safe-area-inset-left,0px));--pr:max(16px,env(safe-area-inset-right,0px))}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding-left:var(--pl);padding-right:max(8px,env(safe-area-inset-right,0px))}
+  .brand{place-self:auto;margin:4px 0 0}.brand p{display:none}.brand h1{font-size:min(26px,6.8vw);white-space:nowrap}
+  .lang{place-self:auto;margin:0;gap:6px}.lang select{font-size:13px;padding:6px 24px 6px 9px;background-position:right 9px center}.lang button{font-size:13px;padding:7px 10px}
+  .picker{position:sticky;top:var(--safe);z-index:3;left:auto;bottom:auto;width:auto;height:var(--strip);flex-direction:row;align-items:center;gap:0;padding-left:var(--pl);background:var(--room);border-block:1px solid var(--line)}
+  #sys{margin:0}#sys button{padding:6px 9px}#sys span{display:none}
+  .cuts{position:relative;min-width:0;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;margin-left:4px;padding:7px var(--pr) 7px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px);mask-image:linear-gradient(90deg,transparent,#000 12px)}
   .cuts::-webkit-scrollbar{display:none}
   .cuts section,.cuts ul{display:contents}.cuts h2{display:none}
   .cuts li{flex:none}
-  .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:6px 12px;white-space:nowrap}
-  .off{visibility:hidden}.lang{top:9px;right:max(12px,env(safe-area-inset-right,0px));flex-direction:column;align-items:flex-end;gap:6px}.lang select{font-size:13px;padding:5px 24px 5px 9px;background-position:right 9px center}.lang button{font-size:13px;padding:6px 10px}
-  .tag.org{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:10px}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
-  .tools{right:max(12px,env(safe-area-inset-right,0px));bottom:10px}
-  .tools .seg button{padding:6px 10px;font-size:13px}
-  .tray{position:relative;z-index:2;border-left:0;min-height:calc(100vh - 54px);min-height:calc(100svh - 54px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:visible}
+  .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:5px 12px;white-space:nowrap}
+  .stage{position:sticky;top:calc(var(--safe) + var(--strip));z-index:1;height:clamp(168px,30vh,340px);height:clamp(168px,30svh,340px);border-bottom:1px solid var(--line)}
+  .big .stage{height:clamp(224px,42vh,560px);height:clamp(224px,42svh,560px)}
+  .tools{inset:8px max(8px,env(safe-area-inset-right,0px)) 8px auto;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;pointer-events:none}.tools>*{pointer-events:auto}
+  .tools .seg{order:-1;flex-direction:column}.tools .seg button{padding:6px 10px;font-size:13px}.tools .seg button+button{border-left:0;border-top:1px solid var(--line)}
+  .tools .chip{font-size:13px;padding:6px 10px}
+  .tag.org{left:8px;right:8px;top:auto;bottom:8px}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
+  .tray{border-left:0;overflow:visible;min-height:100vh;min-height:100svh;padding:14px var(--pr) 0 var(--pl);gap:16px}
+  .name{font-size:42px}.de{font-size:14px}
+  .tray.onback{padding-top:9px;gap:9px}
+  .onback header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}html[lang] .onback .de{margin:0;min-height:4.05em;align-content:center;font-size:13px;line-height:1.35}
+  .steak{gap:8px}.knife{gap:3px}.face{aspect-ratio:auto;height:clamp(150px,calc(70vh - 250px),calc(75vw - 24px));height:clamp(150px,calc(70svh - 250px),calc(75vw - 24px));max-height:none}
+  #partsec{margin-top:8px}
+  /* only from here on does the page slide over the animal */
+  .more{display:flex;flex-direction:column;gap:20px;position:relative;z-index:2;background:var(--tray);margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));padding:18px var(--pr) 34px var(--pl);border-top:1px solid var(--line)}
 }
+@media (max-width:860px) and (min-width:600px) and (min-height:521px){
+  .stage{height:clamp(200px,36vh,460px);height:clamp(200px,36svh,460px)}
+  .steak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;align-items:center}.face{height:auto;aspect-ratio:4/3}.steak .row{align-self:start}
+}
+@media (max-width:560px){.lang button i{display:none}.lang button b{display:inline}}
 </style>
-<div class="app">
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><h1>{{NAME}}</h1><p>{{intro}}</p></div>
+    <div class="lang"><select id="lang" aria-label="{{language}}">{{LANGS}}</select><button type="button" id="langhint" hidden></button></div>
+  </header>
+  <div class="picker" id="picker">
+    <div class="seg" role="group" aria-label="{{sys}}" id="sys"><button type="button" data-s="us" aria-pressed="true">{{sys_us}}</button><button type="button" data-s="de" aria-pressed="false">{{sys_de}}</button></div>
+    <nav class="cuts" id="cuts" aria-label="{{cuts}}"></nav>
+  </div>
   <main class="stage" id="stage">
     <canvas id="gl" tabindex="0" aria-label="{{canvas}}"></canvas>
     <svg id="lead" aria-hidden="true"><line id="leadl" x1="0" y1="0" x2="0" y2="0"/></svg>
     <div id="tags"></div>
-    <div class="brand"><h1>{{NAME}}</h1><p>{{intro}}</p></div>
-    <div class="lang"><select id="lang" aria-label="{{language}}">{{LANGS}}</select><button type="button" id="langhint" hidden></button></div>
     <div class="tools">
       <button type="button" class="chip" id="cover" aria-pressed="false" hidden>{{cover}}</button>
       <div class="seg" role="group" aria-label="{{view}}" id="view">
@@ -164,10 +200,6 @@ details a{color:var(--stamp)}
       </div>
     </div>
   </main>
-  <div class="picker" id="picker">
-    <div class="seg" role="group" aria-label="{{sys}}" id="sys"><button type="button" data-s="us" aria-pressed="true">{{sys_us}}</button><button type="button" data-s="de" aria-pressed="false">{{sys_de}}</button></div>
-    <nav class="cuts" id="cuts" aria-label="{{cuts}}"></nav>
-  </div>
   <aside class="tray" id="tray">
     <header><h2 class="name" id="name" tabindex="-1"></h2><p class="de" id="de"></p></header>
     <section class="steak" id="steak">
@@ -184,6 +216,7 @@ details a{color:var(--stamp)}
     </section>
     <section id="partsec"><h3 class="h">{{slice}}</h3><ul class="parts" id="parts"></ul></section>
     <dl id="facts"></dl>
+    <div class="more">
     <section class="eu" id="eu"></section>
     <section class="rank" id="rank"></section>
     <details><summary>{{acc}}</summary>
@@ -194,6 +227,7 @@ details a{color:var(--stamp)}
       <p>{{sources}}: <a href="https://meat.tamu.edu/meat-science/teaching/ansc-307-meats/">{{s_steak}}</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS100SeriesDraft2020.pdf">{{s_usda}}</a>, <a href="https://meat.tamu.edu/?p=4435">{{s_rank}}</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">{{s_ama}}</a>, <a href="https://de.wikipedia.org/wiki/Roastbeef">{{s_dlg}}</a>, <a href="https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/speisen/rostbraten.html">{{s_at}}</a>, <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-d6f82b4e-054e-4a1a-95a7-789a1e46213c/telechargement">{{s_fr}}</a>, <a href="https://projectblue.blob.core.windows.net/media/Default/Trade/MPG/Meat_Purchasing_Guide_2019.pdf">{{s_uk}}</a>, <a href="https://www.usa-beef.org/wp-content/uploads/2020/07/1063.GU%C3%8DA_beef-cuts_espa%C3%B1ol_09oct13.pdf">{{s_es}}</a>, <a href="https://faghta-giagias.blogspot.com/2012/03/blog-post_15.html">{{s_gr}}</a>.</p>
       <p>{{scans}}: {{s_scans}} <a href="https://github.com/Max-Jesch/steaks-anatomy#cow-model">{{s_all}}</a>.</p>
     </details>
+    </div>
   </aside>
 </div>
 <script src="{{ROOT}}assets/three.min.js"></script>
