@@ -1,0 +1,21 @@
+// What the "Organs" view shows for the pig (monogastric omnivore): id in data.json -> name, colour, one line of text
+const ORGANS={
+lungs:['Lungs',[.80,.52,.50],'Six lobes (four right, two left) with a separate upper-right tracheal bronchus. Cooked in Austrian Beuschel and Italian soffritto; banned as food in the US.'],
+heart:['Heart',[.55,.13,.12],'Remarkably close in size and layout to a human heart. Lean, dense and prized braised or stuffed.'],
+windpipe:['Windpipe',[.84,.82,.76],'About 34 stiff cartilage rings keep it open; a side branch feeds the upper right lung directly.'],
+gullet:['Gullet',[.72,.42,.38],'Carries food straight from mouth to stomach — unlike cattle, pigs do not chew the cud.'],
+tongue:['Tongue',[.72,.40,.40],'Long and flexible for rooting and tasting. Simmered, peeled and sliced cold or pressed in aspic.'],
+diaphragm:['Diaphragm',[.62,.20,.17],'The breathing wall separating chest and belly. Its tender muscular rim is Kronfleisch or skirt.'],
+stomach:['Stomach',[.74,.56,.46],'One simple chamber — not four like a cow — with a small blind pouch (diverticulum) on top. Stuffed in Germany as Pfälzer Saumagen.'],
+smallint:['Small intestine',[.80,.56,.50],'About 15 to 18 metres long in a market hog, shortened here. The classic natural casing for bratwurst.'],
+largeint:['Large intestine',[.66,.56,.42],'Coiled into a striking conical helix on the left side of the belly, with a sacculated caecum beside it.'],
+liver:['Liver',[.40,.12,.09],'Deeply split into four main lobes with a fine marbled pattern. The base of German Leberwurst and French pâté.'],
+gall:['Gallbladder',[.42,.50,.24],'Nestled between the right and central lobes of the liver, storing bile to digest fats.'],
+spleen:['Spleen',[.40,.16,.24],'A long, narrow, tongue-shaped strap hugging the left side of the stomach.'],
+kidneys:['Kidneys',[.48,.14,.11],'Smooth and bean-shaped, unlike a cow’s 20-lobed kidneys. Sliced fast for saure Nierchen or stews.'],
+bladder:['Bladder',[.80,.66,.52],'Collects urine from both kidneys. Traditionally cleaned and used to age Italian culatello ham.'],
+womb:['Uterus',[.80,.50,.52],'Two remarkably long, coiled horns built to carry litters of ten or more piglets.'],
+brain:['Brain and spinal cord',[.86,.78,.55],'Rich and delicate; cooked traditionally in Austria as Hirn mit Ei and in US Southern scrambles.'],
+arteries:['Arteries',[.74,.10,.09],'Carry oxygenated blood away from the heart.'],
+veins:['Veins',[.20,.26,.55],'Bring blood back to the heart.'],
+mammary:['Mammary glands',[.86,.64,.60],'Two parallel rows of 12 to 16 teats running along the belly from chest to groin.']};

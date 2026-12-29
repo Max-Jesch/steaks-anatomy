@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Steak’s Anatomy — Χοιρινό: βρες κάθε κοπή σε 3D</title>
+<meta name="description" content="Γύρισε ένα χοιρινό σε 3D, πάτησε όποιον μυ θέλεις και δες ποια κοπή γίνεται. Σύρε το μαχαίρι κατά μήκος της ράχης από τον λαιμό στη μπριζόλα καρέ και στην κόντρα. Με γερμανικές κοπές DLG και τα ονόματα σε Αυστρία, Γαλλία, Ιταλία, Ισπανία, Ελλάδα και Βρετανία.">
+<link rel="canonical" href="https://max-jesch.github.io/steaks-anatomy/el/pig/">
+<link rel="alternate" hreflang="en" href="https://max-jesch.github.io/steaks-anatomy/pig/">
+<link rel="alternate" hreflang="de" href="https://max-jesch.github.io/steaks-anatomy/de/pig/">
+<link rel="alternate" hreflang="el" href="https://max-jesch.github.io/steaks-anatomy/el/pig/">
+<link rel="alternate" hreflang="es" href="https://max-jesch.github.io/steaks-anatomy/es/pig/">
+<link rel="alternate" hreflang="fr" href="https://max-jesch.github.io/steaks-anatomy/fr/pig/">
+<link rel="alternate" hreflang="it" href="https://max-jesch.github.io/steaks-anatomy/it/pig/">
+<link rel="alternate" hreflang="x-default" href="https://max-jesch.github.io/steaks-anatomy/pig/">
+<link rel="icon" type="image/png" href="../../assets/icon.png">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#dfe6ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="Steak’s Anatomy">
+<meta property="og:title" content="Steak’s Anatomy — Χοιρινό: βρες κάθε κοπή σε 3D">
+<meta property="og:description" content="Γύρισε ένα χοιρινό σε 3D, πάτησε όποιον μυ θέλεις και δες ποια κοπή γίνεται. Σύρε το μαχαίρι κατά μήκος της ράχης από τον λαιμό στη μπριζόλα καρέ και στην κόντρα. Με γερμανικές κοπές DLG και τα ονόματα σε Αυστρία, Γαλλία, Ιταλία, Ισπανία, Ελλάδα και Βρετανία.">
+<meta property="og:url" content="https://max-jesch.github.io/steaks-anatomy/el/pig/">
+<meta property="og:image" content="https://max-jesch.github.io/steaks-anatomy/assets/preview-pig-el.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ένα χοιρινό με διάφανο σώμα, όπου φαίνονται ο σκελετός και η χοιρινή ράχη σημειωμένη με κόκκινο, δίπλα σε μια ζωγραφισμένη χοιρινή μπριζόλα">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light}[hidden]{display:none!important}</style>
+<style>
+@font-face{font-family:"Sofia Sans";src:url(../../assets/SofiaSans.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-036F,U+1D00-FFFF}
+@font-face{font-family:"Sofia Sans";src:url(../../assets/SofiaSans-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../../assets/SofiaSansExtraCondensed.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-036F,U+1D00-FFFF}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../../assets/SofiaSansExtraCondensed-greek.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0370-03FF}
+/* Layout: the animal fills the room; a cut list hangs at the left edge, one white butcher's tray at the right holds the steak and its facts. Phone: cut strip and animal stay pinned, the steak and the knife slide along under them, so all three are on one screen. */
+:root{
+  --room:#dfe6ec; --room2:#f3f6f8; --tray:#ffffff; --ink:#17202b; --mute:#566473; --line:#cbd5de; --stamp:#3c2f9c; --stamp-soft:#e7e4f8; --meat:#b3202c;
+  --ghost:.36,.42,.52; --shadow:.20;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif; --text:"Sofia Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --room:#10161d; --room2:#1c2630; --tray:#18212a; --ink:#e9eef3; --mute:#9dabb9; --line:#32404d; --stamp:#b3a8ff; --stamp-soft:#2b2850; --meat:#ff7a78; --ghost:.62,.70,.82; --shadow:.5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --room:#10161d; --room2:#1c2630; --tray:#18212a; --ink:#e9eef3; --mute:#9dabb9; --line:#32404d; --stamp:#b3a8ff; --stamp-soft:#2b2850; --meat:#ff7a78; --ghost:.62,.70,.82; --shadow:.5; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:400 16px/1.45 var(--text);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--stamp);outline-offset:2px;border-radius:3px}
+.app{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,452px)}
+.top{display:contents}
+.stage{grid-area:1/1;position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 55% 48%,var(--room2),var(--room))}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#gl.drag{cursor:grabbing}
+.brand{grid-area:1/1;place-self:start;z-index:2;margin:20px 0 0 max(20px,env(safe-area-inset-left,0px));pointer-events:none}
+.brand h1{margin:0;font:800 34px/.9 var(--display);letter-spacing:.01em}
+.brand p{margin:6px 0 0;color:var(--mute);font-size:14px;max-width:min(30ch,24vw);line-height:1.3}
+.lang{grid-area:1/1;place-self:start end;margin:18px 20px 0 0;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;z-index:2}
+.animals{display:flex;background:var(--tray);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.animals a{padding:7px 11px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap}
+.animals a+a{border-left:1px solid var(--line)}
+.animals a:hover{color:var(--ink)}
+.animals a[aria-current=page]{background:var(--stamp-soft);color:var(--stamp);font-weight:700}
+.lang select{-webkit-appearance:none;appearance:none;font:500 14px/1.3 var(--text);color:var(--mute);background:var(--tray) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808d9a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:7px;padding:7px 27px 7px 11px;cursor:pointer}
+.lang select:hover{color:var(--ink)}
+.lang button{font:600 14px/1.3 var(--text);background:var(--stamp);color:var(--tray);border-radius:7px;padding:8px 12px;white-space:nowrap}
+.lang button i{font-style:normal}.lang button b{display:none;font-weight:600}
+/* cutting system and cut list: a column over the animal on a wide screen, a strip that stays pinned on a phone */
+.picker{position:absolute;z-index:1;left:max(13px,env(safe-area-inset-left,0px));top:106px;bottom:20px;width:172px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;pointer-events:none}
+.picker>*{pointer-events:auto}
+#sys{flex:none;margin-left:7px}
+#sys button{padding:5px 9px;font-size:13px}
+.cuts{flex:1;min-height:0;width:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column;gap:14px;padding:3px 3px 3px 10px}
+.cuts h2{margin:0 0 3px;font:600 12.5px/1.2 var(--text);color:var(--mute)}
+.cuts ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cuts button{display:block;width:100%;padding:2.5px 7px;margin-left:-7px;border-radius:4px;font-size:15px;line-height:1.35}
+.cuts button:hover{background:color-mix(in srgb,var(--stamp) 12%,transparent)}
+.cuts button[aria-pressed=true]{background:var(--stamp);color:var(--tray);font-weight:600}
+.tools{position:absolute;right:20px;bottom:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* how to zoom and move with a mouse, until it has been done once */
+.tip{display:none;position:absolute;right:20px;bottom:66px;max-width:calc(100% - 230px);margin:0;text-align:right;color:var(--mute);font-size:13px;line-height:1.3;pointer-events:none}
+@media (min-width:861px) and (min-height:521px) and (hover:hover) and (pointer:fine){.tip{display:block}}
+/* close up, the cow runs behind the cut list, so the list gets a backdrop */
+@media (min-width:861px),(max-height:520px) and (min-width:561px){.picker:before{content:"";position:absolute;z-index:-1;inset:-106px -70px -20px -20px;background:linear-gradient(90deg,var(--room) 60%,transparent);opacity:0;transition:opacity .25s}.close .picker:before{opacity:.92}}
+.seg{display:flex;background:var(--tray);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{padding:7px 13px;font-size:14px;font-weight:500;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--stamp-soft);color:var(--stamp);font-weight:600}
+.seg button:focus-visible{outline-offset:-3px}
+.chip{background:var(--tray);border:1px solid var(--line);border-radius:7px;padding:7px 13px;font-size:14px;font-weight:500;color:var(--mute)}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--stamp-soft);color:var(--stamp);font-weight:600}
+.tag{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform}
+.tag span{display:block;transform:translate(-50%,-50%);font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--tray);border:1px solid var(--line);color:var(--ink)}
+.tag.cut span{font:800 21px/1 var(--display);padding:5px 9px 4px;background:var(--stamp);color:var(--tray);border-color:transparent;letter-spacing:.015em}
+.tag.hov span{background:var(--ink);color:var(--tray);border-color:transparent;transform:translate(-50%,calc(-100% - 14px))}
+.tag.hov i{font-style:normal;font-weight:500}.tag.hov b+i:before{content:"  ";white-space:pre;opacity:.6}.tag.hov b+i{opacity:.8}
+.tag.org span{white-space:normal;width:max-content;max-width:250px;transform:translate(-50%,-100%);font-size:13.5px;font-weight:400;line-height:1.4;padding:8px 11px 9px;border-radius:7px}
+.tag.org b{display:block;font-size:15px}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lead line{stroke:var(--stamp);stroke-width:1.5}
+.tray{grid-area:1/2;min-width:0;min-height:0;overflow-y:auto;background:var(--tray);border-left:1px solid var(--line);padding-block:22px 34px;padding-left:26px;padding-right:max(26px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.name{margin:0;font:800 60px/.86 var(--display);letter-spacing:.003em;text-wrap:balance}
+.de{margin:7px 0 0;color:var(--mute);font-size:15px;min-height:1.45em}
+.de b{font-weight:600;color:var(--ink)}
+html:not([lang=en]) .onback .de{min-height:2.9em}
+.steak{display:flex;flex-direction:column;gap:10px}
+.face{position:relative;width:100%;aspect-ratio:4/3;max-height:max(150px,calc(100vh - 380px));max-height:max(150px,calc(100svh - 380px));border-radius:8px;background:var(--room);overflow:hidden}
+.face canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.face svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.face svg line{stroke:var(--ink);stroke-width:1.1;filter:drop-shadow(0 0 .8px var(--room)) drop-shadow(0 0 .8px var(--room))}
+.face svg .bar{stroke-width:2}
+.face svg text{font:600 13px var(--text);fill:var(--ink)}
+.face svg text.on{fill:#fff;paint-order:stroke;stroke:rgba(60,8,10,.62);stroke-width:3px;stroke-linejoin:round;font-weight:700;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .seg button{padding:5px 11px;font-size:13.5px}
+.knife{display:flex;flex-direction:column;gap:5px}
+.knife label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--mute)}
+.knife output{white-space:nowrap;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* the range input keeps the value and the keyboard; the visible handle and all dragging live in .grab, because a native handle is too small for a thumb */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:var(--h);margin:0;background:none;pointer-events:none;outline:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3px;background:none;border:0}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;background:none;border:0}
+.ruler{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:3px;--g:66px;--h:30px;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.grab{position:absolute;z-index:1;left:calc(var(--g) + 5px);right:5px;top:0;height:var(--h);pointer-events:none}
+.grab b{position:absolute;top:50%;width:18px;height:28px;margin:-14px 0 0 -9px;border-radius:5px;background:var(--stamp);box-shadow:0 1px 3px rgba(0,0,0,.28);touch-action:none;pointer-events:auto;cursor:grab}
+.grab b:before{content:"";position:absolute;inset:-9px -12px -3px}
+.grab b:after{content:"";position:absolute;inset:8px 6px;border:solid var(--tray);border-width:0 1.5px;opacity:.75}
+.drag .grab b{cursor:grabbing}
+input:focus-visible~.grab b{outline:2px solid var(--stamp);outline-offset:2px}
+@media (pointer:coarse){.ruler{--h:44px}.grab b{width:30px;height:38px;margin:-19px 0 0 -15px;border-radius:8px}.grab b:after{inset:11px 11px}}
+.ruler input{margin-left:var(--g);width:calc(100% - var(--g));margin-bottom:2px}
+.land{display:flex;align-items:center;font-size:12.5px;line-height:21px}
+.land>span{white-space:nowrap;flex:none;width:var(--g);color:var(--mute)}
+.zs{position:relative;flex:1;height:21px;margin:0 5px}
+.zs>*{position:absolute;top:0;height:21px;padding:0 0 0 6px;border-radius:3px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--mute);font-style:normal;white-space:nowrap;overflow:hidden;text-shadow:0 0 3px var(--tray),0 0 3px var(--tray)}
+.zs .nar{padding:0;text-align:center;font-size:12px;letter-spacing:-.015em}
+.zs button:hover{color:var(--ink);background:var(--line)}
+.zs .on{background:color-mix(in srgb,var(--stamp) 20%,transparent);color:var(--stamp);font-weight:700}
+.kn{position:absolute;left:calc(var(--g) + 5px);right:5px;top:calc(var(--h)/2 + 12px);bottom:0;pointer-events:none;z-index:-1}
+.kn i{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--stamp)}
+.parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.parts li{border-bottom:1px solid var(--line)}
+.parts button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;width:100%;padding:9px 6px;margin:0 -6px;width:calc(100% + 12px);border-radius:4px;font-size:15px;line-height:1.4}
+.parts button b{font-weight:700}
+.parts button i{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+.parts button:hover,.parts button[aria-pressed=true]{background:var(--stamp-soft)}
+.tell{margin:4px 0 0;font-size:15px}
+.tell b{font-weight:700}
+.h{margin:0 0 6px;font:700 15px/1.3 var(--text)}
+dl{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:9px 12px;font-size:15.5px}
+dt{color:var(--mute)}dd{margin:0}
+.lk{color:var(--stamp);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lk:hover{text-decoration-thickness:2px}
+.eu p{margin:0 0 11px;font-size:15.5px}
+.eu dl{border-top:1px solid var(--line);padding-top:10px;gap:5px 12px}
+.eu dd{font-weight:600}
+.rank svg{display:block;width:100%;height:auto;overflow:visible}
+.rank text{font:500 12.5px var(--text);fill:var(--mute)}
+.rank text.k{fill:var(--ink);font-weight:600}
+.rank line.t{stroke:var(--line);stroke-width:2}
+.rank line.k{stroke:var(--meat);stroke-width:4}
+.rank p{margin:6px 0 0;font-size:13.5px;color:var(--mute)}
+details{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+details a{color:var(--stamp)}
+.err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+@media (max-width:1080px){.onback .de{min-height:2.9em}.app{grid-template-columns:minmax(0,1fr) 380px}.name{font-size:52px}
+  .ruler{--g:60px}.land{font-size:12px}.zs>*{padding-left:3px;letter-spacing:-.015em}.zs .nar{padding:0;font-size:11.5px;letter-spacing:-.03em}.zs .xs{color:transparent;text-shadow:none}}
+/* a phone on its side: two columns like the wide screen, everything smaller */
+@media (max-height:520px) and (min-width:561px){
+  .app{grid-template-columns:minmax(0,1fr) minmax(290px,46vw)}
+  .brand{margin-top:11px}.brand p{display:none}.brand h1{font-size:25px}
+  .lang{margin:7px 10px 0 0}.lang select{font-size:13px;padding:5px 24px 5px 9px;background-position:right 9px center}.lang button{font-size:13px;padding:6px 10px}.lang button i{display:none}.lang button b{display:inline}
+  .animals a{padding:5px 8px;font-size:13px}
+  .picker{top:46px;bottom:6px;width:146px;gap:8px}.cuts button{font-size:14px}#sys button{padding:4px 8px}#sys span{display:none}.cuts{gap:9px}
+  .tools{right:10px;bottom:8px}.tools .seg button{padding:5px 9px;font-size:13px}
+  .tray{padding-block:12px 24px;padding-left:16px;padding-right:max(16px,env(safe-area-inset-right,0px));gap:9px}
+  .name{font-size:32px}.onback header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:36px}.de{margin:4px 0 0;font-size:13px;line-height:1.35}html[lang] .onback .de{margin:0;min-height:0}
+  .steak,.knife{gap:4px}.face{max-height:max(130px,min(194px,calc(100vh - 146px)),calc(100vh - 300px));max-height:max(130px,min(194px,calc(100svh - 146px)),calc(100svh - 300px))}
+}
+@media (max-height:520px) and (min-width:561px) and (max-width:760px){.tools .seg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.tools .seg button{background:var(--tray);border:0}.tools .seg button[aria-pressed=true]{background:var(--stamp-soft)}}
+/* phone and narrow window. The same condition stands in app.js */
+@media (max-width:860px) and (min-height:521px),(max-width:560px){
+  html,body{height:auto}html{overflow-anchor:none;scroll-padding-top:calc(max(168px,30vh) + 62px)}
+  .app{display:block;--strip:50px;--safe:env(safe-area-inset-top,0px);--pl:max(16px,env(safe-area-inset-left,0px));--pr:max(16px,env(safe-area-inset-right,0px))}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:4px;height:44px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));overflow:hidden}
+  .brand{place-self:auto;margin:2px 0 0;min-width:0;flex:0 1 auto}.brand p{display:none}.brand h1{font-size:min(20px,4.8vw);white-space:nowrap}
+  .lang{place-self:auto;margin:0;gap:4px;flex:none}.lang select{font-size:11.5px;padding:4px 18px 4px 6px;background-position:right 5px center;max-width:86px}.lang button{font-size:11.5px;padding:4px 7px}
+  .animals a{padding:4px 6px;font-size:11.5px}
+  .picker{position:sticky;top:var(--safe);z-index:3;left:auto;bottom:auto;width:auto;height:var(--strip);flex-direction:row;align-items:center;gap:0;padding-left:var(--pl);background:var(--room);border-block:1px solid var(--line)}
+  #sys{margin:0}#sys button{padding:6px 9px}#sys span{display:none}
+  .cuts{position:relative;min-width:0;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;margin-left:4px;padding:7px var(--pr) 7px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px);mask-image:linear-gradient(90deg,transparent,#000 12px)}
+  .cuts::-webkit-scrollbar{display:none}
+  .cuts section,.cuts ul{display:contents}.cuts h2{display:none}
+  .cuts li{flex:none}
+  .cuts button{margin:0;background:var(--tray);border:1px solid var(--line);padding:5px 12px;white-space:nowrap}
+  .stage{position:sticky;top:calc(var(--safe) + var(--strip));z-index:1;height:clamp(270px,50vh,600px);height:clamp(270px,50svh,600px);clip-path:inset(0 0 var(--hid,0px) 0)}
+  .stage:after{content:"";position:absolute;left:0;right:0;bottom:var(--hid,0px);height:1px;background:var(--line)}
+  /* the view buttons belong to the large picture; the steak slides over them */
+  .tools{left:8px;right:max(8px,env(safe-area-inset-right,0px));bottom:8px;justify-content:center;gap:6px}.tools .seg button{padding:6px 11px;font-size:13px;white-space:nowrap}.tools .chip{font-size:13px;padding:6px 10px}
+  .tag.org{left:8px;right:8px;top:auto;bottom:max(48px,calc(8px + var(--hid,0px)))}.tag.org span{transform:none;width:auto;max-width:none;font-size:13px}
+  .tray{border-left:0;overflow:visible;min-height:100vh;min-height:100svh;padding:14px var(--pr) 34px var(--pl);gap:16px}
+  .name{font-size:42px}.de{font-size:14px}
+  .tray.onback{padding-top:9px;gap:9px}
+  .onback header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}html[lang] .onback .de{margin:0;min-height:4.05em;align-content:center;font-size:13px;line-height:1.35}
+  .steak{gap:8px}.knife{gap:3px}.face{aspect-ratio:auto;height:clamp(150px,calc(70vh - 250px),calc(75vw - 24px));height:clamp(150px,calc(70svh - 250px),calc(75vw - 24px));max-height:none}
+  #partsec{margin-top:8px}
+}
+@media (max-width:860px) and (min-width:600px) and (min-height:521px){
+  .steak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;align-items:center}.face{height:auto;aspect-ratio:4/3}.steak .row{align-self:start}
+}
+@media (max-width:560px){.lang button{display:none!important}}
+@media (max-width:420px){.brand h1{font-size:min(19px,4.9vw)}.animals a{padding:4px 6px;font-size:11.5px}.lang select{font-size:11.5px;padding:4px 18px 4px 6px;background-position:right 5px center}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>Steak’s Anatomy</h1><p>Διάλεξε κοπή ή πάτησε το ζώο. Σύρε για να το γυρίσεις.</p></div>
+    <div class="lang"><select id="lang" aria-label="Γλώσσα"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="el" lang="el" selected>Ελληνικά</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option></select><nav class="animals" aria-label="Ζώο"><a href="../../el/" data-a="cow">Μοσχάρι</a><a href="../../el/pig/" data-a="pig" aria-current="page">Χοιρινό</a><a href="../../el/deer/" data-a="deer">Ελάφι</a></nav><button type="button" id="langhint" hidden></button></div>
+  </header>
+  <div class="picker" id="picker">
+    <div class="seg" role="group" aria-label="Κόψε το χοιρινό με τον αμερικανικό ή τον γερμανικό τρόπο" id="sys"><button type="button" data-s="us" aria-pressed="true">ΗΠΑ<span></span></button><button type="button" data-s="de" aria-pressed="false">Γερμανία<span></span></button></div>
+    <nav class="cuts" id="cuts" aria-label="Κοπές"></nav>
+  </div>
+  <main class="stage" id="stage">
+    <canvas id="gl" tabindex="0" aria-label="Χοιρινό σε 3D. Σύρε για να το γυρίσεις, κάνε κύλιση ή τσίμπημα για ζουμ, σύρε με το δεξί κουμπί ή με δύο δάχτυλα για να το μετακινήσεις, πάτησε έναν μυ για να δεις την κοπή του."></canvas>
+    <svg id="lead" aria-hidden="true"><line id="leadl" x1="0" y1="0" x2="0" y2="0"/></svg>
+    <div id="tags"></div>
+    <p class="tip" id="tip">Κύλιση για ζουμ. Σύρε με Shift ή με το δεξί κουμπί για μετακίνηση.</p>
+    <div class="tools">
+      <button type="button" class="chip" id="cover" aria-pressed="false" hidden>Λεπτοί επιφανειακοί μύες</button>
+      <div class="seg" role="group" aria-label="Προβολή" id="view">
+        <button type="button" data-v="cut" aria-pressed="true">Αυτή η κοπή</button><button type="button" data-v="all" aria-pressed="false">Όλοι οι μύες</button><button type="button" data-v="organs" aria-pressed="false">Όργανα</button><button type="button" data-v="hide" aria-pressed="false">Ολόκληρο χοιρινό</button>
+      </div>
+    </div>
+  </main>
+  <aside class="tray" id="tray">
+    <header><h2 class="name" id="name" tabindex="-1"></h2><p class="de" id="de"></p></header>
+    <section class="steak" id="steak">
+      <div class="face"><canvas id="face" width="1040" height="780" aria-label="Τομή της χοιρινής μπριζόλας"></canvas><svg id="facel" viewBox="0 0 400 300" aria-hidden="true"></svg></div>
+      <div class="knife">
+        <label for="s"><span>Σύρε το μαχαίρι στη ράχη</span><output id="so" for="s"></output></label>
+        <div class="ruler" id="ruler"><input id="s" type="range" min="1.0" max="20.8" step="0.05" value="9.5"><div class="grab"><b id="knob"></b></div><div class="kn"><i id="kn"></i></div></div>
+        <p class="tell" id="here"></p>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Κόκαλο" id="bone"><button type="button" data-b="0" aria-pressed="true">Χωρίς κόκαλο</button><button type="button" data-b="1" aria-pressed="false">Με κόκαλο</button></div>
+      </div>
+      <p class="tell" id="tell"></p>
+    </section>
+    <section id="partsec"><h3 class="h">Τι έχει αυτή η φέτα</h3><ul class="parts" id="parts"></ul></section>
+    <dl id="facts"></dl>
+    <section class="eu" id="eu"></section>
+    <section class="rank" id="rank"></section>
+    <details><summary>Πόσο ακριβές είναι;</summary>
+      <p>Το σώμα είναι ένα ανατομικό μοντέλο οικόσιτου χοίρου ~115 kg (Sus scrofa domesticus) από τρισδιάστατες σαρώσεις αληθινών οστών και οργάνων. Το βραχιόνιο, η λεκάνη, η καρδιά και ο εγκέφαλος είναι από χοίρο. Το κρανίο και η γνάθος είναι από αγριόχοιρο και πήραν τη μορφή οικόσιτου χοίρου. Η ωμοπλάτη, η κνήμη και τα οστά των δαχτύλων είναι από νεροβούβαλο, το μηριαίο από βοοειδές και οι περισσότεροι σπόνδυλοι από ελάφι, όλα προσαρμοσμένα στις αναλογίες ενός χοίρου. Ο πήχης, η περόνη, τα πλευρά, ο καρπός, τα μετακάρπια και μετατάρσια οστά και τα υπόλοιπα όργανα μοντελοποιήθηκαν από βιβλία ανατομίας. Κάθε μυς εκτείνεται ανάμεσα στα πραγματικά σημεία πρόσφυσής του και αναπτύχθηκε σύμφωνα με δημοσιευμένες αποδόσεις άπαχου κρέατος (~26 kg ανά ημιμόριο).</p>
+      <p>Τα αμερικανικά όρια ακολουθούν την προδιαγραφή USDA IMPS Series 400 (η σπάλα κόβεται ανάμεσα στο 2ο και το 3ο πλευρό· η ράχη φτάνει ως το ιερό οστό). Τα γερμανικά όρια ακολουθούν τους κανόνες DLG (ο λαιμός Nacken κόβεται ανάμεσα στο 4ο και το 5ο πλευρό· Stielkotelett στα πλευρά 5–14· Lendenkotelett στους οσφυϊκούς σπονδύλους L1–L5). Οι τομές της ράχης αποδίδουν ένα μάτι περίπου 45 cm² με το χαρακτηριστικό τριπλό στρώμα ραχιαίου λίπους.</p>
+      <p>Κανένας κτηνίατρος δεν έχει ελέγξει το μοντέλο και παριστάνει έναν πιθανό χοίρο αγοράς, όχι τη σάρωση ενός συγκεκριμένου ζώου. Οι σύγχρονες εμπορικές φυλές Landrace και Yorkshire έχουν συχνά 15 ή 16 πλευρά· εδώ παρουσιάζεται το κλασικό κτηνιατρικό πρότυπο με 14 πλευρά και 6 οσφυϊκούς σπονδύλους.</p>
+      <p>Τα όρια των χωρών στον χάρακα ακολουθούν τους κανόνες των εγχειριδίων (USDA IMPS 400, DLG, AMA, INAPORC/CIV, AHDB). Τα πραγματικά κρεοπωλεία μετακινούν συχνά το κόψιμο κατά ένα πλευρό και τα τοπικά ονόματα διαφέρουν — αν έχεις αμφιβολία, δείξε την εικόνα στον χασάπη σου.</p>
+      <p>Πηγές: <a href="https://porcine.unl.edu/">UNL Porcine Myology</a>, <a href="https://www.ams.usda.gov/sites/default/files/media/IMPS_400_Fresh_Pork%5B1%5D.pdf">προδιαγραφή χοιρινού USDA IMPS Series 400</a>, <a href="https://porcine.unl.edu/">τρυφερότητα χοιρινών μυών (Wheeler 2000, Seong 2009, UNL)</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">βάση δεδομένων AMA για αυστριακές και γερμανικές χοιρινές κοπές</a>, <a href="https://www.dlg.org/">κανόνες κοπής DLG για τη Γερμανία</a>, <a href="https://www.fleisch-teilstuecke.at/de-at">χοιρινές κοπές AMA για την Αυστρία</a>, <a href="https://www.leporc.com/">γαλλικές χοιρινές κοπές INAPORC / CIV</a>, <a href="https://ahdb.org.uk/pork">οδηγός κοπής χοιρινού AHDB</a>, <a href="https://interporc.com/">ισπανικές χοιρινές κοπές INTERPORC</a>, <a href="https://www.akispetretzikis.com/">ελληνικοί οδηγοί κρεοπωλείου για χοιρινό</a>.</p>
+      <p>Σαρώσεις: RISD Nature Lab (κρανίο αγριόχοιρου, οσφυϊκός σπόνδυλος), julianmalik (γνάθος αγριόχοιρου), portlandmuseum (βραχιόνιο και λεκάνη χοίρου), Visible Heart Laboratories (καρδιά χοίρου), tyork22 (εγκέφαλος χοίρου), Piotr Osypiński (νεροβούβαλος), msorrel, ebauer4 και khiggins (σπόνδυλοι και αστράγαλος ελαφιού), όλα με άδεια <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> και προσαρμοσμένα. Μηριαίο: Smithsonian, CC0. <a href="https://github.com/Max-Jesch/steaks-anatomy#pig-model">Σύνδεσμοι για όλα</a>.</p>
+    </details>
+  </aside>
+</div>
+<script src="../../assets/three.min.js"></script>
+<script src="../../assets/pig.js?v=34b5851a"></script>
+<script>
+const L={"code":"el","home":"gr","lower":false,"unit":"kg","latin":true,"rows":["us","gr","de","at","fr","uk"],"start":"rib-chop","g":66,"ui":{"err3d":"Η βιβλιοθήκη 3D δεν φορτώθηκε. Έλεγξε τη σύνδεση και φόρτωσε ξανά τη σελίδα.","errgl":"Σε αυτόν τον περιηγητή τα γραφικά 3D είναι κλειστά, οπότε το χοιρινό δεν μπορεί να σχεδιαστεί.","nocut":"χωρίς δική του κοπή","rib":"Πλευρό {0}","lumbar":"Οσφυϊκός σπόνδυλος {0}","cm":"εκ.","off":"<b>Χωρίς το κόκαλο<\/b> δεν είναι πια μία μπριζόλα. Το πάνω μάτι είναι άπαχη χοιρινή κόντρα και το μικρό στρογγυλό από κάτω είναι το ψαρονέφρι.","disc":"<b>Ανάμεσα σε δύο σπονδύλους.<\/b> Οι ανοιχτόχρωμοι δακτύλιοι είναι ο δίσκος.","short":"Η πλαϊνή απόφυση είναι κοντή εδώ, γι’ αυτό το T-bone είναι μικρό.","yours1":"<b>Πλευρά της σπάλας (λαιμός):<\/b> τα πλευρά 1 ως 5 έχουν χοντρό καπάκι, τον μυ complexus και πλούσιο ενδομυϊκό λίπος — ζουμερές μπριζόλες που αντέχουν δυνατή φωτιά ή κατσαρόλα.","yours2":"<b>Μέση της ράχης (καρέ):<\/b> τα πλευρά 6 ως 14 δίνουν τις κλασικές μπριζόλες με κυρτό κόκαλο, καθαρό μάτι και μια περιποιημένη λωρίδα λευκού ραχιαίου λίπους.","yours3":"<b>Οσφυϊκή άκρη (κόντρα):<\/b> πίσω από το 14ο πλευρό εμφανίζεται ο σπόνδυλος σε σχήμα T με το ψαρονέφρι φωλιασμένο από κάτω — ψήσε απαλά ως τους 62–63 °C.","where":"Πού","job":"Τι κάνει","plate":"Στο πιάτο","cook":"Μαγείρεμα","also":"Λέγεται και {0}.","slice_us":"Αυτή η φέτα στις ΗΠΑ: {0}","in_us":"Στις ΗΠΑ: {0}","butcher":"Στον Έλληνα χασάπη: {0}","butcher_from":"Στον Έλληνα χασάπη: {0}, από το κομμάτι {1}","part":"Χωρίς δικό του όνομα στην Ελλάδα, ανήκει στο κομμάτι {0}","noname":"Δεν βρέθηκε καθιερωμένο ελληνικό όνομα","europe":"Στην Ευρώπη","other":"Σε άλλες χώρες","here":"Αυτή η φέτα λέγεται {0}.","and":" και ","here_alt":"{0}, αν μείνουν το κόκαλο και το ψαρονέφρι","tender":"Τρυφερότητα","unranked":"Αυτή η κοπή δεν περιλαμβανόταν στη συγκριτική δοκιμή τρυφερότητας των 11 μυών.","rank":"θέση {0} από {1}","tied":"ισοβαθμία στη θέση {0} από {1}","most":"Πιο τρυφερό","tough":"Πιο σκληρό","tick":"Κάθε γραμμή είναι ένας χοιρινός μυς ταξινομημένος κατά τη δύναμη διάτμησης Warner-Bratzler στο ψημένο κρέας (πυρήνας 1,27 εκ.). Οι νεαροί χοίροι 6 μηνών έχουν πιο μαλακό κολλαγόνο από το μοσχάρι, γι’ αυτό οι τιμές είναι συνολικά χαμηλότερες."},"in":{"us":"{0} στις ΗΠΑ","de":"{0} στη Γερμανία","at":"{0} στην Αυστρία","fr":"{0} στη Γαλλία","uk":"{0} στη Βρετανία","gr":"{0} στην Ελλάδα"},"lands":{"us":"ΗΠΑ","de":"Γερμανία","at":"Αυστρία","fr":"Γαλλία","it":"Ιταλία","es":"Ισπανία","gr":"Ελλάδα","uk":"Βρετανία"},"tok":{"bone":"με κόκαλο","sliced":"σε φέτες","some":"σε μερικές περιοχές"},"groups":["Ράχη και πλευρά","Σπάλα και λαιμός","Κοιλιά και λίπος","Μπούτι","Κεφάλι, κότσι, πόδια και ουρά"],"degroups":["Ράχη και λαιμός","Μπούτι","Σπάλα","Κοιλιά και πλευρά","Κεφάλι, κότσι και ουρά"],"face":{"long":["Μάτι καρέ","Ένας μακρύς, ανοιχτόχρωμος μυς από τον λαιμό ως τη λεκάνη. Ήπιος, λεπτόινος και άπαχος — κατέβασέ τον από τη φωτιά στους 62–63 °C."],"spin":["Καπάκι","Πιο σκούρο και πιο λιπαρό από το μάτι. Παχύτερο στην πλευρά της σπάλας, σβήνει πριν από το τελευταίο πλευρό."],"comp":["Complexus","Μυς που σηκώνει τον λαιμό και φτάνει στις μπροστινές μπριζόλες (πλευρά 1 ως 5). Όταν τον βλέπεις, η μπριζόλα είναι πιο ζουμερή."],"mult":["Multifidus","Μια στενή λωρίδα από κοντές ίνες κολλημένη στην ακανθώδη απόφυση κάθε σπονδύλου."],"ilio":["Πλαϊνός μυς","Ένα μικρό οβάλ στην εξωτερική άκρη του ματιού που συνδέει το ένα πλευρό με το άλλο."],"psoas":["Ψαρονέφρι","Κρέμεται κάτω από την οσφυϊκή μοίρα και σχεδόν δεν δουλεύει. Το πιο τρυφερό κομμάτι του χοιρινού, που παχαίνει προς τη λεκάνη."],"glut":["Κιλότο","Ο μεγάλος μυς της λεκάνης καλύπτει τη ράχη στους τελευταίους οσφυϊκούς σπονδύλους — εδώ αρχίζουν οι μπριζόλες κιλότου."]},"organs":{"lungs":["Πνεύμονες","Έξι λοβοί (τέσσερις δεξιά, δύο αριστερά) με ξεχωριστό άνω δεξιό τραχειακό βρόγχο. Μαγειρεύονται στο αυστριακό Beuschel και το ιταλικό soffritto· στις ΗΠΑ απαγορεύονται ως τρόφιμο."],"heart":["Καρδιά","Εντυπωσιακά κοντά σε μέγεθος και δομή με την ανθρώπινη καρδιά. Άπαχη, σφιχτή, ιδανική σιγομαγειρεμένη ή γεμιστή."],"windpipe":["Τραχεία","Περίπου 34 άκαμπτοι δακτύλιοι χόνδρου την κρατούν ανοιχτή· ένας πλάγιος κλάδος τροφοδοτεί απευθείας τον δεξιό άνω λοβό του πνεύμονα."],"gullet":["Οισοφάγος","Πηγαίνει την τροφή κατευθείαν από το στόμα στο στομάχι — αντίθετα με τα βοοειδή, ο χοίρος δεν μηρυκάζει."],"tongue":["Γλώσσα","Μακριά και ευέλικτη για να σκαλίζει και να δοκιμάζει. Σιγοβράζεται, ξεφλουδίζεται και κόβεται κρύα σε φέτες ή σε πηχτή."],"diaphragm":["Διάφραγμα","Το μυϊκό τοίχωμα της αναπνοής ανάμεσα στον θώρακα και την κοιλιά. Η τρυφερή μυϊκή άκρη του είναι το Kronfleisch ή skirt."],"stomach":["Στομάχι","Ένας απλός θάλαμος — όχι τέσσερις όπως στην αγελάδα — με ένα μικρό τυφλό θύλακο (εκκόλπωμα) στο πάνω μέρος. Στη Γερμανία γεμίζεται ως Pfälzer Saumagen."],"smallint":["Λεπτό έντερο","Περίπου 15 με 18 μέτρα σε ένα χοιρινό αγοράς, εδώ συντομευμένο. Το κλασικό φυσικό έντερο για λουκάνικα."],"largeint":["Παχύ έντερο","Τυλιγμένο σε μια εντυπωσιακή κωνική έλικα στην αριστερή πλευρά της κοιλιάς, με το κολπωτό τυφλό δίπλα του."],"liver":["Συκώτι","Βαθιά χωρισμένο σε τέσσερις κύριους λοβούς με λεπτό μαρμάρινο σχέδιο. Η βάση για τη γερμανική Leberwurst και το γαλλικό πατέ."],"gall":["Χοληδόχος κύστη","Φωλιασμένη ανάμεσα στον δεξιό και τον κεντρικό λοβό του συκωτιού, αποθηκεύει τη χολή για την πέψη των λιπών."],"spleen":["Σπλήνα","Μια μακριά, στενή λωρίδα σε σχήμα γλώσσας που αγκαλιάζει την αριστερή πλευρά του στομαχιού."],"kidneys":["Νεφρά","Λεία και σε σχήμα φασολιού, αντίθετα με τα 20λοβα νεφρά της αγελάδας. Τηγανίζονται γρήγορα σε φέτες ή μπαίνουν σε μαγειρευτά."],"bladder":["Ουροδόχος κύστη","Μαζεύει τα ούρα και από τα δύο νεφρά. Παραδοσιακά καθαρίζεται και χρησιμοποιείται για την ωρίμανση του ιταλικού culatello."],"womb":["Μήτρα","Δύο εξαιρετικά μακριά, ελικοειδή κέρατα, φτιαγμένα για να κυοφορούν γέννες δέκα ή και περισσότερων γουρουνόπουλων."],"brain":["Εγκέφαλος και νωτιαίος μυελός","Πλούσιος και ντελικάτος· μαγειρεύεται παραδοσιακά στην Αυστρία ως Hirn mit Ei (μυαλά με αυγά) και στον αμερικανικό Νότο σε ομελέτες."],"arteries":["Αρτηρίες","Μεταφέρουν οξυγονωμένο αίμα μακριά από την καρδιά."],"veins":["Φλέβες","Επιστρέφουν το αίμα πίσω στην καρδιά."],"mammary":["Μαστικοί αδένες","Δύο παράλληλες σειρές από 12 έως 16 θηλές κατά μήκος της κοιλιάς, από το στήθος ως τη βουβωνική χώρα."]},"cuts":{"blade-chop":["Το μπροστινό άκρο της χοιρινής ράχης, πλευρά 3 ως 5, αμέσως πίσω από την ωμοπλάτη.","Κρατά ψηλά το μπροστινό μέρος της σπονδυλικής στήλης και βοηθά να στηρίζεται ο κοντός, μυώδης λαιμός.","Πολλοί σκούροι και ανοιχτόχρωμοι μύες με πλούσια μαρμάρωση, συχνά με ένα κυρτό κομμάτι από το κόκαλο της ωμοπλάτης.","Δυνατό θωράκισμα στη σχάρα ή απαλό σιγομαγείρεμα. Το επιπλέον λίπος την κρατά πολύ πιο ζουμερή από μια μεσαία μπριζόλα."],"rib-chop":["Κατά μήκος της ράχης, πλευρά 6 ως 14, κυρτωμένη πάνω από τον θώρακα.","Σταθεροποιεί τη σπονδυλική στήλη όσο το ζώο περπατά και σκαλίζει, χωρίς να σηκώνει μεγάλο βάρος.","Καθαρό ανοιχτό ροζ μάτι πλαισιωμένο από κυρτό κόκαλο πλευρού και μια τακτοποιημένη στρώση λευκού λίπους από πάνω.","Καυτό τηγάνι ή ολόκληρο καρέ στον φούρνο. Βγάλ’ τη στους 62–63 °C για να μείνει ζουμερό το άπαχο μάτι."],"loin-chop":["Η οσφυϊκή ράχη πίσω από το τελευταίο πλευρό (L1 ως L4), κομμένη μέσα από σπόνδυλο σε σχήμα T.","Το κόκαλο είναι μισός οσφυϊκός σπόνδυλος: πάνω από την πλαϊνή απόφυση κάθεται η κόντρα και από κάτω κρέμεται το ψαρονέφρι.","Το χοιρινό T-bone: ανοιχτόχρωμο οβάλ κόντρας στη μία πλευρά του κόκαλου και τρυφερό μενταγιόν ψαρονέφρι στην άλλη.","Δυνατά και γρήγορα, και μετά ξεκούραση. Κράτα το μικρότερο ψαρονέφρι μακριά από τη δυνατότερη φωτιά."],"sirloin-chop":["Το πίσω άκρο της ράχης, εκεί όπου η μέση συναντά το οστό της λεκάνης (L5 ως το ιερό οστό).","Γεφυρώνει τη σπονδυλική στήλη με τα πίσω πόδια και ξεκινά την ώθηση της λεκάνης.","Πλατύ μείγμα από κόντρα, ψαρονέφρι και πιο σκούρο μυ λεκάνης γύρω από μια σφήνα κόκαλου λεκάνης.","Γρήγορη σχάρα ή απαλό ψήσιμο κατσαρόλας ολόκληρο."],"tenderloin":["Κρυμμένο μέσα στο σώμα κάτω από την οσφυϊκή σπονδυλική στήλη, αόρατο απ’ έξω.","Φέρνει το πίσω πόδι μπροστά σχεδόν χωρίς κόπο. Είναι ο πιο τρυφερός μυς του χοιρινού.","Στενός, μεταξένιος κύλινδρος από ανοιχτόχρωμο κρέας, σχεδόν χωρίς λίπος ή σκληρά νεύρα.","Γρήγορο θωράκισμα και σύντομο ψήσιμο ως τους 62 °C. Μην το μπερδέψεις με το πολύ μεγαλύτερο φιλέτο ράχης."],"baby-back-ribs":["Το πάνω κυρτό μέρος των πλευρών 5 ως 14, που μένει όταν αφαιρεθεί η άπαχη ράχη χωρίς κόκαλο.","Λεπτά φύλλα μυών ανάμεσα στα πλευρά κινούν τον θώρακα σε κάθε αναπνοή.","Κοντά, καμπυλωτά κόκαλα με τρυφερές λωρίδες κρέατος ράχης ανάμεσά τους.","Αργά και χαμηλά στον καπνιστή ή στον φούρνο μέχρι το κρέας να ξεκολλά καθαρά από το κόκαλο."],"country-ribs":["Κομμένα κατά μήκος από το κρεατωμένο μπροστινό άκρο της ράχης και της άνω σπάλας — καθόλου αληθινά πλευρά.","Ενώνει λαιμό, σπονδυλική στήλη και ωμοπλάτη σε ένα πλούσια μαρμαρωμένο σύνολο.","Χοντρές, κρεατωμένες λωρίδες με στρώσεις λίπους, μερικές φορές με ένα κομμάτι χόνδρου ωμοπλάτης.","Αργό ψήσιμο στον φούρνο, σιγομαγείρεμα σε σάλτσα ή χαμηλό κάπνισμα."],"boston-butt":["Η άνω σπάλα και ο λαιμός πάνω από την ωμοπλάτη, από το κρανίο ως το δεύτερο πλευρό.","Στηρίζει το βαρύ κεφάλι στο σκάλισμα και κρατά τον θώρακα αναρτημένο ανάμεσα στα μπροστινά πόδια.","Πλούσια μαρμαρωμένοι σκούροι και ανοιχτόχρωμοι μύες πλεγμένοι με κολλαγόνο και φλέβες λίπους.","Ο βασιλιάς του pulled pork, των carnitas και της ωριμασμένης coppa. Μαγείρεψέ τον αργά μέχρι να μαδάει."],"picnic":["Το κάτω μισό της μπροστινής σπάλας, τυλιγμένο γύρω από το βραχιόνιο οστό ως τον αγκώνα.","Κουβαλά το μπροστινό βάρος του χοίρου και ισιώνει τον αγκώνα σε κάθε βήμα.","Πιο σκούροι, πιο σφιχτοί μύες με χοντρή πέτσα και στρώμα λίπους εξωτερικά.","Ψήσε ολόκληρο με την πέτσα για τραγανό pernil, κάπνισε για pulled pork ή άλεσε για λουκάνικα."],"spareribs":["Το κάτω πλαϊνό μέρος του θώρακα και το στέρνο, σηκωμένα καθαρά από την εσωτερική πλευρά της πανσέτας.","Πλαισιώνει τον θώρακα και κινείται με την αναπνοή. Κόβοντας τον χόνδρο του στέρνου προκύπτουν τα St. Louis-style ribs.","Πιο μακριά, πιο πλατιά και πιο λιπαρά κόκαλα από τα baby backs, γεμάτα πλούσια χοιρινή γεύση.","Κάπνισμα ή αργό ψήσιμο για 4–6 ώρες μέχρι να λιώνουν."],"pork-belly":["Η κάτω, χωρίς κόκαλο πλευρά του κορμού, από πίσω από τη σπάλα ως το πίσω πόδι.","Τέσσερα λεπτά, σταυρωτά στρώματα κοιλιακών μυών κρατούν το βάρος των σπλάχνων.","Εναλλασσόμενες ρίγες από νόστιμο άπαχο κρέας και κρεμώδες λευκό λίπος κάτω από χοντρή πέτσα.","Πάστρωμα και κάπνισμα για μπέικον, αργό μαγείρεμα με σόγια και μπαχαρικά ή ψητό φούρνου με δυνατή φωτιά στο τέλος για τραγανή πέτσα."],"fatback":["Το παχύ φύλλο καθαρού λευκού λίπους ακριβώς πάνω από τη ράχη και τα πλευρά, κάτω από το δέρμα.","Μονώνει τον χοίρο και αποθηκεύει ενέργεια σε τρία ευδιάκριτα στρώματα συνδετικού ιστού.","Σφιχτό, κάτασπρο λίπος χωρίς ίχνος μυϊκών ινών.","Λιώσ’ το σε καθαρό λαρδί, δούλεψέ το σε λουκάνικα ή ωρίμασέ το με μυρωδικά ως ιταλικό lardo."],"ham-inside":["Η μεγάλη εσωτερική πλευρά του μηρού, προς τη μέση γραμμή του σώματος.","Σπρώχνει τον χοίρο μπροστά και φέρνει τα πίσω πόδια προς τα μέσα.","Φαρδύ, άπαχο, ομοιόμορφο κομμάτι με ελάχιστο εσωτερικό λίπος.","Η κλασική κοπή για λεπτά χοιρινά σνίτσελ, άπαχα ψητά και βραστό ζαμπόν."],"ham-outside":["Απλώνεται στην εξωτερική όψη του μηρού από τους γλουτούς προς το γόνατο.","Ο μεγαλύτερος μεμονωμένος μυς του πίσω ποδιού· δίνει δύναμη σε κάθε ώθηση από το έδαφος.","Σφιχτό, ελαφρώς πιο σκούρο κρέας καλυμμένο από λείο στρώμα εξωτερικού λίπους και πέτσας.","Πάστρωσε ολόκληρο ως μπούτι με κόκαλο, σιγομαγείρεψε στην κατσαρόλα ή κόψε για κοκκινιστό."],"ham-eye":["Η στρογγυλεμένη πίσω άκρη του μηρού, ακριβώς κάτω από την ουρά.","Λυγίζει το γόνατο και τραβά το πόδι προς τα πίσω.","Λείος, άπαχος κύλινδρος· στα νεαρά χοιρινά αγοράς είναι εκπληκτικά τρυφερός.","Ψήσε ροζ και κόψε σε λεπτές φέτες ή πάστρωσε μαζί με ολόκληρο το μπούτι."],"ham-knuckle":["Αγκαλιάζει το μπροστινό μέρος του μηριαίου οστού ακριβώς πάνω από την επιγονατίδα.","Ισιώνει το γόνατο και κρατά το βάρος στην όρθια στάση.","Συμπαγής, τρυφερή δέσμη τεσσάρων καθαρών μυών γύρω από το μηριαίο.","Η πιο τρυφερή κοπή του μπουτιού: ιδανική για εσκαλόπ, σνίτσελ και γρήγορα ψητά."],"ham-hock":["Τα μυώδη κάτω πόδια, πάνω από τον αστράγαλο πίσω και πάνω από τον καρπό μπροστά.","Τραβά τα τετραδάκτυλα πόδια μέσα από πυκνές δέσμες τενόντων.","Πλούσιο, σκούρο κρέας τυλιγμένο σε πέτσα γεμάτη κολλαγόνο γύρω από γερά κόκαλα κνήμης.","Σιγόβρασε παστωμένο για σούπες και Eisbein ή ψήσε αργά και κάνε τραγανή την πέτσα για βαυαρική Schweinshaxe."],"trotters":["Τα τετραδάκτυλα άκρα κάτω από τις αρθρώσεις του καρπού και του αστραγάλου.","Δύο κύριες οπλές σηκώνουν το βάρος και δύο μικρότερα νύχια κάθονται πίσω τους.","Σχεδόν καθαρή πέτσα, τένοντες, χόνδρος και κόκαλο — η πιο πλούσια φυσική πηγή ζελατίνης.","Σιγόβρασε για ώρες σε βελούδινο ζωμό tonkotsu ramen, πηχτή ή μαγειρευτά ποδαράκια."],"cheek":["Ο συμπαγής μυς της μάσησης σε κάθε πλευρά του προσώπου του χοίρου.","Δουλεύει σκληρά όλη μέρα μασώντας τροφή και σκαλίζοντας.","Μικρά, σκούρα, έντονα μαρμαρωμένα μαξιλαράκια γεμάτα λεπτό συνδετικό ιστό.","Σιγομαγείρεψε σε μηλίτη, μπίρα ή κόκκινο κρασί μέχρι να τα κόβει το κουτάλι."],"jowl":["Το παχύ λιπαρό μαξιλάρι κάτω από το μάγουλο και τον λαιμό κατά μήκος της κάτω γνάθου.","Προστατεύει τη γνάθο και τον λαιμό όσο το ζώο σκαλίζει το χώμα.","Πυκνό, σφιχτό, μεταξένιο λευκό λίπος διατρεχόμενο από λωρίδες νόστιμου άπαχου κρέατος.","Ωρίμασέ το με μαύρο πιπέρι για ρωμαϊκό guanciale ή κάπνισέ το ως παραδοσιακό μπέικον σιαγόνας."],"tail":["Η στριφτή ουρά από περίπου 20 μικρούς σπονδύλους πίσω από τους γλουτούς.","Διώχνει τις μύγες και δείχνει τη διάθεση.","Πέτσα που γίνεται τραγανή, πλούσιο υποδόριο λίπος και μικροί δακτύλιοι τρυφερού κρέατος γύρω από το κόκαλο.","Σιγομαγείρεψε μέχρι να μελώσει και να μαλακώσει, κάπνισε για φασόλια ή τελείωσε τραγανή στη σχάρα."]},"eu":{"blade-chop":"Οι ΗΠΑ κόβουν τη σπάλα μετά το 2ο πλευρό, αφήνοντας τα πλευρά 3 και 4 στη ράχη ως blade chops. Η Γερμανία, η Αυστρία, η Γαλλία και η Βρετανία κόβουν μετά το 4ο πλευρό, οπότε αυτές οι μαρμαρωμένες φέτες μένουν στον λαιμό.","rib-chop":"Η Γερμανία και η Αυστρία χωρίζουν τη ράχη στο τελευταίο πλευρό σε Stielkotelett (πλευρά) και Lendenkotelett (οσφύς). Στην Ελλάδα η ράχη χωρίζεται σε σπαλομπριζόλα, καρέ και κόντρα, ενώ η Βρετανία λέει όλο το τμήμα από το 5ο πλευρό ως τον L5 απλώς loin.","loin-chop":"Οι Γάλλοι χασάπηδες λένε αυτή την εξωτερική κόντρα «filet» και κρατούν το «filet mignon» για το ψαρονέφρι από κάτω. Στη Γερμανία το τοπικό όνομα Lummer σημαίνει το ίδιο οσφυϊκό τμήμα.","sirloin-chop":"Κλασική διαφορά συνόρων: οι Αμερικανοί χασάπηδες αφήνουν τη λεκάνη στο πίσω μέρος της ράχης ως sirloin chops, ενώ η Ελλάδα (κιλότο), η Γερμανία (Hüfte), η Αυστρία (Schlussbraten) και η Βρετανία (chump) την κόβουν μαζί με το μπούτι.","tenderloin":"Παντού ο ίδιος τρυφερός εσωτερικός μυς. Στη Γαλλία λέγεται filet mignon — μην το μπερδέψεις με το σκέτο «filet» (την κόντρα). Στην Ελλάδα λέγεται ψαρονέφρι.","baby-back-ribs":"Λιγότερο συνηθισμένα στους παραδοσιακούς γερμανικούς πάγκους, γιατί τα κόκαλα μένουν συνήθως πάνω στο Stielkotelett. Ζήτησε από τον χασάπη παϊδάκια ράχης, Kotelettrippchen ή Loin Ribs.","country-ribs":"Δεν είναι αληθινά πλευρά — κόβονται από το κρεατωμένο μπροστινό άκρο της ράχης και της άνω σπάλας. Στη Γερμανία το πιο κοντινό κομμάτι είναι η Dicke Rippe.","boston-butt":"Δύο διάσημες παγίδες: το αμερικανικό «Boston butt» είναι η άνω σπάλα και ο λαιμός, όχι το πίσω μέρος — πήρε το όνομά του από τα βαρέλια συσκευασίας της αποικιακής εποχής. Και το παραδοσιακό βρετανικό «spare rib» είναι αυτό το κομμάτι του λαιμού, όχι πλευρά κοιλιάς.","picnic":"Οι Ευρωπαίοι χασάπηδες χωρίζουν το μπροστινό τέταρτο καθαρά σε λαιμό και σπάλα, αντί για την οριζόντια αμερικανική τομή σε Boston butt και picnic.","spareribs":"Βγαίνουν απευθείας από την εσωτερική πλευρά της πανσέτας — στην Ελλάδα είναι ο σιδηρόδρομος. Στη Βρετανία το «spare rib» σήμαινε παραδοσιακά τον λαιμό, γι’ αυτό τα σούπερ μάρκετ τα γράφουν πια belly ribs ή American spare ribs.","pork-belly":"Η άπαστη πανσέτα γίνεται αμερικανικό μπέικον, ιταλική pancetta, ισπανική panceta και βαυαρικό τραγανό Wammerl.","fatback":"Καθαρό υποδόριο ραχιαίο λίπος σε τρεις στρώσεις, που στη Γερμανία πουλιέται φρέσκο ως grüner Speck ή ωριμάζει με δεντρολίβανο σε μάρμαρο ως ιταλικό lardo.","ham-inside":"Η κορυφαία κοπή για σνίτσελ από το γερμανικό Schinken και το αυστριακό Schlögel — στην Ελλάδα είναι το τρανς.","ham-outside":"Στη Γερμανία και την Αυστρία αυτός ο εξωτερικός μυς του μηρού πουλιέται συχνά μαζί με το διπλανό νουά (Rolle) για ψητά και ζαμπόν.","ham-eye":"Ο καθαρός κυλινδρικός μυς στο πίσω μέρος του μπουτιού (νουά), που συνήθως μένει μέσα σε ένα ολόκληρο παστωμένο ζαμπόν.","ham-knuckle":"Το στρογγυλό τετραμυϊκό μπροστινό μέρος του μηρού (στρογγυλό) — στη Βρετανία λέγεται thick flank, παρότι βρίσκεται στο πόδι και όχι στην κοιλιά.","ham-hock":"Ένα κομμάτι, δύο γερμανικά κλασικά: η βόρεια Γερμανία το παστώνει και το σιγοβράζει λευκό ως Eisbein· η Βαυαρία και η Αυστρία το ψήνουν φρέσκο με φουσκωτή τραγανή πέτσα ως Schweinshaxe ή Stelze.","trotters":"Τα ίδια τετραδάκτυλα πόδια παντού, περιζήτητα όπου φτιάχνονται πλούσιοι ζωμοί ζελατίνης ή πηχτή.","cheek":"Ο άπαχος, πλούσιος σε κολλαγόνο μυς της γνάθου — ξεχωριστός από τη λιπαρή σιαγόνα ακριβώς από κάτω του.","jowl":"Στην Ιταλία αυτό το λιπαρό μαξιλάρι του λαιμού ωριμάζει σε guanciale· στη βόρεια Γερμανία μπαίνει στη Leberwurst και σε χειμωνιάτικα μαγειρευτά με λαχανίδα.","tail":"Η ίδια κοπή παντού, πλούσια σε πέτσα και κολλαγόνο."},"decuts":{"de-nacken":{"w":"Από το κεφάλι ως το 4ο πλευρό, κομμένος καθαρά ανάμεσα στο 4ο και το 5ο πλευρό κατά DLG.","l":"Πλούσια μαρμαρωμένοι σκούροι και ανοιχτόχρωμοι μύες πλεγμένοι με ρίγες λίπους.","c":"Το γερμανικό κλασικό της σχάρας (Nackensteak), ολόκληρο ψητό (Kammbraten) ή pulled pork.","x":"Η Γερμανία, η Αυστρία, η Γαλλία και η Βρετανία χωρίζουν τον λαιμό μετά το 4ο πλευρό. Οι ΗΠΑ κόβουν μετά το 2ο και τον ενώνουν με την άνω σπάλα ως Boston butt."},"de-stielkotelett":{"w":"Η μακριά ράχη των πλευρών από το 5ο ως το τελευταίο (14ο πλευρό), με το κυρτό κόκαλο πάνω της.","c":"Τηγάνι ή σχάρα σε μπριζόλες, ή ολόκληρο στον φούρνο με το κόκαλο ως Kasseler ή Krustenbraten.","x":"Ξεκινά από το 5ο πλευρό κατά τους κανόνες DLG, ενώ η αμερικανική μπριζόλα καρέ αρχίζει ένα πλευρό πιο πίσω."},"de-lendenkotelett":{"w":"Η οσφυϊκή ράχη πίσω από το τελευταίο πλευρό (L1 ως L5), πάνω από το ψαρονέφρι.","c":"Σύντομο, δυνατό ψήσιμο με το κόκαλο (με ένα κομμάτι ψαρονέφρι από κάτω) ή ξεκοκαλισμένο ως Lummerbraten.","x":"Γύρισε στο «Με κόκαλο» και το ψαρονέφρι κάθεται κάτω από το κόκαλο T, σαν ένα μικρό μοσχαρίσιο T-bone."},"de-huefte":{"c":"Ψήσε το ροζ ή κόψε το σε τρυφερές μπριζόλες και μενταγιόν.","x":"Στη Γερμανία η Hüfte ανήκει στο μπούτι (Schinken), όχι στη ράχη. Οι Αμερικανοί χασάπηδες την κρατούν στο πίσω μέρος της ράχης ως sirloin."},"de-oberschale":{"c":"Πρώτη επιλογή για χοιρινό σνίτσελ, ρολάκια (Rouladen) και άπαχα ψητά."},"de-unterschale":{"w":"Η εξωτερική και πίσω πλευρά του μπουτιού.","c":"Ψητό κατσαρόλας, παστωμένο ζαμπόν ή κύβοι για μαγειρευτό.","x":"Πουλιέται συχνά με το νουά (Rolle) ακόμα ενωμένο."},"de-nuss":{"c":"Τρυφερά σνίτσελ, μενταγιόν και άπαχα κυριακάτικα ψητά."},"de-schulter":{"w":"Ολόκληρη η μπροστινή ωμοπλάτη και ο βραχίονας, χωρισμένα από τον λαιμό.","c":"Κλασικό Schäufele, Krustenbraten, γκούλας και λουκάνικα bratwurst.","x":"Η Γερμανία χωρίζει ολόκληρη τη σπάλα (Schulter/Bug) κάθετα από τον λαιμό, αντί για την οριζόντια αμερικανική διαίρεση Boston butt / picnic."},"de-dicke-rippe":{"w":"Ο χοντρός, κρεατωμένος μπροστινός θώρακας και το στήθος κάτω από τη σπάλα (πλευρά 1 ως 5).","l":"Γενναιόδωρες στρώσεις ζουμερού κρέατος και λίπους πάνω από τα μπροστινά πλευρά.","c":"Κλασικό αργοψημένο χοιρινό φούρνου, σιγομαγειρεμένο με μαύρη μπίρα ή καπνιστό.","x":"Καθαρά γερμανική κοπή χωρίς ακριβές αμερικανικό ταίρι — πιο κοντά στα country-style ribs και τη μπροστινή άκρη της πανσέτας."},"de-bauch":{"c":"Ψητό Krustenbraten με τραγανή πέτσα, σιγομαγειρεμένη πανσέτα, καπνιστό μπέικον ή λωρίδες στη σχάρα."}}},LANGS={"en":"View in English","de":"Auf Deutsch ansehen","el":"Δες το στα ελληνικά","es":"Ver en español","fr":"Voir en français","it":"Vedi in italiano"},A={"id":"pig","nRibs":14,"nLoin":6,"sMin":1.0,"sMax":20.8,"sLoin":14.5,"sDef":9.5,"boneCuts":["rib-chop","loin-chop","blade-chop","sirloin-chop","de-stielkotelett","de-lendenkotelett"],"noFiletBoneless":["de-lendenkotelett"],"noXray":["neck","cheek","jowl"],"defaultDe":"de-stielkotelett","backUs":[["boston-butt",1.0,2.5,""],["blade-chop",2.5,5.5,"Blade"],["rib-chop",5.5,14.5,null],["loin-chop",14.5,18.5,"Loin"],["sirloin-chop",18.5,20.8,""]],"backDeIds":["de-nacken","de-stielkotelett","de-lendenkotelett","de-huefte"],"backOwner":{"us":{"long_loin":"loin-chop","mult_loin":"loin-chop","ilio_loin":"loin-chop","psoas":"tenderloin","sirloin":"sirloin-chop"},"de":{"backribs":"de-kotelettrippchen"},"skipUs":["country-ribs"]},"pm":{"long":[[4.5,"long_collar"],[14.5,"long_rib"],[99,"long_loin"]],"spin":[[4.5,"spin_collar"],[99,"spin_rib"]],"comp":[[4.5,"comp_collar"],[99,"comp_rib"]],"mult":[[4.5,"mult_collar"],[14.5,"mult_rib"],[99,"mult_loin"]],"ilio":[[14.5,"ilio_rib"],[99,"ilio_loin"]],"psoas":[[99,"psoas"]],"glut":[[99,"sirloin"]]},"ribTags":{"rib-chop":[6,14],"blade-chop":[3,5]},"face":{"style":1,"minH":12.2,"bar":5,"vScale":0.68,"slabW":0.16,"slabH":0.12,"slabScale":1.25,"liftSmall":0.18,"liftBig":0.22,"compMax":7.2,"spinMax":12.4,"ilioMax":16.0,"glutMin":18.4,"spineTips":[[1,10.5],[5,9.6],[10,7.6],[14.5,5.8]],"wingLen":[[14.5,5.6],[17.5,7.6],[20.8,6.4]],"tellCut":"all","tellSplits":[5.5,14.5]},"coat":{"species":1,"frontX":0.374,"footRear":-0.159,"footFront":-0.169,"footSplit":-0.05,"tailX":-0.99,"tailY":-0.99,"cheek":[0.474,0.078,0.075,0.025],"eye":[0.516,0.15,0.057],"muzzle":[0.592,0.617,0.637,0.657],"udder":[-0.05,-0.16,0.14],"reach":[0.667,1.338]},"cam":{"cx":-0.002,"cyBack":0.07,"cyNorm":-0.02,"near":0.28,"groundY":-0.351,"shW":1.9,"shH":1.0,"keepX":0.62,"keepY2":0.14,"keepZ2":0.1,"keepYOff":0.01},"shearRange":[5.0,13.5],"fatParts":["fatback","jowl"],"hideOrgan":"mammary"};
+// Warner-Bratzler shear force (lb, 1.27 cm cooked core) for 10 major pork muscles.
+// Synthesized from UNL Porcine Myology (National Pork Board), Wheeler et al. (2000) and Seong et al. (2009).
+// Market pigs are slaughtered at 5-6 months, so collagen cross-linking is lower and shear force runs lower than beef.
+const SHEAR=[
+['Psoas major',5.7],['Subscapularis',6.4],['Infraspinatus',6.6],['Serratus ventralis',7.3],
+['Longissimus dorsi',7.9],['Rectus femoris',8.8],['Gluteus medius',9.3],['Triceps brachii',9.7],
+['Semitendinosus',10.5],['Semimembranosus',11.2],['Biceps femoris',12.5]];
+const GROUPS=['Loin and ribs','Shoulder and neck','Belly and fat','Ham (hind leg)','Head, hock, feet and tail'];
+const B_RIB='long_rib spin_rib comp_rib mult_rib ilio_rib'.split(' ');
+const CUTS=[
+{id:'blade-chop',n:'Blade chop',g:0,p:['long_collar','spin_collar','comp_collar','mult_collar','long_rib','spin_rib','comp_rib'],s:4.0,rg:[2.5,5.5],sh:['Serratus ventralis','Longissimus dorsi'],v:[38,22,1.5,.18,.12],
+ w:'The front end of the pork loin, ribs 3 to 5, right behind the shoulder blade.',
+ j:'Holds the front spine up and helps carry the short, muscular neck.',
+ l:'Several dark and pale muscles woven with marbling, often with a curved sliver of shoulder blade bone.',
+ c:'Sear hot or braise gently. The extra marbling keeps it far juicier than a centre chop.'},
+{id:'rib-chop',n:'Rib chop',g:0,p:B_RIB,s:9.5,rg:[5.5,14.5],sh:['Longissimus dorsi'],v:[35,22,1.5,.02,.12],
+ w:'Along the top of the back, ribs 6 to 14, curved over the ribcage.',
+ j:'Steadies the spine while the pig walks and roots. It does little heavy lifting.',
+ l:'A clean pale-pink eye framed by a curved rib bone and topped with a neat cap of white backfat.',
+ c:'Hot pan or roast whole as a rack of pork. Pull at 62–63 °C so the lean eye stays juicy.'},
+{id:'loin-chop',n:'Center loin chop',g:0,p:['long_loin','mult_loin','ilio_loin','psoas'],s:16.5,rg:[14.5,18.5],sh:['Psoas major','Longissimus dorsi'],v:[142,20,1.45,-.18,.12],
+ w:'The lumbar back behind the last rib (L1 to L4), sawn through a T-shaped vertebra.',
+ j:'The bone is half a lumbar vertebra: loin sits above its side wing and tenderloin hangs below it.',
+ l:'The pork T-bone: a pale oval of loin on one side of the bone and a tender medallion of filet on the other.',
+ c:'Hot and fast, then rest. Keep the smaller tenderloin side off the fiercest heat.'},
+{id:'sirloin-chop',n:'Sirloin chop',g:0,p:['long_loin','mult_loin','psoas','sirloin'],s:19.5,rg:[18.5,20.8],sh:['Gluteus medius','Psoas major','Longissimus dorsi'],v:[148,24,1.45,-.30,.12],
+ w:'The rear of the loin where the lower back meets the hip bone (L5 to the sacrum).',
+ j:'Bridges the spine to the hind legs and starts the hip drive.',
+ l:'A broad mix of loin, tenderloin and darker hip muscle around a wedge of hip bone.',
+ c:'Grill quickly or braise gently as a sirloin roast.'},
+{id:'tenderloin',n:'Pork tenderloin',g:0,p:['psoas'],s:17.5,sh:['Psoas major'],v:[150,-6,1.4,-.24,.08],
+ w:'Tucked inside the body under the lumbar spine, hidden from the outside.',
+ j:'Swings the hind leg forward with almost no strain. It is the most tender muscle in the pig.',
+ l:'A narrow, silky cylinder of pale meat with almost no fat or chewy sinew.',
+ c:'Flash-sear and roast quickly to 62 °C. Never confuse it with a much larger pork loin roast.'},
+{id:'baby-back-ribs',n:'Baby back ribs',g:0,p:['backribs'],sh:[],v:[25,10,1.45,.04,.06],
+ w:'The upper curved part of ribs 5 to 14, left behind when the boneless loin is lifted off.',
+ j:'Thin sheets of muscle between the ribs move the chest with every breath.',
+ l:'Short, arched bones with tender strips of loin meat between them.',
+ c:'Low and slow in the smoker or oven until the meat pulls cleanly from the bone.'},
+{id:'country-ribs',n:'Country-style ribs',g:1,p:['long_collar','spin_collar','comp_collar','serratus'],sh:['Serratus ventralis','Longissimus dorsi'],v:[42,20,1.45,.26,.12],
+ w:'Split lengthwise from the meaty blade end of the loin and upper shoulder, not true ribs at all.',
+ j:'Connects the neck, spine and shoulder blade into one heavily marbled block.',
+ l:'Thick, meaty strips layered with fat, sometimes holding a piece of shoulder blade cartilage.',
+ c:'Slow-roast, braise in sauce or smoke low and slow.'},
+{id:'boston-butt',n:'Boston butt',g:1,p:['neck','supra','infra','teres','serratus'],sh:['Subscapularis','Infraspinatus','Serratus ventralis'],v:[46,16,1.5,.28,.12],
+ w:'The upper shoulder and neck, above the shoulder blade from the skull back to the second rib.',
+ j:'Supports the heavy head for rooting and hangs the ribcage between the front legs.',
+ l:'Richly marbled dark and light muscles threaded with collagen and seams of fat.',
+ c:'The king of pulled pork, carnitas and dry-cured coppa. Cook low and slow until it shreds.'},
+{id:'picnic',n:'Picnic shoulder',g:1,p:['triceps','arm','brisket'],sh:['Triceps brachii'],v:[30,4,1.45,.25,-.05],
+ w:'The lower half of the front shoulder, wrapping the upper arm bone down to the elbow.',
+ j:'Carries the front weight of the pig and straightens the elbow at every step.',
+ l:'Darker, firmer muscles with a thick rind of skin and fat on the outside.',
+ c:'Roast whole skin-on for crispy pernil, smoke for pulled pork, or grind for sausage.'},
+{id:'spareribs',n:'Spareribs',g:2,p:['spareribs'],sh:[],v:[14,-4,1.45,.04,-.06],
+ w:'The lower side of the ribcage and breastbone, lifted cleanly off the inside of the pork belly.',
+ j:'Frames the chest and moves with breathing. Trimming off the sternum cartilage makes St. Louis-style ribs.',
+ l:'Longer, flatter, fattier bones than baby backs, packed with rich pork flavour.',
+ c:'Smoke or bake low and slow for 4–6 hours until tender.'},
+{id:'pork-belly',n:'Pork belly',g:2,p:['belly'],sh:[],v:[16,-18,1.5,-.06,-.08],
+ w:'The boneless underside of the torso, running from behind the shoulder to the hind leg.',
+ j:'Four thin, cross-grained layers of belly muscle carry the weight of the gut.',
+ l:'Alternating stripes of rich lean meat and creamy white fat under a thick skin.',
+ c:'Cure and smoke for bacon, braise in soy and spices, or roast slow then blast hot for crackling.'},
+{id:'fatback',n:'Fatback',g:2,p:['fatback'],sh:[],v:[42,30,1.55,-.04,.22],
+ w:'The thick sheet of pure white fat lying directly over the loin and ribs beneath the skin.',
+ j:'Insulates the pig and stores energy in three distinct connective-tissue layers.',
+ l:'Firm, snowy white fat with zero muscle fibres.',
+ c:'Render into clean lard, emulsify into sausage, or cure with herbs as Italian lardo.'},
+{id:'ham-inside',n:'Ham (inside / top)',g:3,p:['ham_in'],sh:['Semimembranosus'],v:[208,-2,1.45,-.36,-.02],
+ w:'The large inner side of the thigh, facing the midline.',
+ j:'Drives the pig forward and pulls the hind legs inward.',
+ l:'Broad, lean, even-grained block with very little internal fat.',
+ c:'The classic cut for thin pork schnitzel, lean roasts and cooked ham.'},
+{id:'ham-outside',n:'Ham (outside / bottom)',g:3,p:['ham_out'],sh:['Biceps femoris'],v:[162,6,1.45,-.38,-.02],
+ w:'Sweeps across the outer face of the thigh from the rump down towards the knee.',
+ j:'The biggest single muscle in the hind leg. It powers every push off the ground.',
+ l:'Firm, slightly darker meat covered by a smooth layer of outside fat and rind.',
+ c:'Cure whole as bone-in ham, braise slowly as a pot roast, or cut for stew.'},
+{id:'ham-eye',n:'Ham (eye)',g:3,p:['ham_eye'],sh:['Semitendinosus'],v:[200,8,1.4,-.44,.0],
+ w:'The rounded rear edge of the thigh, tucked directly below the tail.',
+ j:'Bends the knee and pulls the leg back.',
+ l:'A smooth, lean cylinder; in young market pigs it is surprisingly tender.',
+ c:'Roast pink and slice thin, or cure as part of a whole ham.'},
+{id:'ham-knuckle',n:'Ham (knuckle)',g:3,p:['ham_knuckle'],sh:['Rectus femoris'],v:[58,4,1.4,-.30,-.02],
+ w:'Wraps the front of the thigh bone just above the kneecap.',
+ j:'Straightens the knee and carries weight while standing.',
+ l:'A compact, tender bundle of four clean muscles around the femur.',
+ c:'The tenderest ham cut: ideal for escalopes, schnitzel and quick roasts.'},
+{id:'ham-hock',n:'Ham hock',g:4,p:['hock_f','hock_h'],sh:[],v:[25,-4,1.65,-.05,-.18],
+ w:'The muscular lower legs above the ankle in back and above the wrist in front.',
+ j:'Pulls the four-toed feet through dense bundles of tendons.',
+ l:'Rich, dark meat wrapped in collagen-packed skin around sturdy lower-leg bones.',
+ c:'Simmer cured for soups and Eisbein, or roast slow then crisp the skin for Bavarian Schweinshaxe.'},
+{id:'trotters',n:'Trotters',g:4,p:['trotters'],sh:[],v:[28,-8,1.6,-.02,-.28],
+ w:'The four-toed feet below the wrist and ankle joints.',
+ j:'Two main hooves bear weight and two smaller dewclaws sit behind them.',
+ l:'Almost pure skin, tendon, cartilage and bone — nature’s richest source of gelatine.',
+ c:'Simmer for hours into silky tonkotsu ramen broth, headcheese or braised trotters.'},
+{id:'cheek',n:'Pork cheek',g:4,p:['cheek'],sh:[],v:[52,6,1.25,.42,.08],
+ w:'The compact jaw muscle on each side of the pig’s face.',
+ j:'Works hard all day chewing feed and rooting.',
+ l:'Small, dark, intensely marbled pads full of fine connective tissue.',
+ c:'Braise slowly in cider, beer or red wine until a spoon cuts straight through.'},
+{id:'jowl',n:'Pork jowl',g:4,p:['jowl'],sh:[],v:[52,-6,1.25,.38,-.02],
+ w:'The thick fatty pad beneath the cheek and throat along the lower jaw.',
+ j:'Cushions the jaw and throat while rooting in soil.',
+ l:'Dense, firm, silky white fat streaked with ribbons of flavourful lean.',
+ c:'Dry-cure with black pepper for Roman guanciale, or smoke as Southern hog jowl bacon.'},
+{id:'tail',n:'Pig’s tail',g:4,p:['pigtail'],sh:[],v:[205,12,1.3,-.52,.08],
+ w:'The curled tail of about 20 small vertebrae extending behind the rump.',
+ j:'Swats flies and signals mood.',
+ l:'Crispy-prone skin, rich subcutaneous fat and tiny rings of tender meat around the bone.',
+ c:'Braise until sticky and tender, smoke for beans, or finish crisp on the grill.'}
+];
+const FACE={
+long:{n:'Loin eye',lat:'Longissimus',t:'One long pale muscle running from neck to hip. Mild, fine-grained and lean — pull it off the heat at 62–63 °C.'},
+spin:{n:'Cap',lat:'Spinalis',t:'Darker and more marbled than the eye. Thickest at the shoulder end and tapering out before the last rib.'},
+comp:{n:'Complexus',lat:'Semispinalis capitis',t:'A neck-lifting muscle that reaches into the blade chops (ribs 1 to 5). Seeing it means a juicier shoulder-end chop.'},
+mult:{n:'Multifidus',lat:'Multifidus',t:'A narrow strip of short fibres hugging the spinous process of each vertebra.'},
+ilio:{n:'Rib strap',lat:'Iliocostalis',t:'A small oval along the outer edge of the eye linking rib to rib.'},
+psoas:{n:'Tenderloin',lat:'Psoas major',t:'Hangs under the lumbar spine and barely works. The most tender cut on the pig, swelling towards the hip.'},
+glut:{n:'Sirloin',lat:'Gluteus medius',t:'The main hip muscle overlaps the loin at the last lumbar vertebrae — this is where sirloin chops begin.'}};
+// What the "Organs" view shows for the pig (monogastric omnivore): id in data.json -> name, colour, one line of text
+const ORGANS={
+lungs:['Lungs',[.80,.52,.50],'Six lobes (four right, two left) with a separate upper-right tracheal bronchus. Cooked in Austrian Beuschel and Italian soffritto; banned as food in the US.'],
+heart:['Heart',[.55,.13,.12],'Remarkably close in size and layout to a human heart. Lean, dense and prized braised or stuffed.'],
+windpipe:['Windpipe',[.84,.82,.76],'About 34 stiff cartilage rings keep it open; a side branch feeds the upper right lung directly.'],
+gullet:['Gullet',[.72,.42,.38],'Carries food straight from mouth to stomach — unlike cattle, pigs do not chew the cud.'],
+tongue:['Tongue',[.72,.40,.40],'Long and flexible for rooting and tasting. Simmered, peeled and sliced cold or pressed in aspic.'],
+diaphragm:['Diaphragm',[.62,.20,.17],'The breathing wall separating chest and belly. Its tender muscular rim is Kronfleisch or skirt.'],
+stomach:['Stomach',[.74,.56,.46],'One simple chamber — not four like a cow — with a small blind pouch (diverticulum) on top. Stuffed in Germany as Pfälzer Saumagen.'],
+smallint:['Small intestine',[.80,.56,.50],'About 15 to 18 metres long in a market hog, shortened here. The classic natural casing for bratwurst.'],
+largeint:['Large intestine',[.66,.56,.42],'Coiled into a striking conical helix on the left side of the belly, with a sacculated caecum beside it.'],
+liver:['Liver',[.40,.12,.09],'Deeply split into four main lobes with a fine marbled pattern. The base of German Leberwurst and French pâté.'],
+gall:['Gallbladder',[.42,.50,.24],'Nestled between the right and central lobes of the liver, storing bile to digest fats.'],
+spleen:['Spleen',[.40,.16,.24],'A long, narrow, tongue-shaped strap hugging the left side of the stomach.'],
+kidneys:['Kidneys',[.48,.14,.11],'Smooth and bean-shaped, unlike a cow’s 20-lobed kidneys. Sliced fast for saure Nierchen or stews.'],
+bladder:['Bladder',[.80,.66,.52],'Collects urine from both kidneys. Traditionally cleaned and used to age Italian culatello ham.'],
+womb:['Uterus',[.80,.50,.52],'Two remarkably long, coiled horns built to carry litters of ten or more piglets.'],
+brain:['Brain and spinal cord',[.86,.78,.55],'Rich and delicate; cooked traditionally in Austria as Hirn mit Ei and in US Southern scrambles.'],
+arteries:['Arteries',[.74,.10,.09],'Carry oxygenated blood away from the heart.'],
+veins:['Veins',[.20,.26,.55],'Bring blood back to the heart.'],
+mammary:['Mammary glands',[.86,.64,.60],'Two parallel rows of 12 to 16 teats running along the belly from chest to groin.']};
+// How US pork cuts (USDA IMPS 400) line up with Germany (DLG), Austria (AMA), France (CIV/INAPORC), Italy, Spain (INTERPORC), Greece and Britain (AHDB).
+// A missing country means no reliable single equivalent was found.
+const LANDS=Object.fromEntries(Object.entries({us:'en',de:'de',at:'de',fr:'fr',it:'it',es:'es',gr:'el',uk:'en'}).map(([k,l])=>[k,[L.lands[k],l]]));
+// Borders along the 14-rib + 6-lumbar pig back: 4.5 is between ribs 4 and 5, 14.5 is the step from rib 14 to lumbar vertebra L1.
+const BACK={
+de:[['Nacken',1,4.5],['Stielkotelett',4.5,14.5],['Lendenkotelett',14.5,19.5,'Lendenkot.'],['Hüfte',19.5,20.8,'']],
+at:[['Schopf',1,4.5],['Langes Karree',4.5,14.5],['Kurzes Karree',14.5,19.5,'Kurzes K.'],['Schlussbraten',19.5,20.8,'']],
+fr:[['Échine',1,4.5],['Carré de côtes',4.5,14.5],['Longe / Filet',14.5,20.8,'Filet']],
+uk:[['Collar',1,4.5],['Loin',4.5,19.5],['Chump',19.5,20.8,'']],
+gr:[['Λαιμός',1,4.5],['Σπαλομπριζόλα',4.5,8.5,'Σπαλομπρ.'],['Μπριζόλα καρέ',8.5,14.5,'Καρέ'],['Μπριζόλα κόντρα',14.5,20.8,'Κόντρα']]};
+const EU={
+'blade-chop':{g:['de-nacken'],de:'Nackenkotelett, vorderes Stielkotelett',at:'Schopfkotelett',fr:'Côte d’échine, côte découverte',it:'Costoletta di coppa',es:'Chuleta de aguja',gr:'Μπριζόλα λαιμού, σπαλομπριζόλα',uk:'Collar chop, spare rib chop',
+ x:'The US cuts the shoulder off after rib 2, leaving ribs 3 and 4 on the loin as blade chops. Germany, Austria, France and Britain cut after rib 4, so those marbled slices stay on the neck/collar.'},
+'rib-chop':{g:['de-stielkotelett'],de:'Stielkotelett, Rippenkotelett',at:'Langes Karree',fr:'Carré de côtes',it:'Carrè, arista, costoletta',es:'Chuleta de lomo, chuleta de palo',gr:'Μπριζόλα καρέ',uk:'Loin chop, rib cutlet',
+ x:'Germany and Austria split the back at the last rib into Stielkotelett (rib end) and Lendenkotelett (lumbar end). Britain calls the entire rib-5-to-L5 stretch simply loin.'},
+'loin-chop':{g:['de-lendenkotelett'],de:'Lendenkotelett, Lummerkotelett',at:'Kurzes Karree',fr:'Côte filet, longe',it:'Lombo, lonza',es:'Cinta de lomo, chuleta de riñonada',gr:'Μπριζόλα κόντρα',uk:'Loin chop',
+ x:'French pork butchers call this outer loin “filet” and reserve “filet mignon” for the tenderloin underneath. In Germany the regional name Lummer means the same lumbar stretch.'},
+'sirloin-chop':{g:['de-huefte'],de:'Hüfte',at:'Schlussbraten',fr:'Pointe de filet, quasi',it:'Scamone',es:'Cadera',gr:'Κιλότο',uk:'Chump chop',
+ x:'A classic border clash: US butchers leave the hip on the rear of the loin as sirloin chops, while Germany (Hüfte), Austria (Schlussbraten) and Britain (chump) cut it off with the ham.'},
+tenderloin:{g:['de-filet'],de:'Schweinefilet, Lende (%some)',at:'Lungenbraten, Filet',fr:'Filet mignon',it:'Filetto',es:'Solomillo',gr:'Ψαρονέφρι',uk:'Pork fillet, tenderloin',
+ x:'The same tender inner muscle everywhere. In France it is filet mignon — never confuse it with plain “filet” (the loin). In Greece it is called psaronefri.'},
+'baby-back-ribs':{g:['de-kotelettrippchen'],de:'Kotelettrippchen, Baby Back Ribs',at:'Karreerippen',fr:'Travers de dos',it:'Costine di lombo',es:'Costillar alto',gr:'Παϊδάκια ράχης',uk:'Back ribs, loin ribs',
+ x:'Less common in traditional German counters because the rib bones normally stay on the Stielkotelett. Ask a butcher for Kotelettrippchen or Loin Ribs.'},
+'country-ribs':{g:['de-dicke-rippe'],de:'Dicke Rippe',at:'Brustspitz',
+ x:'Not real ribs at all — cut from the meaty blade end of the loin and upper shoulder. The closest German counter cut is Dicke Rippe.'},
+'boston-butt':{g:['de-nacken'],de:'Nacken, Kamm',at:'Schopf, Schopfbraten',fr:'Échine',it:'Capocollo, coppa',es:'Aguja',gr:'Λαιμός, σβέρκος',uk:'Collar, spare rib',
+ x:'Two famous traps: American “Boston butt” is the upper shoulder and neck, not the rear — named after colonial packing barrels. And traditional British “spare rib” is this collar joint, not belly ribs.'},
+picnic:{g:['de-schulter'],de:'Schulter, Bug',at:'Dicke Schulter',fr:'Épaule, palette',it:'Spalla',es:'Paleta, paletilla',gr:'Σπάλα',uk:'Hand and spring',
+ x:'European butchers split the forequarter cleanly into neck/collar (Nacken) and shoulder (Schulter/Bug), rather than the horizontal US Boston-butt / picnic cut.'},
+spareribs:{g:['de-schaelrippchen'],de:'Schälrippchen, Leiterchen',at:'Brustrippen, Spareribs',fr:'Travers de porc, plat de côtes',it:'Costine, puntine',es:'Costillar, costillas',gr:'Σιδηρόδρομος, παϊδάκια',uk:'Belly ribs, spare ribs',
+ x:'Lifted straight off the inside of the pork belly. In Britain “spare rib” traditionally meant the neck collar, so supermarkets now label these belly ribs or American spare ribs.'},
+'pork-belly':{g:['de-bauch'],de:'Schweinebauch, Wammerl (%some)',at:'Bauch, Schweinebauch',fr:'Poitrine',it:'Pancetta',es:'Panceta',gr:'Πανσέτα',uk:'Pork belly',
+ x:'Uncured pork belly becomes American bacon, Italian pancetta, Spanish panceta and Bavarian crispy Wammerl.'},
+fatback:{g:['de-speck'],de:'Rückenspeck, Grüner Speck',at:'Rückenspeck',fr:'Bardière, lard gras',it:'Lardo',es:'Tocino de lomo',gr:'Λίπος ράχης',uk:'Backfat',
+ x:'Pure subcutaneous backfat in three layers, sold fresh as grüner Speck in Germany or marble-cured with rosemary as Italian lardo.'},
+'ham-inside':{g:['de-oberschale'],de:'Oberschale',at:'Kaiserteil, Schale',fr:'Noix, tende de tranche',it:'Fesa',es:'Tapa',gr:'Τρανς',uk:'Topside',
+ x:'The prime schnitzel cut of the German Schinken and Austrian Schlögel.'},
+'ham-outside':{g:['de-unterschale'],de:'Unterschale',at:'Fricandeau',fr:'Sous-noix, semelle',it:'Sottofesa',es:'Contra',uk:'Silverside',
+ x:'In Germany and Austria this outer thigh muscle is often sold together with the adjacent eye (Rolle) for roasts and cured ham.'},
+'ham-eye':{g:['de-rolle'],de:'Rolle, Semerrolle',at:'Fricandeau',fr:'Noix pâtissière',it:'Magatello, girello',es:'Redondo',gr:'Νουά',
+ x:'The neat cylindrical muscle at the rear of the ham, usually left inside a whole cured ham.'},
+'ham-knuckle':{g:['de-nuss'],de:'Nuss, Kugel',at:'Nuss',fr:'Pointe',it:'Noce',es:'Babilla',gr:'Στρογγυλό',uk:'Thick flank',
+ x:'The rounded four-muscle front of the thigh — called thick flank in Britain even though it sits in the leg, not the belly.'},
+'ham-hock':{g:['de-eisbein'],de:'Eisbein, Schweinshaxe',at:'Stelze',fr:'Jarret, jambonneau',it:'Stinco',es:'Codillo',gr:'Κότσι',uk:'Hock, knuckle',
+ x:'One cut, two German classics: northern Germany cures and simmers it pale as Eisbein; Bavaria and Austria roast it fresh with blistered crackling as Schweinshaxe or Stelze.'},
+trotters:{g:['de-spitzbein'],de:'Spitzbein, Pfötchen',at:'Schweinsfüße',fr:'Pied de porc',it:'Zampetto, piedino',es:'Manitas',gr:'Ποδαράκια',uk:'Trotters',
+ x:'The same four-toed feet everywhere, prized wherever rich gelatine broths or brawn are made.'},
+cheek:{g:['de-backe'],de:'Schweinebacke, Bäckchen',at:'Backerl',fr:'Joue',it:'Guancia',es:'Carrillera',gr:'Μάγουλα',uk:'Pork cheek',
+ x:'The lean, collagen-rich jaw muscle — distinct from the fatty jowl directly beneath it.'},
+jowl:{g:['de-fettbacke'],de:'Fettbacke, Kinnbacke',at:'Goderl',fr:'Gorge',it:'Guanciale, goletta',es:'Papada',gr:'Σιαγόνα',uk:'Jowl, chaps',
+ x:'In Italy this fatty throat pad is dry-cured into guanciale; in northern Germany it goes into Leberwurst and winter kale pots.'},
+tail:{g:['de-schwanz'],de:'Schweineschwanz',at:'Schweineschwanz',fr:'Queue de porc',it:'Coda, codino',es:'Rabo',gr:'Ουρά',uk:'Pig’s tail',
+ x:'The same cut everywhere, rich in skin and collagen.'}};
+const DE_GROUPS=['Rücken und Nacken','Schinken (Keule)','Schulter (Bug)','Bauch und Rippen','Kopf, Haxe und Schwanz'];
+const DE_CUTS=[
+{id:'de-nacken',n:'Nacken',a:'Kamm, Hals',g:0,us:['boston-butt','blade-chop'],p:['long_collar','spin_collar','comp_collar','mult_collar','neck','serratus'],s:3.0,rg:[1,4.5],rr:[1,4],v:[46,20,1.5,.28,.12],
+ sh:['Serratus ventralis','Longissimus dorsi'],
+ w:'From the head back to rib 4, cut cleanly between the 4th and 5th rib under DLG rules.',
+ l:'Heavily marbled dark and pale muscles woven with streaks of fat.',
+ c:'The German grill classic (Nackensteak), whole roast (Kammbraten) or pulled pork.',
+ x:'Germany, Austria, France and Britain separate the neck after rib 4. The US cuts after rib 2 and pairs it with the upper shoulder as Boston butt.'},
+{id:'de-stielkotelett',n:'Stielkotelett',a:'Rippenkotelett, Kotelettstrang',g:0,us:['rib-chop'],p:B_RIB,s:9.5,rg:[4.5,14.5],rr:[5,14],
+ w:'The long rib back from rib 5 to the last rib (rib 14), with the curved rib bone left on.',
+ c:'Pan-fried or grilled as chops, or roasted whole on the bone as Kasseler or Krustenbraten.',
+ x:'Starts at rib 5 under DLG rules, whereas an American center rib chop starts a rib further back.'},
+{id:'de-lendenkotelett',n:'Lendenkotelett',a:'Lummerkotelett, Rücken',g:0,us:['loin-chop'],p:['long_loin','mult_loin','ilio_loin','psoas'],s:16.5,rg:[14.5,19.5],rr:[14],
+ w:'The lumbar back behind the last rib (L1 to L5), over the tenderloin.',
+ c:'Short, hot sear on the bone (with a piece of Filet underneath) or boned out as Lummerbraten.',
+ x:'Switch to bone-in and the tenderloin sits beneath the T-bone, just like a mini beef T-bone.'},
+{id:'de-filet',n:'Schweinefilet',a:'Lende (%some)',g:0,us:['tenderloin']},
+{id:'de-speck',n:'Rückenspeck',a:'Grüner Speck',g:0,us:['fatback']},
+{id:'de-huefte',n:'Hüfte',a:'Schinkenhüfte',g:1,us:['sirloin-chop'],p:['sirloin'],c:'Roast pink or cut into tender steaks and medallions.',
+ x:'In Germany the Hüfte belongs to the Schinken (ham), not the loin. US butchers keep it on the rear of the loin as sirloin.'},
+{id:'de-oberschale',n:'Oberschale',g:1,us:['ham-inside'],c:'First choice for Schweineschnitzel, Rouladen and lean roasts.'},
+{id:'de-unterschale',n:'Unterschale',g:1,us:['ham-outside','ham-eye'],p:['ham_out','ham_eye'],sh:['Biceps femoris','Semitendinosus'],
+ w:'The outer and rear face of the ham.',c:'Braised roast, cured ham or stewing cubes.',
+ x:'Often sold with the Rolle (eye of round) still attached.'},
+{id:'de-rolle',n:'Rolle',a:'Semerrolle',g:1,us:['ham-eye']},
+{id:'de-nuss',n:'Nuss',a:'Kugel',g:1,us:['ham-knuckle'],c:'Tender schnitzel, medallions and lean Sunday roasts.'},
+{id:'de-schulter',n:'Schulter',a:'Bug, Dicke Schulter',g:2,us:['picnic','boston-butt'],p:['triceps','arm','supra','infra','teres'],sh:['Subscapularis','Infraspinatus','Triceps brachii'],
+ w:'The whole foreleg shoulder blade and upper arm, separated from the neck.',
+ c:'Classic Schäufele, Krustenbraten, Gulasch and bratwurst.',
+ x:'Germany separates the whole shoulder (Schulter/Bug) vertically from the neck, instead of the horizontal US Boston-butt / picnic split.'},
+{id:'de-dicke-rippe',n:'Dicke Rippe',g:2,us:['country-ribs'],p:['brisket','serratus'],sh:['Serratus ventralis'],v:[24,0,1.45,.20,-.04],
+ w:'The thick, meaty front ribcage and breast tucked under the shoulder (ribs 1 to 5).',
+ l:'Generous layers of juicy meat and fat over the front ribs.',
+ c:'Classic slow-roasted Schweinebraten, braised with dark beer or smoked.',
+ x:'A quintessential German cut with no exact US twin — closest to country-style ribs and the front tip of the belly.'},
+{id:'de-bauch',n:'Schweinebauch',a:'Wammerl (%some)',g:3,us:['pork-belly'],c:'Crispy-rind Krustenbraten, braised belly, smoked bacon or grill strips.'},
+{id:'de-schaelrippchen',n:'Schälrippchen',a:'Leiterchen, Spareribs',g:3,us:['spareribs']},
+{id:'de-kotelettrippchen',n:'Kotelettrippchen',a:'Baby Back Ribs',g:3,us:['baby-back-ribs']},
+{id:'de-eisbein',n:'Eisbein',a:'Schweinshaxe, Haxe',g:4,us:['ham-hock']},
+{id:'de-spitzbein',n:'Spitzbein',a:'Pfötchen',g:4,us:['trotters']},
+{id:'de-backe',n:'Schweinebacke',a:'Bäckchen',g:4,us:['cheek']},
+{id:'de-fettbacke',n:'Fettbacke',a:'Kinnbacke',g:4,us:['jowl']},
+{id:'de-schwanz',n:'Schweineschwanz',g:4,us:['tail']}
+];
+const plain=t=>typeof t==='string'?t.replace(/%(\w+)/g,(m,k)=>L.tok[k]):t;
+if(L.cuts){CUTS.forEach(c=>['w','j','l','c'].forEach((k,i)=>c[k]=L.cuts[c.id][i]));DE_CUTS.forEach(c=>Object.assign(c,L.decuts[c.id]||{}));for(const k in EU)EU[k].x=L.eu[k];
+  for(const k in FACE)[FACE[k].n,FACE[k].t]=L.face[k];for(const k in ORGANS)[ORGANS[k][0],ORGANS[k][2]]=L.organs[k];GROUPS.splice(0,9,...L.groups);DE_GROUPS.splice(0,9,...L.degroups)}
+for(const k in EU)for(const l in LANDS)EU[k][l]=plain(EU[k][l]);DE_CUTS.forEach(c=>{c.a=plain(c.a);for(const l in c.names)c.names[l]=plain(c.names[l])});
+DE_CUTS.forEach(c=>{const u=CUTS.find(k=>k.id===c.us[0]),e=EU[c.us[0]];for(const k of ['p','sh','v','w','j','l','c'])if(c[k]==null)c[k]=u[k];c.sys='de';c.x=c.x||e.x;c.eu=Object.assign({},e,c.names)});
+CUTS.forEach(c=>{c.sys='us';c.eu=EU[c.id];c.x=c.eu.x});
+
+function decodeCow(meta,B){
+  const u16=(o,n,k)=>B[o+k]|B[o+n+k]<<8, zz=x=>(x>>>1)^-(x&1);
+  return meta.parts.map(m=>{
+    const n=m.n,N3=n*3,position=new Float32Array(N3);
+    for(let a=0;a<3;a++){let v=0;for(let i=0;i<n;i++){v+=zz(u16(m.p,N3,a*n+i));position[i*3+a]=m.lo[a]+v*m.sc[a]}}
+    const T=m.t*3,index=new Uint16Array(T);let hi=0;for(let i=0;i<T;i++){const x=hi-u16(m.i,T,i);index[i]=x;if(x>=hi)hi=x+1}
+    const out={...m,position,index};
+    if(m.u!==undefined){const U=new Float32Array(n*2),K=new Uint8Array(n);let k=0;
+      for(let a=0;a<2;a++){let v=0;for(let i=0;i<n;i++){v+=zz(u16(m.u,n*2,a*n+i));U[i*2+a]=v/2000}}
+      for(let i=0;i<n;i++){k=(k+B[m.k+i])&255;K[i]=k*15}out.uv=U;out.tendon=K}
+    return out})}
+
+(function(){
+const $=q=>document.querySelector(q), stage=$('#stage'), cv=$('#gl');
+if(!window.THREE||!window.COW_DATA){stage.insertAdjacentHTML('beforeend',`<p class="err">${L.ui.err3d}</p>`);return}
+// unpack: base64, then deflate, then the decoder that comes with the anatomy model
+function inflate(s,size){const o=new Uint8Array(size);let p=0,b=0,n=0,q=0;
+  const need=k=>{while(n<k){b|=s[p++]<<n;n+=8}}, bits=k=>{need(k);const v=b&(1<<k)-1;b>>>=k;n-=k;return v};
+  const tree=L=>{let m=0;L.forEach(l=>{if(l>m)m=l});const c=new Uint16Array(17),x=new Uint16Array(18),t=new Uint16Array(1<<m);L.forEach(l=>c[l]++);c[0]=0;for(let i=1;i<=m;i++)x[i+1]=(x[i]+c[i])<<1;
+    L.forEach((l,y)=>{if(!l)return;let k=x[l]++,r=0;for(let i=0;i<l;i++)r|=(k>>i&1)<<(l-1-i);for(;r<1<<m;r+=1<<l)t[r]=y<<4|l});return{t,m}};
+  const sym=T=>{need(T.m);const e=T.t[b&(1<<T.m)-1],l=e&15;b>>>=l;n-=l;return e>>4};
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  for(let last=0;!last;){last=bits(1);const ty=bits(2);let A,Z;
+    if(ty===0){bits(n&7);p-=n>>3;b=n=0;const l=s[p]|s[p+1]<<8;p+=4;o.set(s.subarray(p,p+l),q);p+=l;q+=l;continue}
+    if(ty===1){const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);A=tree(l);Z=tree(Array(30).fill(5))}
+    else{const h=bits(5)+257,d=bits(5)+1,c=bits(4)+4,l=Array(19).fill(0);for(let i=0;i<c;i++)l[[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15][i]]=bits(3);const T=tree(l),a=[];while(a.length<h+d){const y=sym(T);if(y<16)a.push(y);else{const v=y===16?a[a.length-1]:0;let k=y===16?3+bits(2):y===17?3+bits(3):11+bits(7);while(k--)a.push(v)}}A=tree(a.slice(0,h));Z=tree(a.slice(h))}
+    for(;;){const y=sym(A);if(y<256){o[q++]=y;continue}if(y===256)break;let l=LB[y-257]+bits(LE[y-257]);const d=sym(Z),f=q-DB[d]-bits(d<4?0:(d>>1)-1);for(let i=0;i<l;i++)o[q+i]=o[f+i];q+=l}}
+  return o}
+const tr=(k,...a)=>L.ui[k].replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const D=COW_DATA, bin=atob(D.buf), Z8=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)Z8[i]=bin.charCodeAt(i);
+const COW=Object.fromEntries(decodeCow(D,inflate(Z8,D.raw)).map(p=>[p.id,p]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:860px) and (min-height:521px),(max-width:560px)');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:false})}catch(e){stage.insertAdjacentHTML('beforeend',`<p class="err">${L.ui.errgl}</p>`);return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=THREE.LinearEncoding;
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,.05,20);
+// ---------- spine stations: 1..nRibs thoracic, nRibs+1..nRibs+nLoin lumbar, measured on the skeleton
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const interp=(T,x)=>{for(let i=1;i<T.length;i++)if(x<=T[i][0])return lerp(T[i-1][1],T[i][1],clamp((x-T[i-1][0])/(T[i][0]-T[i-1][0]),0,1));return T[T.length-1][1]};
+const tab=(T,s)=>{const i=clamp(Math.floor(s),0,T.length-2);return lerp(T[i],T[i+1],s-i)}, Xs=s=>tab(D.st,s), Y0=s=>tab(D.canal,s);
+const sOf=x=>{const T=D.st;let i=0;while(i<T.length-2&&x<T[i+1])i++;return i+(T[i]-x)/(T[i]-T[i+1])};
+// ---------- geometry
+function geo(k){const m=COW[k],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(m.position,3));g.setIndex(new THREE.BufferAttribute(m.index,1));
+  if(m.uv){g.setAttribute('fuv',new THREE.BufferAttribute(m.uv,2));g.setAttribute('tendon',new THREE.BufferAttribute(m.tendon,1,true))}
+  g.computeVertexNormals();g.computeBoundingSphere();g.computeBoundingBox();return g}
+const NOISE=`
+float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return .5*ns(p)+.27*ns(p*2.03+7.)+.15*ns(p*4.1+3.)+.08*ns(p*8.3+1.);}
+`;
+const VS=`varying vec3 vP,vN,vE;varying vec2 vU;void main(){vP=position;vU=uv;vN=normalMatrix*normal;vec4 e=modelViewMatrix*vec4(position,1.);vE=e.xyz;gl_Position=projectionMatrix*e;}`;
+const LIT=`
+vec3 light(vec3 c,vec3 n,vec3 v,float gloss,float spec){
+ vec3 k=normalize(vec3(-.35,.75,.62)),f=normalize(vec3(.8,.1,.45));
+ float d=clamp(dot(n,k)*.62+.38,0.,1.),d2=clamp(dot(n,f)*.5+.5,0.,1.),up=n.y*.5+.5;
+ vec3 o=c*(d*d*.92+d2*.22+up*.14+.06);
+ vec3 h=normalize(k+v);o+=spec*pow(max(dot(n,h),0.),gloss)*vec3(1.,.97,.95);
+ return o;}
+`;
+const meatVS=`attribute vec2 fuv;attribute float tendon;varying vec3 vP,vN,vE;varying vec2 vF;varying float vK;void main(){vP=position;vF=fuv;vK=tendon;vN=normalMatrix*normal;vec4 e=modelViewMatrix*vec4(position,1.);vE=e.xyz;gl_Position=projectionMatrix*e;}`;
+const meatFS=`precision highp float;varying vec3 vP,vN,vE;varying vec2 vF;varying float vK;uniform vec3 uG,uTint;uniform float uSolid,uHov,uBand,uBandOn,uXray,uStyle,uFat;uniform vec2 uRg;`+NOISE+LIT+`
+void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;
+ float fr=pow(1.-abs(dot(n,v)),2.2);
+ if(uXray>.5){if(vP.x<uRg.x||vP.x>uRg.y)discard;vec3 xc=uStyle>.5&&uStyle<1.5?vec3(.88,.34,.36):uStyle>1.5?vec3(.62,.10,.14):vec3(.80,.16,.18);gl_FragColor=vec4(xc,.30+.25*fr);return;}
+ if(uSolid<.004){gl_FragColor=vec4(mix(uG,vec3(.72,.18,.2),uHov*.8),.028+.20*fr+uHov*.16);return;}
+ float cut=step(.93,vK),ten=(1.-cut)*smoothstep(.12,.84,vK),fy=max(fwidth(vF.y),1e-6);
+ float s1=mix(.5,ns(vec3(vF.y*820.,1.5,vF.x*15.)),clamp(1.5-fy*820.,0.,1.)),s2=mix(.5,ns(vec3(vF.y*300.,5.5,vF.x*8.)),clamp(1.5-fy*300.,0.,1.)),s3=ns(vec3(vF.y*85.,9.5,vF.x*5.));
+ if(cut>.5){s1=ns(vP*430.);s2=ns(vP*170.);s3=ns(vP*55.);}
+ float big=fbm(vP*17.+4.),st=s1*.35+s2*.4+s3*.25;
+ vec3 dk=uStyle>.5&&uStyle<1.5?vec3(.60,.24,.25):uStyle>1.5?vec3(.26,.032,.048):vec3(.40,.055,.075);
+ vec3 lt=uStyle>.5&&uStyle<1.5?vec3(.86,.52,.48):uStyle>1.5?vec3(.56,.11,.12):vec3(.80,.24,.215);
+ vec3 c=mix(dk,lt,smoothstep(.2,.82,st));
+ float marb=uStyle>1.5?.16:uStyle>.5?.42:.55;
+ c=mix(c,vec3(.95,.76,.70),smoothstep(.70,.92,s2*.6+s3*.5)*marb);
+ float film=smoothstep(.58,.80,big)*(uStyle>1.5?.28:.24);c=mix(c,vec3(.90,.78,.74),film*(.35+.65*s2));
+ c=mix(c,vec3(.93,.88,.80)*(.86+.2*s2),ten*.9);
+ if(uFat>.5){vec3 fc=mix(vec3(.93,.87,.80),vec3(.98,.94,.90),fbm(vP*26.));c=mix(fc,c,.18*smoothstep(.5,.85,st));}
+ c*=uTint;
+ float in_=smoothstep(uRg.x-.004,uRg.x+.004,vP.x)*(1.-smoothstep(uRg.y-.004,uRg.y+.004,vP.x));
+ c=mix(mix(c,vec3(dot(c,vec3(.33)))*1.25+.12,.75),c,in_);
+ float bd=uBandOn*(1.-smoothstep(.0105,.0135,abs(vP.x-uBand)));
+ vec3 gv=normalize(dFdx(vE)*dFdy(vF.y)-dFdy(vE)*dFdx(vF.y)+1e-9);n=normalize(n+((s2-.5)*.20+(s1-.5)*.14)*gv*(1.-cut));
+ vec3 o=light(c,n,v,34.,.30*(.5+s2));
+ o=mix(o,o*1.15+vec3(.10,.09,.09),uHov);
+ o=mix(o,vec3(1.,.93,.88)*(.55+.45*n.y)+.12,bd*.72);
+ float ga=.028+.20*fr+uHov*.16;vec3 gc=mix(uG,vec3(.72,.18,.2),uHov*.8);
+ gl_FragColor=vec4(mix(gc,o,smoothstep(0.,.6,uSolid)),mix(ga,1.,uSolid)*mix(1.,in_*.62+.38,uSolid*step(-5.,uRg.x)));}`;
+const organFS=`precision highp float;varying vec3 vP,vN,vE;uniform vec3 uC;uniform float uHov,uA;`+NOISE+LIT+`
+void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;float g=fbm(vP*24.),h=ns(vP*150.);vec3 c=uC*mix(.80,1.14,g)*mix(.95,1.05,h);n=normalize(n+(h-.5)*.10);
+ vec3 o=light(c,n,v,40.,.34);o=mix(o,o*1.2+vec3(.12,.11,.11),uHov);gl_FragColor=vec4(o,uA);}`;
+const boneFS=`precision highp float;varying vec3 vP,vN,vE;uniform float uA,uHorn,uAntler;uniform vec3 uC;`+NOISE+LIT+`
+void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;float g=fbm(vP*vec3(55.,55.,55.));
+ vec3 c=uC*mix(.86,1.06,g);
+ if(uHorn>.5){float t=smoothstep(.10,.15,abs(vP.z))*step(.27,vP.y);c=mix(c,mix(vec3(.80,.73,.60),vec3(.13,.11,.10),smoothstep(.17,.285,abs(vP.z)))*mix(.9,1.05,g),t);}
+ if(uAntler>.5){float h=smoothstep(.65,1.25,vP.y);c=mix(vec3(.34,.25,.18),vec3(.88,.84,.74),h)*mix(.86,1.10,g);}
+ n=normalize(n+(g-.5)*.25);gl_FragColor=vec4(light(c,n,v,26.,.10),uA);}`;
+// hide: solid on head, feet and tail, peeled over the meat. uFull peels the rest too
+const PEEL=`float peel(vec3 p){float w=(ns(p*22.)-.5)*.018,all=step(ns(p*31.)*.98+.01,uFull);if(uK>.5)return all;
+ float front=uPBox.x+.06*max(.12-p.y,0.)+w;float t=1.-smoothstep(front-.001,front+.001,p.x);
+ float foot=mix(uPBox.y,uPBox.z,step(uPBox.w,p.x))+w;t*=smoothstep(foot-.001,foot+.001,p.y);
+ t*=1.-step(p.x,uTail.x)*step(abs(p.z),.06)*(1.-step(uTail.y+w,p.y));
+ float ck=length((p.xy-uCheekP.xy)*vec2(1.06,.96))-uCheekP.z-w*.5;t=max(t,(1.-step(.0,ck))*step(uCheekP.w,abs(p.z))*step(.5,uCheek));return max(t,all);}`;
+const hideFS=`precision highp float;varying vec3 vP,vN,vE;uniform float uPeel,uPass,uCheek,uFull,uK,uSpecies;uniform vec3 uG,uEye,uUdder;uniform vec4 uPBox,uCheekP,uMuz;uniform vec2 uTail,uReach;`+NOISE+LIT+PEEL+`
+vec3 coat(vec3 p,out float gl){float az=abs(p.z),fur=.6*ns(p*vec3(70.,190.,190.)+3.*ns(p*20.))+.4*ns(p*vec3(170.,430.,430.)),big=fbm(p*6.);
+ if(uSpecies>.5&&uSpecies<1.5){
+  // domestic pig: warm rosy-pink skin with pale fine bristles and a deeper pink flat snout disc
+  vec3 c=mix(vec3(.84,.61,.55),vec3(.93,.74,.68),smoothstep(.25,.78,big))*(.88+.22*fur);gl=.18;
+  float sn=smoothstep(uMuz.x,uMuz.z,p.x);c=mix(c,vec3(.86,.52,.50)*(.9+.2*ns(p*240.)),sn*.85);gl=mix(gl,.36,sn);
+  float ey=length(vec3(p.x-uEye.x,p.y-uEye.y,az-uEye.z));c*=mix(.55,1.,smoothstep(.014,.024,ey));
+  float bel=smoothstep(.02,-.18,p.y);c=mix(c,vec3(.88,.66,.63)*(.92+.14*fur),bel*.35*step(uK,.5));
+  return c;
+ }
+ if(uSpecies>1.5){
+  // red deer stag: rich reddish-chestnut coat, darker neck mane, creamy buff belly & iconic pale rump mirror patch (Spiegel)
+  vec3 c=mix(vec3(.38,.20,.12),vec3(.58,.33,.19),smoothstep(.25,.78,big))*(.76+.44*fur);gl=.10;
+  float mane=smoothstep(.22,.56,p.x)*smoothstep(.12,.45,p.y);c=mix(c,vec3(.24,.15,.11)*(.75+.45*fur),mane*.72);
+  float bel=smoothstep(.12,-.16,p.y)*smoothstep(-.55,.25,p.x);c=mix(c,vec3(.76,.68,.55)*(.82+.32*fur),bel*.75*step(uK,.5));
+  float rump=smoothstep(uReach.x-uReach.y+.24,uReach.x-uReach.y+.03,p.x)*smoothstep(.02,.36,p.y)*smoothstep(.15,.03,az);c=mix(c,vec3(.88,.82,.72)*(.85+.25*fur),rump*.92*step(uK,.5));
+  float nose=smoothstep(uMuz.y,uMuz.w,p.x);c=mix(c,vec3(.10,.085,.08)*(.8+.35*ns(p*260.)),nose);gl=mix(gl,.42,nose);
+  float ey=length(vec3(p.x-uEye.x,p.y-uEye.y,az-uEye.z));c*=mix(.45,1.,smoothstep(.018,.028,ey));
+  return c;
+ }
+ // Angus cow (original)
+ vec3 c=mix(vec3(.085,.070,.066),vec3(.205,.150,.122),smoothstep(.3,.75,big))*(.72+.5*fur);gl=.10;
+ float m=p.x-.12*(p.y-.12);float ring=smoothstep(uMuz.x,uMuz.y,m)*(1.-smoothstep(uMuz.z,uMuz.w,m));c=mix(c,vec3(.62,.52,.43)*(.8+.3*fur),ring*.85);
+ float nose=smoothstep(uMuz.z,uMuz.w,m);c=mix(c,vec3(.085,.075,.08)*(.8+.4*ns(p*260.)),nose);gl=mix(gl,.42,nose);
+ float ey=length(vec3(p.x-uEye.x,p.y-uEye.y,az-uEye.z));c=mix(c,vec3(.42,.32,.25)*(.75+.5*fur),smoothstep(.026,.034,ey)*(1.-smoothstep(.038,.062,ey))*.55);c*=mix(.4,1.,smoothstep(.020,.028,ey));
+ float bag=smoothstep(uUdder.z,.10,length(vec3((p.x-uUdder.x)*.9,p.y-uUdder.y,p.z)))*step(p.y,-.10);c=mix(c,vec3(.70,.47,.43)*(.9+.15*fur),bag*step(uK,.5));return c;}
+void main(){vec3 n=normalize(vN),v=normalize(-vE);float back=gl_FrontFacing?0.:1.;if(back>.5)n=-n;
+ float reach=smoothstep(0.,1.,clamp((uPeel*1.35-(uReach.x-vP.x)/uReach.y*.35),0.,1.));float pe=peel(vP)*step(.5,reach);
+ if(uPass<.5){if(pe>.5)discard;
+  if(back>.5){gl_FragColor=vec4(light(vP.x<uTail.x+.01?vec3(.14):vec3(.86,.76,.72),n,v,10.,.0),1.);return;}
+  float gl,fur=.6*ns(vP*vec3(70.,190.,190.)+3.*ns(vP*20.))+.4*ns(vP*vec3(170.,430.,430.));vec3 c=coat(vP,gl);
+  gl_FragColor=vec4(light(c,normalize(n+(fur-.5)*.14),v,gl>.2?30.:14.,gl),1.);
+ }else{if(pe<.5||back>.5)discard;float fr=pow(1.-abs(dot(n,v)),2.6);gl_FragColor=vec4(uG,.02+.42*fr);}}`;
+const hoofFS=`precision highp float;varying vec3 vP,vN,vE;`+NOISE+LIT+`void main(){vec3 n=normalize(vN),v=normalize(-vE);if(dot(n,v)<0.)n=-n;float b=ns(vec3(vP.x*30.,vP.y*260.,vP.z*30.));vec3 c=mix(vec3(.12,.10,.09),vec3(.28,.24,.21),b*.6+.3*ns(vP*60.));gl_FragColor=vec4(light(c,n,v,24.,.16),1.);}`;
+const eyeFS=`precision highp float;varying vec3 vP,vN,vE;`+LIT+`void main(){vec3 n=normalize(vN),v=normalize(-vE);gl_FragColor=vec4(light(vec3(.045,.03,.025),n,v,90.,.8),1.);}`;
+const G0=new THREE.Vector3(.36,.42,.52), root=new THREE.Group();scene.add(root);
+const mk=(fs,u,o)=>new THREE.ShaderMaterial(Object.assign({vertexShader:VS,fragmentShader:fs,uniforms:u,side:THREE.DoubleSide},o));
+const parts={}, pick=[], V=k=>({value:k}), fatSet=new Set(A.fatParts||[]);
+Object.keys(COW).filter(k=>k.startsWith('m:')).forEach((k,i)=>{const id=k.slice(2),g=geo(k),h=Math.sin(i*12.9898)*.5+.5,h2=Math.sin(i*78.233+1)*.5+.5;
+  const u={uG:V(G0),uTint:V(new THREE.Vector3(.90+.2*h,.88+.22*h2,.88+.2*h2)),uSolid:V(0),uHov:V(0),uBand:V(0),uBandOn:V(0),uXray:V(0),uStyle:V(A.face.style),uFat:V(fatSet.has(id)?1:0),uRg:V(new THREE.Vector2(-9,9))};
+  const ux=Object.assign({},u,{uXray:V(1)}), mat=mk(meatFS,u,{vertexShader:meatVS,transparent:true,depthWrite:false,side:THREE.FrontSide}), xm=mk(meatFS,ux,{vertexShader:meatVS,transparent:true,depthWrite:false,depthFunc:THREE.GreaterDepth,side:THREE.FrontSide});
+  const p=parts[id]={id,g,u,mat,to:0,xr:[],ms:[],mus:COW[k].mus,loose:id==='rest'||id==='cover'};
+  (COW[k].mirror?[1,-1]:[1]).forEach(sg=>{const m=new THREE.Mesh(g,mat);m.scale.z=sg;m.userData.p=id;m.renderOrder=3;root.add(m);p.ms.push(m);pick.push(m);
+    if(p.loose)return;const x=new THREE.Mesh(g,xm);x.scale.z=sg;x.renderOrder=1;x.visible=false;root.add(x);p.xr.push(x)});
+});
+// everything drawn plainly: bones, cartilage, tendons, organs, hooves, eyes
+const both=(k,mat,order)=>{if(!COW[k])return[];const g=geo(k);return(COW[k].mirror?[1,-1]:[1]).map(sg=>{const m=new THREE.Mesh(g,mat);m.scale.z=sg;m.renderOrder=order;root.add(m);return m})};
+const bones={};Object.keys(COW).filter(k=>/^[bct]:/.test(k)).forEach(k=>{const c={b:[.93,.89,.79],c:[.80,.84,.86],t:[.90,.87,.80]}[k[0]];bones[k]=both(k,mk(boneFS,{uA:V(1),uHorn:V(+(k==='b:skull'&&A.id==='cow')),uAntler:V(+(k==='b:antlers')),uC:V(new THREE.Vector3(...c))},{}),1)});
+const organs={},pickO=[];Object.keys(ORGANS).forEach(id=>{const key=COW['o:'+id]?'o:'+id:COW['h:'+id]?'h:'+id:null;if(!key)return;const glass=id==='diaphragm',u={uC:V(new THREE.Vector3(...ORGANS[id][1])),uHov:V(0),uA:V(glass?.3:1)};const ms=both(key,mk(organFS,u,glass?{transparent:true,depthWrite:false,side:THREE.FrontSide}:{}),glass?4:1);ms.forEach(m=>{m.userData.o=id;m.visible=false;pickO.push(m)});organs[id]={u,ms}});
+both('h:eye',mk(eyeFS,{},{}),1);
+const CT=A.coat, peelU=V(1), fullU=V(0), cheekSol=parts.cheek?parts.cheek.u.uSolid:V(0);
+const hideU=(p,k)=>({uPeel:peelU,uFull:fullU,uK:V(k),uCheek:cheekSol,uPass:V(p),uG:V(G0),uSpecies:V(CT.species),
+  uPBox:V(new THREE.Vector4(CT.frontX,CT.footRear,CT.footFront,CT.footSplit)),
+  uCheekP:V(new THREE.Vector4(...CT.cheek)),uEye:V(new THREE.Vector3(...CT.eye)),
+  uMuz:V(new THREE.Vector4(...CT.muzzle)),uUdder:V(new THREE.Vector3(...CT.udder)),
+  uTail:V(new THREE.Vector2(CT.tailX,CT.tailY)),uReach:V(new THREE.Vector2(...CT.reach))});
+const outer=[];[['h:skin',0],['h:ear',1],['h:switch',1]].forEach(([k,w])=>{if(!COW[k])return;outer.push(...both(k,mk(hideFS,hideU(0,w),{}),0));both(k,mk(hideFS,hideU(1,w),{transparent:true,depthWrite:false}),5)});
+outer.push(...both('h:hoof',mk(hoofFS,{},{}),1),...(bones['b:skull']||[]),...(bones['b:antlers']||[]));
+// ground shadow
+const CM=A.cam, shU={uS:V(.2)};const sh=new THREE.Mesh(new THREE.PlaneGeometry(CM.shW,CM.shH),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:shU,vertexShader:VS,fragmentShader:`varying vec2 vU;uniform float uS;void main(){vec2 q=(vU-.5)*2.;float a=exp(-dot(q*vec2(1.5,2.),q*vec2(1.5,2.)));vec2 f=vec2(abs(q.y)-.22,0.);float l=0.;l+=exp(-(pow((q.x-.19)*9.,2.)+pow(f.x*9.,2.)));l+=exp(-(pow((q.x+.53)*9.,2.)+pow(f.x*9.,2.)));gl_FragColor=vec4(.05,.08,.14,uS*(a*.8+l*.9)*(1.-smoothstep(.8,1.,length(q))));}`}));
+sh.rotation.x=-Math.PI/2;sh.position.y=CM.groundY;sh.renderOrder=-1;root.add(sh);
+// ---------- steak / chop cross-section face
+const NM=['long','spin','comp','mult','ilio','psoas','glut'],NP=D.np,FC=A.face;let WW=FC.minH*4/3,WH=FC.minH;
+function outline(k,s){const K=D.keys[k],S=K.s;if(s<S[0]||s>S[S.length-1])return null;let i=0;while(i<S.length-2&&s>=S[i+1])i++;const t=(s-S[i])/(S[i+1]-S[i]),a=K.p[i],b=K.p[i+1],o=[];for(let j=0;j<NP;j++)o.push([lerp(a[2*j],b[2*j],t),lerp(a[2*j+1],b[2*j+1],t)]);return o}
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const L=[],U=[];for(const p of P){while(L.length>1&&x(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)}for(const p of P.reverse()){while(U.length>1&&x(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}U.pop();L.pop();return L.concat(U)}
+function resamp(P,n){const S=[0];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];S.push(S[i]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const T=S[P.length],o=[];let i=0;for(let k=0;k<n;k++){const q=T*k/n;while(S[i+1]<q)i++;const a=P[i],b=P[(i+1)%P.length],t=(q-S[i])/((S[i+1]-S[i])||1);o.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t)])}return o}
+const ROWS=11,tex=new Float32Array(NP*ROWS*4),dt=new THREE.DataTexture(tex,NP,ROWS,THREE.RGBAFormat,THREE.FloatType);dt.minFilter=dt.magFilter=THREE.NearestFilter;
+let WA=4/3;const FW=innerWidth<861?800:1040,FHs=()=>Math.round(FW/WA),mkRT=(w,h)=>new THREE.WebGLRenderTarget(w,h,{depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}),rt=mkRT(FW,FHs());
+const fU={uD:V(dt),uB:V(NM.concat('hull').map(()=>new THREE.Vector4())),uC:V(new THREE.Vector2()),uBone:V(0),uV:V(new THREE.Vector4()),uF:V(new THREE.Vector4()),uE:V(99),uGap:V(0),uT:V(0),uHl:V(-1),uPx:V(WW/FW),uW:V(new THREE.Vector2(WW,WH)),uStyle:V(FC.style),uVS:V(FC.vScale),uLoinAt:V(A.sLoin)};
+const faceM=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,uniforms:fU,depthTest:false,depthWrite:false,vertexShader:`out vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`precision highp float;in vec2 q;out vec4 oc;uniform sampler2D uD;uniform vec4 uB[8];uniform vec2 uC;uniform float uBone,uT,uHl,uPx,uStyle,uVS,uLoinAt;uniform vec4 uV,uF;uniform float uE,uGap;uniform vec2 uW;`+NOISE+`
+vec2 P(int r,int j){return texelFetch(uD,ivec2(j,r),0).xy;}
+float sd(int r,vec2 p){vec4 b=uB[r];if(b.z<0.)return 50.;vec2 z=abs(p-b.xy)-b.zw;float o=max(z.x,z.y);if(o>4.)return o;
+ vec2 v0=P(r,${NP-1});float d=1e9,s=1.;for(int j=0;j<${NP};j++){vec2 a=P(r,j),e=v0-a,w=p-a,c=w-e*clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.);d=min(d,dot(c,c));bvec3 k=bvec3(p.y>=a.y,p.y<v0.y,e.x*w.y>e.y*w.x);if(all(k)||all(not(k)))s=-s;v0=a;}return s*sqrt(d);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float cap(vec2 p,vec2 a,vec2 b,float r){vec2 e=b-a,w=p-a;return length(w-e*clamp(dot(w,e)/dot(e,e),0.,1.))-r;}
+float pl(int r,int n,vec2 p){float d=1e9;for(int j=1;j<n;j++){vec3 a=texelFetch(uD,ivec2(j-1,r),0).xyz,b=texelFetch(uD,ivec2(j,r),0).xyz;vec2 e=b.xy-a.xy,w=p-a.xy;float t=clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.);d=min(d,length(w-e*t)-mix(a.z,b.z,t));}return d;}
+vec2 cell(vec2 x){vec2 i=floor(x),f=fract(x);float a=8.,b=8.;for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec2 g=vec2(z,y);vec2 o=vec2(h3(vec3(i+g,1.)),h3(vec3(i+g,7.)));float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}return vec2(a,b);}
+float vein(vec2 p,float f,float w){vec2 c=cell(p*f);return 1.-smoothstep(0.,w,c.y-c.x);}
+void main(){vec2 p=uC+(q-.5)*uW;float vs=uVS;
+ vec2 wob=vec2(fbm(vec3(p*.9,uT*.35))-.5,fbm(vec3(p*.9+9.,uT*.35))-.5);
+ vec2 pp=p+wob*(.38*vs)+(vec2(ns(vec3(p*4.,3.)),ns(vec3(p*4.,8.)))-.5)*.05*vs;
+ vec2 bq=p;float body=50.,canal=50.,bone=50.;if(uBone>.5){
+ bq=p+(vec2(fbm(vec3(p*1.4,uT*.6+3.)),fbm(vec3(p*1.4+5.,uT*.6)))-.5)*.22*vs;
+ float bv=bq.y+3.12*vs,bx=uV.z*mix(.70,1.,smoothstep(-1.7*vs,.9*vs,bv));
+ body=(pow(pow(abs(bq.x)/bx,2.5)+pow(abs(bv)/(1.72*vs),2.5),.4)-1.)*1.4*vs;
+ canal=(length((p-vec2(0.,uV.x))/vec2(1.,.88))-uV.y)*.9;
+ float arch=smin(cap(bq,vec2(uV.y+.42*vs,-2.*vs),vec2(uV.y+.50*vs,uV.x+.35*vs),.50*vs),cap(bq,vec2(uV.y+.46*vs,uV.x+.35*vs),vec2(.15*vs,uV.x+uV.y+.62*vs),.46*vs),.5*vs);
+ float wing=pl(8,12,bq),spine=pl(9,5,bq);
+ bone=smin(smin(smin(body,arch,1.1*vs),wing,1.2*vs),spine,.9*vs);bone=max(bone,-canal);}
+ float md=50.,sm_=0.;int mi=-1;float fil=50.;bool loin=uT>uLoinAt;for(int i=0;i<7;i++){float d=sd(i,pp);if(i==5&&uBone<.5)fil=d;else sm_+=exp(-d/(.62*vs));if(d<md){md=d;mi=i;}}
+ if(uBone>.5)sm_+=exp(-(bone-(loin?-.12:.15)*vs)/(.62*vs));
+ md-=.19*vs;
+ float hu=sd(7,p+wob*.25*vs)-.42*vs;
+ float top=smoothstep(-.2,.7,(p.y-uB[7].y)/max(uB[7].w,1.));
+ float un=-.62*vs*log(max(sm_,1e-9));
+ // Pig carries a thicker dorsal 3-layer backfat cap; Deer is ultra-lean with razor-thin fat/silverskin
+ float fatCap=uStyle>.5&&uStyle<1.5?top*1.35:uStyle>1.5?top*.14:top*(loin?.32:.45);
+ float rim=(loin?.36+top*.48+uGap*.45*(1.-top):.62+top*.25)*vs;if(uStyle>1.5)rim*=.55;
+ float g_=max(hu-fatCap,un-rim),e_=clamp(.5-.5*(hu-fatCap-un+rim)/(.5*vs),0.,1.);float out_=min(g_+.5*vs*e_*(1.-e_),fil-.38*vs);
+ float shape=out_;if(uBone>.5)shape=max(max(smin(uT<uLoinAt?min(out_,md-.05*vs):out_,bone-.10*vs,(uT<uLoinAt?1.3:.8)*vs),bq.x-uE),-(canal+.09*vs));
+ shape=max(shape,-(p.x+.02));
+ float al=1.-smoothstep(-uPx,uPx,shape);if(al<=0.){oc=vec4(0.);return;}
+ // fat (pork: snowy 3-layer white fat + pale pink rind at dorsal edge; deer: lean ivory/pearlescent silverskin)
+ float fn=fbm(vec3(p*2.2,uT));
+ vec3 fat=uStyle>.5&&uStyle<1.5?mix(vec3(.95,.91,.87),vec3(.99,.97,.95),fn):uStyle>1.5?mix(vec3(.91,.86,.82),vec3(.96,.93,.90),fn):mix(vec3(.93,.84,.74),vec3(.985,.945,.885),fn);
+ if(uStyle>.5&&uStyle<1.5){
+  // 3-layer pork backfat membranes & outer skin rind
+  float dOut=-shape;
+  float rind=1.-smoothstep(.05,.20,dOut);fat=mix(fat,vec3(.92,.77,.71),rind*top*.85);
+  float l1=1.-smoothstep(.0,.07,abs(dOut-.52)),l2=1.-smoothstep(.0,.07,abs(dOut-1.08));
+  fat=mix(fat,vec3(.88,.76,.72),(l1*.45+l2*.38)*top);
+ }else if(uStyle<.5){
+  fat=mix(fat,vec3(.93,.70,.62),smoothstep(.62,.8,fbm(vec3(p*3.7,uT+5.)))*.35);
+ }else{
+  // venison dorsal silverskin sheen
+  float ss=1.-smoothstep(.0,.18,-shape);fat=mix(fat,vec3(.88,.87,.92),ss*top*.65);
+ }
+ fat*=.95+.07*ns(vec3(p*26.,2.));
+ vec3 col=fat;float isM=0.;
+ if(md<.0){isM=1.;
+  float coarse=mi==1?2.6:mi==5?6.2:mi==3?3.2:4.2;
+  float amt=(mi==0?.52:mi==1?.80:mi==2?.60:mi==5?.12:mi==6?.32:.38)*(uStyle>1.5?.12:uStyle>.5?.62:1.);
+  vec3 dk,lt;
+  if(uStyle>.5&&uStyle<1.5){
+   dk=mi==1||mi==2?vec3(.60,.22,.23):mi==5?vec3(.68,.29,.29):vec3(.70,.33,.32);
+   lt=mi==1||mi==2?vec3(.78,.42,.40):mi==5?vec3(.84,.48,.46):vec3(.88,.56,.52);
+  }else if(uStyle>1.5){
+   dk=mi==1?vec3(.30,.035,.048):mi==5?vec3(.38,.055,.068):vec3(.34,.042,.058);
+   lt=mi==1?vec3(.48,.09,.095):mi==5?vec3(.56,.12,.125):vec3(.54,.105,.11);
+  }else{
+   dk=mi==1?vec3(.50,.065,.075):mi==5?vec3(.60,.095,.10):mi==2||mi==3?vec3(.52,.07,.08):vec3(.62,.10,.105);
+   lt=mi==1?vec3(.70,.14,.13):mi==5?vec3(.76,.19,.17):vec3(.80,.20,.18);
+  }
+  vec2 w2=p+wob*1.6;vec2 c=cell(w2*coarse/vs);float gr=c.y-c.x;
+  col=mix(dk,lt,.35+.45*fbm(vec3(p*1.3,uT*.5+float(mi)))+.25*(fbm(vec3(p*7.,1.))-.4));
+  col=mix(col*1.13,col,smoothstep(0.,.16,gr));col*=.95+.10*ns(vec3(p*34.,4.));
+  vec2 m1=p*vec2(1.,1.12)+wob*2.6+float(mi)*3.;float z=uT*.55;
+  float th=smoothstep(.36,.66,fbm(vec3(p*.62+float(mi)*5.,z))+amt*.26);
+  float r1=1.-abs(2.*fbm(vec3(m1*.85,z))-.98);float r2=1.-abs(2.*fbm(vec3(m1*2.0+4.,z+2.))-.98);
+  float mv=smoothstep(.945,.985,r1)*th*1.0+smoothstep(.955,.99,r2)*th*(.45+amt*.6);
+  mv+=smoothstep(.80,.88,ns(vec3(m1*3.1,z*2.)))*th*amt*.75;
+  col=mix(col,vec3(.955,.88,.83),clamp(mv*(.35+amt*.8),0.,.93));
+  if(mi==1&&uStyle<1.5){float lm=smoothstep(.62,.92,vein(p*vec2(.55,1.6)+wob*1.4,1.25,.16));col=mix(col,vec3(.94,.82,.75),lm*(uStyle>.5?.35:.5));}
+  col=mix(col,col*.80,1.-smoothstep(0.,.22*vs,-md));col=mix(col,vec3(.93,.80,.74),1.-smoothstep(0.,.055*vs,-md));
+ }
+ if(uBone>.5&&bone<0.){isM=0.;float dp=-bone;
+  float inb=smoothstep(.25*vs,-.35*vs,body)*smoothstep(uV.x-.2*vs,uV.x-1.1*vs,p.y),ct=mix(.17,.10,inb)*vs;
+  float dense=exp(-dot((p-vec2(uV.y+.5*vs,uV.x+.25*vs))*vec2(.95,.75)/vs,(p-vec2(uV.y+.5*vs,uV.x+.25*vs))*vec2(.95,.75)/vs));
+  vec2 q1=p+wob*.5*vs;vec2 k1=cell(q1*vec2(5.6,6.6)/vs),k2=cell(q1*11.5/vs+3.);
+  float net=max(1.-smoothstep(.05,.30,k1.y-k1.x),.8*(1.-smoothstep(.05,.34,k2.y-k2.x)));
+  float bl=fbm(vec3(p*1.25,uT+2.)),b2=fbm(vec3(p*3.1+7.,uT));
+  vec3 mar=mix(vec3(.50,.10,.11),vec3(.76,.34,.29),smoothstep(.30,.68,b2*.7+bl*.3));
+  vec3 str=mix(vec3(.95,.84,.73),vec3(.89,.69,.60),bl);
+  vec3 sc=mix(mar,str,clamp(net*.74+.06+.45*smoothstep(.48,.72,bl),0.,1.));
+  vec3 cb=mix(vec3(.95,.90,.80),vec3(.89,.80,.72),fbm(vec3(p*3.6,4.)));cb*=.96+.07*ns(vec3(p*22.,8.));
+  col=mix(cb,sc,smoothstep(ct*.8,ct*2.3,dp)*(1.-dense*.86));
+  col=mix(col,vec3(.975,.945,.875),(1.-smoothstep(ct*.55,ct*1.25,dp))*.92);
+  col=mix(col,vec3(.66,.58,.62),(1.-smoothstep(.0,.08*vs,dp))*.75);
+  float ring=.5+.5*sin(body*34./vs+fbm(vec3(p*1.6,1.))*7.);vec3 dc=mix(mix(vec3(.87,.85,.81),vec3(.95,.93,.88),ring),vec3(.91,.82,.74),smoothstep(-.55*vs,-1.1*vs,body));dc*=.95+.08*fbm(vec3(p*5.,9.));
+  col=mix(col,dc,uV.w*smoothstep(.02*vs,-.12*vs,body));
+  col*=.965+.05*ns(vec3(p.x*1.5,p.y*26.,1.));}
+ if(uBone>.5)col=mix(vec3(.86,.78,.76),col,smoothstep(-.09*vs,.05*vs,canal));
+ if(mi==5&&isM>.5){vec2 q=vec2(p.x*.985+p.y*.17,p.y*.985-p.x*.17)+wob*.5*vs;
+  vec2 e=uF.zw-uF.xy,n=normalize(vec2(-e.y,e.x));float t=dot(p-uF.xy,e)/max(dot(e,e),1e-4),ds=dot(p-uF.xy,n)+sin(clamp(t,0.,1.)*3.1416)*.30*length(e)*.3+(fbm(vec3(p*1.5,6.))-.5)*.35*vs;
+  float side=smoothstep(-.03,.03,ds);
+  float tone=fbm(vec3(p*.9,uT*.4+11.))*.7+fbm(vec3(p*3.4,2.))*.3;
+  vec3 fdk=uStyle>.5&&uStyle<1.5?vec3(.66,.27,.27):uStyle>1.5?vec3(.36,.05,.065):vec3(.60,.095,.10);
+  vec3 flt=uStyle>.5&&uStyle<1.5?vec3(.86,.52,.49):uStyle>1.5?vec3(.58,.13,.13):vec3(.82,.265,.225);
+  col=mix(fdk,flt,smoothstep(.28,.72,tone)*.75+smoothstep(.1,1.3,-md)*.22);
+  col*=mix(.88,1.,side);
+  vec2 g1=cell(q*vec2(8.5,11.)/vs),g2=cell(q*vec2(17.,21.)/vs+5.);
+  col*=.90+.11*smoothstep(.02,.26,g1.y-g1.x);col*=.95+.06*smoothstep(.02,.3,g2.y-g2.x);col+=(ns(vec3(p*38.,4.))-.5)*.045;
+  float cr=smoothstep(.66,.84,ns(vec3(q.x*1.5+3.,q.y*8.5,uT*.7)))*smoothstep(.42,.62,fbm(vec3(p*1.1,uT+8.)));col*=1.-.17*cr;
+  float br=smoothstep(.46,.66,ns(vec3(p*2.3,uT*.6+4.)));
+  float th=smoothstep(.952,.988,1.-abs(2.*ns(vec3(q*vec2(1.5,.55)+4.+wob*.8,uT*.5))-1.))*br;
+  col=mix(col,vec3(.93,.76,.69),clamp(th,0.,1.)*(uStyle>1.5?.22:.58));
+  float sw=.035+.17*pow(abs(clamp(t,0.,1.)*2.-1.),4.),sm2=1.-smoothstep(sw*vs,(sw+.05)*vs,abs(ds));col=mix(col,mix(vec3(.93,.80,.73),fat,.4),sm2*.92);
+  col=mix(col,col*.80,1.-smoothstep(0.,.20*vs,-md));col=mix(col,vec3(.90,.80,.79),1.-smoothstep(0.,.06*vs,-md));}
+ if(isM<.5&&loin&&uBone>.5&&bone>0.&&uStyle<.5){float sh_=smoothstep(.60,.74,fbm(vec3(p*vec2(4.6,7.5),uT*2.)))*smoothstep(.55,.12,bone);col=mix(col,vec3(.72,.24,.21),sh_*.6);}
+ float hx=fbm(vec3(p*5.+vec2(.05,0.),2.))-fbm(vec3(p*5.-vec2(.05,0.),2.)),hy=fbm(vec3(p*5.+vec2(0.,.05),2.))-fbm(vec3(p*5.-vec2(0.,.05),2.));
+ float sp_=pow(clamp(.5+hx*3.2+hy*3.6,0.,1.),5.);col+=sp_*.16;
+ col*=.80+.20*smoothstep(0.,.30*vs,-shape);
+ if(uHl>=0.){float on=(mi==int(uHl+.5)&&isM>.5)?1.:0.;col=mix(mix(vec3(dot(col,vec3(.33))),col,.35)*.55+.28,col*1.06,on);}
+ oc=vec4(clamp(col,0.,1.),al);}`});
+const fs=new THREE.Scene(),fc=new THREE.Camera();const fq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),faceM);fq.frustumCulled=false;fs.add(fq);
+const fctx=$('#face').getContext('2d');const sized=(w,h,t)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');t.setSize(w,h);return{w,h,rt:t,c,x,px:new Uint8Array(w*h*4),img:x.createImageData(w,h)}},rtq=mkRT(8,8);let FINE,FAST;
+function faceShape(){const h=FHs();$('#face').width=FW;$('#face').height=h;FINE=sized(FW,h,rt);FAST=sized(FW/2.5|0,h/2.5|0,rtq);$('#facel').setAttribute('viewBox',`0 0 400 ${(400/WA).toFixed(1)}`)}
+faceShape();
+let cur={}, fcx=0,fcy=0;
+new ResizeObserver(e=>{if(gone)return;const r=e[0].contentRect;if(!r.width||!r.height||Math.abs(r.width/r.height-WA)<.004)return;WA=r.width/r.height;faceShape();setFace();wake()}).observe($('.face'));
+function setFace(){const s=S.s,vs=FC.vScale;cur={};let all=[],top=[];NM.forEach((k,i)=>{let P=outline(k,s);if(k==='comp'&&P&&s>FC.compMax)P=null;if(k==='psoas'&&(s<A.sLoin||A.noFiletBoneless.includes(S.cut)&&!S.bone)||k==='glut'&&s<FC.glutMin||k==='spin'&&s>FC.spinMax||k==='ilio'&&s>FC.ilioMax)P=null;const b=fU.uB.value[i];if(!P){b.set(0,0,-1,-1);return}
+    cur[k]=P;put(i,P,b);all=all.concat(P);if(k!=='psoas')top=top.concat(P)});
+  if(!top.length)return;
+  const L=[],n=12,gap=Math.abs(s-Math.round(s)),loin=s>=A.sLoin,um=!loin?Math.max(...top.map(p=>p[0]))+.9*vs:interp(FC.wingLen,s)*(1-.45*clamp((gap-.3)/.2,0,1));
+  for(let j=0;j<n;j++){const u=lerp(1.4*vs,um,j/(n-1));let lo=9;for(let k=0;k<top.length;k++)if(Math.abs(top[k][0]-u)<1.3*vs)lo=Math.min(lo,top[k][1]);L.push([u,lo===9?null:lo])}
+  for(let j=0;j<n;j++)if(L[j][1]===null)L[j][1]=j?L[j-1][1]:0;
+  for(let r=0;r<3;r++)for(let j=1;j<n-1;j++)L[j][1]=Math.min(L[j][1],(L[j-1][1]+L[j+1][1])/2+.05*vs);
+  const mid=Math.abs(s-Math.round(s)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},cy=(loin?-.72:-.95)*vs,cr=(loin?.98:.80)*vs;
+  L.forEach((p,j)=>{const t=j/(n-1);p[1]=lerp((loin?-.62:-1.15)*vs,p[1]-(loin?.62:.74)*vs,sm(0,.36,t));const w=(loin?lerp(.62,.43,sm(0,.45,t))+.13*sm(.72,.93,t):lerp(.66,.50,sm(0,.35,t)))*vs;
+    const o=(8*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];tex[o+2]=w});
+  const near=top.filter(p=>p[0]<3.2*vs).map(p=>p[1]),tip=Math.min(loin?99:interp(FC.spineTips,s),(near.length?Math.max(...near):4*vs)+(loin?.25:.5)*vs);
+  for(let j=0;j<5;j++){const t=j/4,o=(9*NP+j)*4;tex[o]=0;tex[o+1]=lerp(cy+cr+.55*vs,tip-.3*vs,t);tex[o+2]=(lerp(.52,.34,sm(0,.5,t))+(loin?.12:.06)*sm(.7,1,t))*vs}
+  if(cur.psoas){const P=cur.psoas,us=P.map(p=>p[0]),a=Math.min(...us),b=Math.max(...us),x=lerp(a,b,.31),hi=P.filter(p=>p[0]<a+.9*vs).reduce((q,p)=>p[1]>q[1]?p:q),lo=P.filter(p=>Math.abs(p[0]-x)<.7*vs).reduce((q,p)=>p[1]<q[1]?p:q);fU.uF.value.set(hi[0]+.1*vs,hi[1]+.2*vs,lo[0],lo[1]-.2*vs)}
+  fU.uV.value.set(cy,cr,(loin?2.45:2.05)*vs,sm(.38,.47,mid));fU.uGap.value=clamp((mid-.3)/.2,0,1);fU.uE.value=loin?99:um-.1*vs;
+  let H=all.slice();H.push([.1*vs,Math.min(...top.map(p=>p[1]))+.6*vs],[.1*vs,Math.max(...top.map(p=>p[1]))-.3*vs]);H=resamp(hull(H),NP);for(let q=0;q<4;q++)H=H.map((p,j)=>{const a=H[(j+NP-1)%NP],b=H[(j+1)%NP];return[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]});put(7,H,fU.uB.value[7]);
+  if(S.bone)H=H.concat(L.map(p=>[p[0],p[1]-.6*vs]),[[0,-4.9*vs],[2*vs,-4.9*vs]]);
+  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]);fcx=(Math.min(...xs)+Math.max(...xs))/2-.6*vs;fcy=(Math.min(...ys)+Math.max(...ys))/2;WH=Math.max(FC.minH,Math.max(...ys)-Math.min(...ys)+5.2*vs);WW=WH*WA;fcx=Math.min(fcx,WW*.3);fU.uW.value.set(WW,WH);
+  dt.needsUpdate=true;fU.uC.value.set(fcx,fcy);fU.uT.value=s;fU.uBone.value=S.bone;fU.uHl.value=S.mus?NM.indexOf(S.mus):-1;faceDirty=true;labels()}
+function put(r,P,b){let a=1e9,c=1e9,d=-1e9,e=-1e9;P.forEach((p,j)=>{const o=(r*NP+j)*4;tex[o]=p[0];tex[o+1]=p[1];a=Math.min(a,p[0]);d=Math.max(d,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1])});b.set((a+d)/2,(c+e)/2,(d-a)/2,(e-c)/2)}
+let faceDirty=true;
+let sliding=0,settle=0;
+function drawFace(){faceDirty=false;const f=sliding?FAST:FINE,{w,h,px}=f;clearTimeout(settle);if(sliding)settle=setTimeout(()=>{sliding=0;faceDirty=true},140);
+  fU.uPx.value=WW/w;R.setRenderTarget(f.rt);R.setClearColor(0,0);R.clear();R.render(fs,fc);R.readRenderTargetPixels(f.rt,0,0,w,h,px);R.setRenderTarget(null);slabM.forEach(m=>m.material.uniforms.t.value=f.rt.texture);
+  const o=f.img.data,row=w*4;for(let y=0;y<h;y++)o.set(px.subarray((h-1-y)*row,(h-y)*row),y*row);if(f===FINE)fctx.putImageData(f.img,0,0);else{f.x.putImageData(f.img,0,0);fctx.clearRect(0,0,FW,FINE.h);fctx.drawImage(f.c,0,0,FW,FINE.h)}}
+const cen=P=>{let x=0,y=0;P.forEach(p=>{x+=p[0];y+=p[1]});return[x/P.length,y/P.length]};
+function labels(){const vh=400/WA,X=u=>200+(u-fcx)/WW*400,Y=v=>vh/2-(v-fcy)/WH*vh,vs=FC.vScale;let h='';const lab=(k,a,b,anc)=>{const t=FACE[k].n;h+=`<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/><text x="${(b[0]+(anc==='end'?-4:anc==='start'?4:0)).toFixed(1)}" y="${(b[1]+(anc==='middle'?-5:4)).toFixed(1)}" text-anchor="${anc}">${t}</text>`};
+  const c=cur;['long','psoas','glut'].forEach(k=>{if(!c[k])return;const m=cen(c[k]),w=fU.uB.value[NM.indexOf(k)];if(w.w>1.05*vs)h+=`<text class="on" text-anchor="middle" x="${X(m[0]).toFixed(1)}" y="${(Y(m[1])+5).toFixed(1)}">${FACE[k].n}</text>`;else lab(k,m,[X(m[0])+58,Y(m[1])+24],'start')});
+  if(c.spin&&S.s<FC.spinMax){const P=c.spin,a=P.reduce((q,p)=>p[1]>q[1]?p:q),m=cen(P);const at=[lerp(a[0],m[0],.6),lerp(a[1],m[1],.55)];lab('spin',at,[X(at[0])+34,Math.max(Y(a[1])-19,11)],'start')}
+  const lx=X(0)-10;
+  if(c.mult){const m=cen(c.mult);lab('mult',m,[lx,Y(m[1])+(c.comp?30:8)],'end')}
+  if(c.comp){const m=cen(c.comp);lab('comp',m,[lx,Y(m[1])-6],'end')}
+  if(c.ilio&&S.s<FC.ilioMax+.1){const m=cen(c.ilio);const y=Y(m[1]),low=vh-21;if(low-y<27&&X(m[0])+38+FACE.ilio.n.length*7<396)lab('ilio',m,[X(m[0])+34,Math.min(y+9,vh-12)],'start');else lab('ilio',m,[Math.min(X(m[0])+16,338),Math.min(y+(S.bone?52:36),low)],'middle0');}
+  h=h.replace(/text-anchor="middle0"/,'text-anchor="middle" dy="13"');
+  h+=`<line class="bar" x1="14" x2="${(14+FC.bar/WW*400).toFixed(1)}" y1="${(vh-14).toFixed(1)}" y2="${(vh-14).toFixed(1)}"/><text x="14" y="${(vh-21).toFixed(1)}">${FC.bar} ${L.ui.cm}</text>`;$('#facel').innerHTML=h}
+function inside(P,x,y){let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])r=!r;return r}
+// ---------- floating slice: real size, lifted out of the back
+const slab=new THREE.Group(),slabM=[];for(let i=0;i<15;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(FC.slabW,FC.slabH),new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{t:V(rt.texture),k:V(i===14?1:.62+.02*i),o:V(1)},vertexShader:VS,fragmentShader:`varying vec2 vU;uniform sampler2D t;uniform float k,o;void main(){vec4 c=texture2D(t,vU);if(c.a<.5)discard;gl_FragColor=vec4(c.rgb*k,o);}`}));m.position.z=-.022+i*.0016;m.renderOrder=8;slab.add(m);slabM.push(m)}
+slab.visible=false;scene.add(slab);
+// ---------- state
+const ALL=CUTS.concat(DE_CUTS), S={sys:'us',cut:L.start,view:'cut',s:A.sDef,bone:0,mus:null,hov:null,tip:'',org:null,cover:false}, byId=Object.fromEntries(ALL.map(c=>[c.id,c])), owner={}, ownerDe=Object.assign({},A.backOwner.de);
+const skipUs=new Set(A.backOwner.skipUs||[]);
+CUTS.slice().reverse().forEach(c=>{if(!skipUs.has(c.id))c.p.forEach(p=>owner[p]=c.id)});Object.assign(owner,A.backOwner.us);
+DE_CUTS.forEach(c=>c.p.forEach(p=>ownerDe[p]=c.id));DE_CUTS.filter(c=>c.p.length===1).forEach(c=>ownerDe[c.p[0]]=c.id);
+const own=()=>S.sys==='de'?ownerDe:owner;
+const ZNS={de:BACK.de.map((b,i)=>[A.backDeIds[i],b[1],b[2]]),us:A.backUs.map(z=>[z[0],z[1],z[2]])};
+const zoneIn=(k,s)=>ZNS[k].find(z=>s<z[2])||ZNS[k][ZNS[k].length-1], zone=s=>zoneIn(S.sys,s), onBack=()=>ZNS[S.sys].some(z=>z[0]===S.cut);
+const PM=Object.fromEntries(Object.entries(A.pm).map(([k,rules])=>[k,s=>(rules.find(r=>s<r[0])||rules[rules.length-1])[1]]));
+const boneCutSet=new Set(A.boneCuts||[]), noXraySet=new Set(A.noXray||[]);
+let dirty=true;const wake=()=>{dirty=true};
+function targets(){const c=byId[S.cut],sel=new Set(c.p.map(p=>p==='glut'?'sirloin':p));const only=S.mus&&onBack()?PM[S.mus](S.s):null;
+  for(const k in parts){const p=parts[k];let to=S.view==='hide'||S.view==='organs'?0:S.view==='all'?(k==='cover'?+S.cover:1):sel.has(k)?(only&&only!==k?.0:1):0;if(S.cut==='porterhouse'&&k==='sirloin'&&!only&&S.view==='cut')to=0;
+    p.to=to;const rg=c.rg&&S.view==='cut'&&sel.has(k)?[Xs(c.rg[1]),Xs(c.rg[0])]:[-9,9];p.u.uRg.value.set(...rg);p.xr.forEach(x=>x.visible=(S.view==='cut'||S.view==='hide')&&!noXraySet.has(k)&&sel.has(k)&&(!only||only===k)&&!(c.id==='porterhouse'&&k==='sirloin'));
+    p.vis=S.view==='hide'?sel.has(k):S.view==='organs'?false:!p.loose||S.view==='all'&&(k!=='cover'||S.cover);const b=onBack()&&S.view==='cut'&&sel.has(k);p.u.uBandOn.value=b?1:0;p.u.uBand.value=Xs(S.s)}
+  peelTo=S.view==='hide'?0:1;fullTo=S.view==='all'||S.view==='organs'?1:0;for(const k in organs)organs[k].ms.forEach(m=>m.visible=S.view==='organs'||S.view==='hide'&&k===A.hideOrgan);if(S.view!=='organs')S.org=null;$('#cover').hidden=S.view!=='all';wake()}
+let peelTo=1,fullTo=0;
+// ---------- camera
+const C={az:38,el:24,d:3,ox:0,oy:0,t:new THREE.Vector3(CM.cx,CM.cyBack,0)},T={az:38,el:24,d:3,ox:0,oy:0,t:new THREE.Vector3(CM.cx,CM.cyBack,0)};
+const LIFT=small.matches?FC.liftSmall:FC.liftBig;
+const HULL=(()=>{const o=[],best=[];for(let i=0;i<96;i++){const y=1-(i+.5)/48,q=Math.sqrt(1-y*y),f=i*2.39996;best.push([q*Math.cos(f),y,q*Math.sin(f),-9,null])}
+  outer.forEach(m=>{const a=m.geometry.attributes.position,z=m.scale.z,n=Math.max(1,a.count/110|0);for(let i=0;i<a.count;i+=1){const p=[a.getX(i),a.getY(i),a.getZ(i)*z];if(i%n===0)o.push(p);if(i%3===0||a.count<900)for(const b of best){const d=p[0]*b[0]+p[1]*b[1]+p[2]*b[2];if(d>b[3]){b[3]=d;b[4]=p}}}});return o.concat(best.map(b=>b[4]).filter(Boolean))})();
+function fit(az,el,v){const w=stage.clientWidth,h=stage.clientHeight,f=h/2/Math.tan(Math.PI/12),a=az*Math.PI/180,e=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ty=back()?CM.cyBack:CM.cyNorm,B=stage.getBoundingClientRect(),m=small.matches?7:12,e0=small.matches?7:clamp(w*.035,12,34);
+  const P=HULL.slice();if(back())for(const s of [A.sMin,(A.sMin+A.sMax)/2,A.sMax])for(const x of [-FC.slabW*.55,FC.slabW*.55])for(const y of [-FC.slabH*.55,FC.slabH*.55])P.push([Xs(s)+x,Y0(s)+LIFT+y,0]);
+  const Q=P.map(p=>{const x=p[0]-CM.cx,y=p[1]-ty,z=p[2];return[x*ca-z*sa,y*ce-(x*sa+z*ca)*se,y*se+(x*sa+z*ca)*ce]});
+  const box=[...document.querySelectorAll('.tools>*,.lang>*,.tip')].filter(b=>b.offsetWidth).map(b=>{const r=b.getBoundingClientRect();return[r.left-B.left-m,r.top-B.top-m,r.right-B.left+m,r.bottom-B.top+m]}).filter(b=>b[3]>0&&b[1]<v), list=small.matches?0:$('#picker').getBoundingClientRect().right-B.left, l=list+e0,n=16;
+  const at=d=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const q=Q.map(p=>{const k=f/(d-p[2]),x=w/2+p[0]*k,y=h/2-p[1]*k;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);return[x,y]});
+    const ax=l-x0,bx=w-e0-x1,ay=e0-y0+(small.matches&&S.view==='cut'&&!back()?18:0),by=v-e0-y1;if(ax>bx||ay>by)return null;let r=null,c=1e9;
+    for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const ox=lerp(ax,bx,i/n),oy=lerp(ay,by,j/n),k=Math.hypot(ox-(ax+bx)/2,oy-(ay+by)/2);if(k<c&&!box.some(b=>q.some(p=>p[0]+ox>b[0]&&p[0]+ox<b[2]&&p[1]+oy>b[1]&&p[1]+oy<b[3]))){c=k;r=[d,ox,oy]}}return r};
+  let lo=CM.near*2.5,hi=12,r=at(hi)||[hi,0,0];for(let i=0;i<13;i++){const d=(lo+hi)/2,q=at(d);if(q){r=q;hi=d}else lo=d}return r}
+const back=()=>onBack()&&S.view==='cut';
+const NEAR=CM.near;let pace=6.5,big=[3,0,0],low=big,hid=0,kp=0;const least=()=>back()?.6:.74, mix=k=>[1/lerp(1/big[0],1/low[0],k),lerp(big[1],low[1],k),lerp(big[2],low[2],k)];
+function pin(set){const h=stage.clientHeight,max=small.matches?h*(1-least()):0,c=max?clamp(stage.getBoundingClientRect().bottom-$('#tray').getBoundingClientRect().top,0,max):0,k=max?c/max:0;if(c!==hid){hid=c;stage.style.setProperty('--hid',c.toFixed(1)+'px');wake()}
+  if(!set&&k!==kp){const a=mix(kp),b=mix(k);for(const o of [C,T]){o.d=clamp(1/Math.max(.05,1/o.d+1/b[0]-1/a[0]),NEAR,12);o.ox+=b[1]-a[1];o.oy+=b[2]-a[2]}}kp=k}
+addEventListener('scroll',()=>pin(),{passive:true});
+function flyTo(v){pace=6.5;let az=v[0];while(az-C.az>180)az-=360;while(az-C.az<-180)az+=360;T.az=az;T.el=v[1];const h=stage.clientHeight;big=fit(v[0],v[1],small.matches?$('.tools').offsetTop:h);low=small.matches?fit(v[0],v[1],h*least()):big;pin(true);[T.d,T.ox,T.oy]=mix(kp);T.t.set(CM.cx,back()?CM.cyBack:CM.cyNorm,0);wake()}
+function goView(){touched=false;if(S.view==='cut')flyTo(small.matches&&back()?[30,15]:byId[S.cut].v);else flyTo([32,14])}
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;wake()};
+let touched=false;new ResizeObserver(()=>{if(gone)return;size();touched?pin():goView()}).observe(stage);
+// ---------- moving the view
+const RAD=Math.PI/180,axes=o=>{const a=o.az*RAD,e=o.el*RAD,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);return{r:[ca,0,-sa],u:[-se*sa,ce,-se*ca],f:[ce*sa,se,ce*ca]}};
+const dot=(a,x,y,z)=>a[0]*x+a[1]*y+a[2]*z, slide=(v,a,s)=>{v.x+=a[0]*s;v.y+=a[1]*s;v.z+=a[2]*s}, px=()=>2*Math.tan(Math.PI/12)/stage.clientHeight, ramp=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}, zoomed=()=>mix(kp)[0]/T.d;
+function surface(x,y){const r=cv.getBoundingClientRect();mp.set((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2);rc.setFromCamera(mp,cam);const h=S.view==='organs'&&rc.intersectObjects(pickO.filter(m=>m.visible),false)[0]||rc.intersectObjects(outer,false)[0];return h?dot(axes(C).f,h.point.x-C.t.x,h.point.y-C.t.y,h.point.z-C.t.z):null}
+function depth(s){for(const o of [C,T]){const q=Math.min(s,o.d-.1);slide(o.t,axes(o).f,q);o.d-=q}}
+const middle=()=>{const f=axes(C).f;return Math.abs(f[2])>.3?clamp(-C.t.z/f[2],-1,1):0};
+const grip=(x,y)=>{const s=surface(x,y);depth(s===null?middle():s)};
+function hold(g){const a=axes(T),hy=back()?CM.cyBack:CM.cyNorm;for(const k of ['r','u','f']){let lo=0,hi=0;for(const p of HULL){const s=dot(a[k],p[0]-CM.cx,p[1]-hy,p[2]);if(s<lo)lo=s;if(s>hi)hi=s}const s=dot(a[k],T.t.x-CM.cx,T.t.y-hy,T.t.z);slide(T.t,a[k],clamp(s,lo*g,hi*g)-s)}}
+const viewed=()=>{touched=true;$('#tip').hidden=true;wake()};
+function pan(dx,dy){const a=axes(T),s=T.d*px();slide(T.t,a.r,-dx*s);slide(T.t,a.u,dy*s);hold(1);viewed()}
+function zoom(q,x,y,out=q>1?1:0){const r=cv.getBoundingClientRect(),a=axes(T),d=clamp(T.d*q,NEAR,Math.max(NEAR,mix(kp)[0]*1.35)),s=(T.d-d)*px();
+  slide(T.t,a.r,(x-r.left-r.width/2-T.ox)*s);slide(T.t,a.u,-(y-r.top-r.height/2-T.oy)*s);T.d=d;hold(lerp(1,clamp((zoomed()-1)/1.2,0,1),out));viewed()}
+const mid=()=>{const r=cv.getBoundingClientRect();return[r.left+r.width/2+T.ox,r.top+r.height/2+T.oy]};
+function aim(){const m=middle(),s=surface(...mid());depth(s===null?m:lerp(m,s,.5*ramp(1.2,2.5,zoomed())))}
+function turn(x,y){T.az+=x;T.el=clamp(T.el+y,-60,85);const f=axes(T).f;for(let i=0;i<60;i++){const X=T.t.x+f[0]*T.d,Y=T.t.y+f[1]*T.d-CM.keepYOff,Z=T.t.z+f[2]*T.d;if(Math.abs(X)>CM.keepX||Y*Y/CM.keepY2+Z*Z/CM.keepZ2>1)break;T.d+=.02}wake()}
+const ptr=new Map();let moved=0,mode='',two=null;
+const pair=()=>{const[a,b]=[...ptr.values()];return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,q:Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))}};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.classList.add('drag');
+  if(ptr.size===1){moved=0;mode=e.button||e.shiftKey||e.ctrlKey?'pan':'tap';if(mode==='pan')grip(e.clientX,e.clientY)}
+  else{moved=99;mode=ptr.size===2?'two':'';if(mode){two=pair();two.q0=two.q;grip(two.x,two.y)}}});
+cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){hover(e);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)touched=true;
+  if(mode==='two')two.on=true;
+  else if(mode==='pan'){pace=30;pan(dx,dy)}
+  else if(mode){if(mode==='tap'){mode='turn';aim()}pace=6.5;turn(-dx*.32,dy*.28)}});
+function fingers(){if(mode!=='two'||!two.on)return;const n=pair();pace=30;zoom(two.q/n.q,two.x,two.y,ramp(.95,.75,n.q/two.q0));pan(n.x-two.x,n.y-two.y);n.q0=two.q0;two=n}
+const up=e=>{fingers();const had=ptr.delete(e.pointerId),pick=mode==='tap'||mode==='turn';if(mode==='two'||!ptr.size)mode='';if(!ptr.size)cv.classList.remove('drag');if(had&&pick&&moved<7&&e.type==='pointerup'){const h=ray(e);if(S.view==='organs'){S.org=h&&h.o!==S.org?h.o:null;S.at=h&&h.at;wake()}else if(h&&h.c){if(S.view==='hide')S.view='cut';choose(h.c,false)}}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{S.hov=null;S.tip='';S.ho=null;hovTag();wake()});
+cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
+let wt=0,wx=0,wy=0,gs=1;const near=(x,y)=>{const t=performance.now();if(t-wt>250||Math.hypot(x-wx,y-wy)>12){grip(x,y);wx=x;wy=y}wt=t};
+cv.addEventListener('wheel',e=>{e.preventDefault();if(ptr.size)return;const d=e.deltaY*(e.deltaMode?33:1);const fine=e.ctrlKey&&Math.abs(d)<50;near(e.clientX,e.clientY);pace=fine?24:13;zoom(Math.exp(clamp(d*(fine?.01:.0016),-.5,.5)),e.clientX,e.clientY)},{passive:false});
+cv.addEventListener('gesturestart',e=>{e.preventDefault();gs=e.scale||1});cv.addEventListener('gesturechange',e=>{e.preventDefault();if(ptr.size)return;near(e.clientX,e.clientY);pace=24;zoom(gs/e.scale,e.clientX,e.clientY);gs=e.scale});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){e.preventDefault();pace=6.5;if(e.shiftKey)pan(-k[0]*40,k[1]*40);else{aim();turn(k[0]*8,k[1]*6)}}else if('+-='.includes(e.key)){e.preventDefault();pace=6.5;grip(...mid());zoom(e.key==='-'?1.18:.85,...mid())}});
+const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
+function ray(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(mp,cam);
+  if(S.view==='organs'){const a=rc.intersectObjects(pickO.filter(m=>m.visible),false),h=a.find(x=>x.object.userData.o!=='diaphragm')||a[0];return h?{o:h.object.userData.o,at:h.point.clone()}:null}
+  const h=rc.intersectObjects(pick.filter(m=>{const p=parts[m.userData.p];return!p.loose||S.view==='all'&&p.to>0}),false);if(!h.length)return null;
+  const c=byId[S.cut],de=S.sys==='de',s=S.view==='cut'&&h.find(x=>c.p.includes(x.object.userData.p)),q=s||h[0],p=q.object.userData.p,m=parts[p].mus.find(x=>q.faceIndex<x[1])[L.latin?2:0];
+  return{m,c:s&&!(de&&onBack())?S.cut:de&&/_(chuck|collar|rib|loin)$/.test(p)?zone(clamp(sOf(q.point.x),A.sMin,A.sMax-.1))[0]:own()[p]||null}}
+let hq=null;function hover(e){if(e.pointerType==='touch')return;hq=e;wake()}
+// ---------- tags
+const tags=$('#tags'),mkTag=c=>{const d=document.createElement('div');d.className='tag '+c;d.innerHTML='<span></span>';d.hidden=true;tags.append(d);return d},tCut=mkTag('cut'),tHov=mkTag('hov'),tA=mkTag(''),tB=mkTag(''),tOrg=mkTag('org'),v3=new THREE.Vector3();
+const proj=(x,y,z)=>{v3.set(x,y,z).project(cam);const w=stage.clientWidth,h=stage.clientHeight;return[(v3.x*.5+.5)*w,(.5-v3.y*.5)*h]};
+const place=(t,p,txt)=>{t.hidden=!p;if(p){t.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;if(txt!=null&&t.firstChild.textContent!==txt)t.firstChild.textContent=txt}};
+function anchor(p){if(p.at)return p.at;const c=p.g.boundingSphere.center,a=p.g.attributes.position,v=new THREE.Vector3();let d=9;p.at=c.clone();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const q=Math.hypot(v.x-c.x,v.y-c.y)-.15*(v.z-c.z);if(q<d){d=q;p.at.copy(v)}}return p.at}
+let hxy=[0,0];function hovTag(){const c=S.hov&&byId[S.hov];const t=S.tip;place(tHov,t?hxy:null);if(t)tHov.firstChild.innerHTML=(c?`<b>${c.n}</b>`:'')+(c&&t===c.n?'':`<i>${t}</i>`);cv.style.cursor=t&&!ptr.size?'pointer':''}
+function overlay(){const g=S.org&&ORGANS[S.org];place(tOrg,g?proj(S.at.x,S.at.y,S.at.z):null);if(g&&tOrg.dataset.o!==S.org){tOrg.dataset.o=S.org;tOrg.firstChild.innerHTML=`<b>${g[0]}</b>${g[2]}`}
+  if(g){const w=stage.clientWidth,e=tOrg.firstChild,q=proj(S.at.x,S.at.y,S.at.z),hw=e.offsetWidth/2+8;if(small.matches){tOrg.style.transform='none'}else tOrg.style.transform=`translate(${clamp(q[0],hw,w-hw).toFixed(1)}px,${Math.max(q[1]-14,e.offsetHeight+8).toFixed(1)}px)`}
+  const bk=onBack()&&S.view==='cut',ln=$('#leadl'),c=byId[S.cut],near=Math.cos(C.az*Math.PI/180)>=0?1:-1;
+  if(bk){const a=proj(Xs(S.s),Y0(S.s)+.08*FC.vScale,.02*near),b=proj(slab.position.x,slab.position.y,slab.position.z);
+    place(tCut,null);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+18);
+    const rr=A.ribTags[S.cut]||c.rr;const f=(t,i)=>{const q=D.ribs[i];if(!q){place(t,null);return}place(t,proj(q[0],q[1],(q[2]+.03)*near),tr('rib',i))};
+    if(rr&&!small.matches&&stage.clientHeight>560){f(tA,rr[0]);rr[1]?f(tB,rr[1]):place(tB,null)}else{place(tA,null);place(tB,null)}
+  }else{place(tA,null);place(tB,null);
+    if(S.view==='all'||S.view==='organs'){place(tCut,null);ln.style.display='none';return}
+    const p0=parts[c.p[0]];if(!p0){place(tCut,null);ln.style.display='none';return}
+    const bs=anchor(p0),a=proj(bs.x,bs.y,bs.z*near);tCut.hidden=false;if(tCut.firstChild.textContent!==c.n)tCut.firstChild.textContent=c.n;
+    const hw=tCut.firstChild.offsetWidth/2+6,b=[a[0],Math.max(a[1]-(stage.clientHeight-hid)*.27,small.matches?22:44)];b[0]=clamp(b[0],hw,stage.clientWidth-hw);
+    place(tCut,b);ln.style.display='';ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]+14)}}
+// ---------- frame loop, draws only when something changed
+let lt=0,gone=false;function frame(t){if(gone)return;requestAnimationFrame(frame);const dtm=Math.min((t-lt)/1000,.05);lt=t;if(document.hidden)return;fingers();
+  if(hq){const e=hq;hq=null;const r=cv.getBoundingClientRect();hxy=[e.clientX-r.left,e.clientY-r.top];const h=ptr.size?null:ray(e),id=h&&h.c||null;S.tip=!h?'':h.o?ORGANS[h.o][0]:h.m+(id?'':', '+L.ui.nocut);S.ho=h&&h.o;if(id!==S.hov||S.view==='organs'){S.hov=id;dirty=true}hovTag()}
+  if(!dirty&&!faceDirty)return;dirty=false;
+  if(faceDirty)drawFace();
+  const k=calm||BOOT?1:1-Math.exp(-dtm*6.5),kc=calm||BOOT?1:1-Math.exp(-dtm*pace);let mv=0;const ap=(o,f,to,e,q=k)=>{const d=to-o[f];if(Math.abs(d)>e){o[f]+=d*q;mv=1}else o[f]=to};
+  ['az','el'].forEach(f=>ap(C,f,T[f],.02,kc));ap(C,'d',T.d,.0004,kc);ap(C,'ox',T.ox,.2,kc);ap(C,'oy',T.oy,.2,kc);['x','y','z'].forEach(f=>ap(C.t,f,T.t[f],.0002,kc));
+  const hp=S.hov?byId[S.hov].p:[];$('#cover').setAttribute('aria-pressed',S.cover);
+  for(const n in parts){const p=parts[n],u=p.u;ap(u.uSolid,'value',p.to,.012);ap(u.uHov,'value',S.hov&&hp.includes(n)&&own()[n]===S.hov&&!(S.view==='cut'&&S.hov===S.cut)?1:0,.02);const so=u.uSolid.value>.45,vis=p.vis!==false||u.uSolid.value>.02;
+    p.mat.depthWrite=so;p.ms.forEach(m=>{m.visible=vis;m.renderOrder=so?2:4})}
+  ap(peelU,'value',peelTo,.004);ap(fullU,'value',fullTo,.004);for(const k in organs)ap(organs[k].u.uHov,'value',S.view==='organs'&&(S.org===k||S.ho===k)?1:0,.02);
+  const a=C.az*Math.PI/180,e=C.el*Math.PI/180,near=Math.cos(a)>=0?0:1,open=S.view==='organs';
+  for(const b in bones)bones[b].forEach((m,i)=>m.visible=b==='b:skull'||b==='b:antlers'||peelU.value>.03&&(b[0]!=='t'||S.view==='all')&&!(open&&/ribs$/.test(b)&&i===near));
+  cam.setViewOffset(stage.clientWidth,stage.clientHeight,-C.ox,-C.oy,stage.clientWidth,stage.clientHeight);cam.position.set(C.t.x+C.d*Math.cos(e)*Math.sin(a),C.t.y+C.d*Math.sin(e),C.t.z+C.d*Math.cos(e)*Math.cos(a));cam.lookAt(C.t);cam.updateMatrixWorld();
+  slab.visible=onBack()&&S.view==='cut';if(slab.visible){const x=Xs(S.s);slab.position.set(x+.02,Y0(S.s)+LIFT,0);const sc=FC.slabScale;slab.scale.set(sc*WW/(FC.minH*4/3),sc*WH/FC.minH,sc);slab.rotation.set(0,0,0);const w=((C.az%360)+360)%360,face=w>270?w-360:w;slab.rotation.order='YXZ';slab.rotation.y=(face+(Math.sin(a)>=0?-1:1)*-16)*Math.PI/180;slab.rotation.x=-(C.el*.55)*Math.PI/180}
+  $('.app').classList.toggle('close',mix(kp)[0]/C.d>1.1||Math.hypot(C.t.x-CM.cx,C.t.z)>.2);
+  R.render(scene,cam);overlay();if(mv)dirty=true}
+// ---------- panel
+const rn=s=>{const i=Math.round(s);return s<A.sLoin+.05?tr('rib',clamp(i,1,A.nRibs)):tr('lumbar',clamp(i-A.nRibs,1,A.nLoin))};
+function tell(){const s=S.s;if(!S.bone&&S.sys==='us'&&s>=A.sLoin)return L.ui.off;if(S.bone&&Math.abs(s-Math.round(s))>.4)return L.ui.disc+(s>A.sLoin?' '+L.ui.short:'');if(FC.tellCut!=='all'&&S.cut!==FC.tellCut)return'';return s<FC.tellSplits[0]?L.ui.yours1:s<FC.tellSplits[1]?L.ui.yours2:L.ui.yours3}
+function panel(full){const c=byId[S.cut],bk=onBack();$('#name').textContent=c.n;$('#name').lang=c.sys==='de'?'de':'en';$('#de').innerHTML=also(c,bk);
+  $('#steak').hidden=!bk;$('#tray').classList.toggle('onback',bk);$('#partsec').hidden=!bk;
+  if(bk){$('#so').textContent=rn(S.s);const ks=NM.filter(k=>cur[k]&&!(k==='ilio'&&S.s>FC.ilioMax+.1)&&!(k==='spin'&&S.s>FC.spinMax)),key=ks.join()+S.mus;if($('#parts').dataset.k!==key){$('#parts').dataset.k=key;const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.m:null;$('#parts').innerHTML=ks.map(k=>`<li><button type="button" data-m="${k}" aria-pressed="${S.mus===k}"><span><b>${FACE[k].n}</b>${FACE[k].lat!==FACE[k].n?`<i>${FACE[k].lat}</i>`:''}</span><span>${FACE[k].t}</span></button></li>`).join('');if(f){const b=$(`#parts [data-m=${f}]`);b&&b.focus()}}
+    ruler()}
+  const t=tell();$('#tell').hidden=!t;$('#tell').innerHTML=t;
+  if(full){$('#facts').innerHTML=[[L.ui.where,c.w],[L.ui.job,c.j],[L.ui.plate,c.l],[L.ui.cook,c.c]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');names(c);rank(c);list();
+    document.querySelectorAll('#cuts button').forEach(b=>{const on=b.dataset.c===c.id;b.setAttribute('aria-pressed',on);if(on&&(small.matches||BOOT)){const n=$('#cuts');small.matches?n.scrollTo({left:b.offsetLeft-60,behavior:BOOT||calm?'auto':'smooth'}):0}})}
+  document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view))}
+// ---------- other countries
+const link=id=>`<button type="button" class="lk" data-go="${id}"${byId[id].sys==='de'?' lang="de"':' lang="en"'}>${byId[id].n}</button>`, usAt=s=>S.sys==='de'&&!S.bone&&s>=A.sLoin&&(byId.strip?'strip':byId.backstrap?'backstrap':zoneIn('us',s)[0])||zoneIn('us',s)[0], deAt=s=>zoneIn('de',s)[0];
+const deNames=c=>{const n=c.eu.de,g=c.eu.g[0];if(!n)return'';const own=g&&byId[g].n;return n.split(', ')[0]===own?link(g)+(n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:''):''};
+function also(c,bk){if(c.sys==='de'){const u=bk?[usAt(S.s)]:c.us;return(c.a?tr('also',`<b lang="de">${c.a}</b>`)+' ':'')+tr(bk?'slice_us':'in_us',u.map(link).join(', '))}
+  if(L.home!=='de'){const n=c.eu[L.home];return n?tr('butcher',`<b lang="${LANDS[L.home][1]}">${n}</b>`):L.ui.noname}
+  const g=bk?[deAt(S.s)]:c.eu.g,n=c.eu.de;if(!n)return g.length?tr('part',link(g[0])):L.ui.noname;
+  const own=byId[g[0]].n;return n.split(', ')[0]===own?tr('butcher',link(g[0])+(n.slice(own.length)?`<span lang="de">${n.slice(own.length)}</span>`:'')):tr('butcher_from',`<b lang="de">${n}</b>`,link(g[0]))}
+function names(c){const e=c.eu,us=c.sys==='us',all=['de','at','fr','it','es','gr','uk'],ks=[L.home,...all.filter(k=>k!==L.home)],rows=(us?ks:['us',...ks.filter(k=>k!=='de')]).map(k=>[k,k==='us'?c.us.map(link).join(', '):k==='de'&&L.home!=='de'&&deNames(c)||e[k]]).filter(r=>r[1]);
+  $('#eu').innerHTML=`<h3 class="h">${us?L.ui.europe:L.ui.other}</h3><p>${c.x}</p><dl>${rows.map(r=>`<dt>${LANDS[r[0]][0]}</dt><dd lang="${LANDS[r[0]][1]}">${r[1]}</dd>`).join('')}</dl>`}
+const pct=s=>(s-A.sMin)/(A.sMax-A.sMin)*100;
+$('#ruler').insertAdjacentHTML('beforeend',L.rows.map(k=>`<div class="land"><span>${(L.short||{})[k]||LANDS[k][0]}</span><div class="zs">${(k==='us'?A.backUs.map(z=>[byId[z[0]].n,z[1],z[2],z[3],z[0]]):BACK[k].map((b,i)=>[b[0],b[1],b[2],b[3],k==='de'?ZNS.de[i][0]:null])).map(b=>{const at=`data-l="${k}" data-a="${b[1]}" data-b="${b[2]}" title="${b[0]}" lang="${LANDS[k][1]}" style="left:${pct(b[1])}%;width:calc(${pct(b[2])-pct(b[1])}% - 2px)"${b[2]-b[1]<2?` class="nar${b[2]-b[1]<1.6?' xs':''}"`:''}`,t=b[3]??b[0];return b[4]?`<button type="button" data-go="${b[4]}" aria-label="${b[0]}" ${at}>${t}</button>`:`<i ${at}>${t}</i>`}).join('')}</div></div>`).join(''));
+function ruler(){const on={};document.querySelectorAll('#ruler [data-l]').forEach(b=>{const d=b.dataset,h=S.s>=+d.a&&(S.s<+d.b||+d.b>A.sMax-.1);b.classList.toggle('on',h);if(h)on[d.l]=b.title});
+  $('#kn').style.left=$('#knob').style.left=pct(S.s)+'%';const low=t=>L.lower?t.replace(/^[A-Z](?!-)/,m=>m.toLowerCase()):t;on.us=low(byId[usAt(S.s)].n);const w=k=>L.in[k].replace('{0}',`<b lang="${LANDS[k][1]}">${on[k]}</b>`);
+  const z=zoneIn('us',S.s)[0],alt=usAt(S.s)!==z?` (${tr('here_alt',low(byId[z].n))})`:'';
+  const it=L.rows.map(k=>w(k)+(k==='us'?alt:''));$('#here').innerHTML=tr('here',it.slice(0,-1).join(', ')+L.ui.and+it[it.length-1])}
+function rank(c){const el=$('#rank'),W=400,[sLo,sHi]=A.shearRange,x=v=>6+(v-sLo)/(sHi-sLo)*(W-12),N=SHEAR.length,hit=SHEAR.map(r=>{const same=SHEAR.filter(q=>q[1]===r[1]);return[...r,tr(same.length>1?'tied':'rank',SHEAR.indexOf(same[0])+1,N)]}).filter(r=>c.sh.includes(r[0]));
+  if(!hit.length){el.innerHTML=`<h3 class="h">${L.ui.tender}</h3><p>${L.ui.unranked}</p>`;return}
+  let h='';const pos=hit.map(r=>({t:r[0],x:x(r[1]),v:r[1]}));const rows=[];pos.forEach(p=>{const w=p.t.length*6.5;let a=clamp(p.x-w/2,0,W-w),r=0;while(rows[r]!=null&&a<rows[r]+10)r++;rows[r]=a+w;p.a=a;p.r=r;p.w=w});const nr=rows.length,base=nr*17+6;
+  SHEAR.forEach(r=>h+=`<line class="t" x1="${x(r[1])}" x2="${x(r[1])}" y1="${base+6}" y2="${base+20}"/>`);
+  pos.forEach(p=>{const y=base-(p.r)*17;h+=`<line class="k" x1="${p.x}" x2="${p.x}" y1="${y+3}" y2="${base+22}" ${p.r?'style="stroke-width:1.2"':''}/><line class="k" x1="${p.x}" x2="${p.x}" y1="${base+4}" y2="${base+22}"/><text class="k" x="${p.a+p.w/2}" y="${y-2}" text-anchor="middle">${p.t}</text>`});
+  h+=`<text x="0" y="${base+38}">${L.ui.most}</text><text x="${W}" y="${base+38}" text-anchor="end">${L.ui.tough}</text>`;
+  el.innerHTML=`<h3 class="h">${L.ui.tender}</h3><svg viewBox="0 0 ${W} ${base+42}" role="img" aria-label="${hit.map(r=>r[0]+', '+r[2]).join('; ')}">${h}</svg><p>${hit.map(r=>`${r[0]}: ${(r[1]*(L.unit==='kg'?.45359:1)).toLocaleString(L.code,{minimumFractionDigits:2,maximumFractionDigits:2})} ${L.unit}, ${r[2]}`).join('. ')}. ${L.ui.tick}</p>`}
+function choose(id,setS=true,fly=true){const c=byId[id],same=S.cut===id;S.cut=id;S.sys=c.sys;S.mus=null;if(S.view!=='cut')S.view='cut';if(setS&&c.s||(!same&&c.s&&zone(S.s)[0]!==id)){S.s=c.s;if(boneCutSet.has(id))setBone(1);else if(onBack())setBone(0)}$('#s').value=S.s;if(onBack())setFace();targets();if(fly&&!(same&&!setS))goView();panel(true);
+  if(!BOOT)try{history.replaceState(null,'','#'+id)}catch(e){}if(!small.matches&&!same)$('#tray').scrollTop=0}
+function setBone(b){S.bone=b;document.querySelectorAll('#bone button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===b))}
+let shown='';function list(){if(shown===S.sys)return;shown=S.sys;const de=shown==='de';$('#cuts').lang=de?'de':'en';$('#cuts').scrollTo(0,0);
+  $('#cuts').innerHTML=(de?DE_GROUPS:GROUPS).map((g,i)=>`<section><h2 lang="${L.code}">${g}</h2><ul>${(de?DE_CUTS:CUTS).filter(c=>c.g===i).map(c=>`<li><button type="button" data-c="${c.id}">${c.n}</button></li>`).join('')}</ul></section>`).join('');
+  document.querySelectorAll('#sys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===shown))}
+$('#sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.s===S.sys)return;const c=byId[S.cut],v=S.view,to=b.dataset.s;
+  choose(onBack()?zoneIn(to,S.s)[0]:to==='us'?c.us[0]:c.eu.g[0]||A.defaultDe,false,false);if(v!=='cut'){S.view=v;targets();panel(false)}});
+$('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go,bk=onBack()&&zoneIn(byId[id].sys,S.s)[0]===id;choose(id,!bk);(bk?$('#s'):$('#name')).focus({preventScroll:true});if(!bk)toTop()});
+function toTop(){if(!small.matches)return;const e=stage.getBoundingClientRect(),y=e.bottom-e.height*(1-least());if(onBack()&&$('#ruler').getBoundingClientRect().bottom>y+60)return;const d=$('#tray').getBoundingClientRect().top-y;if(d<-2)scrollBy({top:d,behavior:calm?'auto':'smooth'})}
+$('#cuts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){choose(b.dataset.c);toTop()}});
+$('#cuts').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType!=='touch'&&S.view!=='hide'){S.hov=b?b.dataset.c:null;wake()}});$('#cuts').addEventListener('pointerleave',()=>{S.hov=null;wake()});
+{const ru=$('#ruler'),sl=$('#s');let d=null,ate=false;
+  const at=x=>{const r=$('.kn').getBoundingClientRect();return A.sMin+clamp((x-r.left)/r.width,0,1)*(A.sMax-A.sMin)}, go=x=>{const v=(Math.round(at(x)*20)/20).toFixed(2);if(+v===+sl.value)return;sl.value=v;sl.dispatchEvent(new Event('input'))};
+  const start=()=>{d.on=true;try{ru.setPointerCapture(d.id)}catch(e){}ru.classList.add('drag')};
+  ru.addEventListener('pointerdown',e=>{if(d||e.button)return;ate=false;const knob=e.target===$('#knob'),row=!!e.target.closest('.land'),k=$('#knob').getBoundingClientRect(),dx=e.clientX-(k.left+k.width/2);d={id:e.pointerId,x:e.clientX,off:Math.abs(dx)<28?dx:0,row,on:false};
+    if(knob||!row&&e.pointerType==='mouse'){start();if(!knob){d.off=0;go(e.clientX)}if(e.pointerType==='mouse'){e.preventDefault();sl.focus({preventScroll:true})}}});
+  ru.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!d.on){if(Math.abs(e.clientX-d.x)<5)return;start()}ate=true;go(e.clientX-d.off)});
+  const end=e=>{if(!d||e.pointerId!==d.id)return;if(!d.on&&!d.row&&e.type==='pointerup')go(e.clientX);d=null;ru.classList.remove('drag')};
+  ru.addEventListener('pointerup',end);ru.addEventListener('pointercancel',end);
+  ru.addEventListener('click',e=>{if(ate){ate=false;e.stopPropagation();e.preventDefault()}},true)}
+$('#s').addEventListener('input',e=>{sliding=1;S.s=+e.target.value;const z=zone(S.s)[0],ch=z!==S.cut,vw=S.view!=='cut';if(ch||vw){S.cut=z;S.mus=null;S.view='cut';if(boneCutSet.has(z))setBone(1);try{history.replaceState(null,'','#'+z)}catch(e){}}setFace();targets();if(vw)goView();panel(ch)});
+$('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)muscle(b.dataset.m)});
+function muscle(k){S.mus=S.mus===k?null:k;setFace();targets();panel(false)}
+$('#face').addEventListener('click',e=>{const r=e.target.getBoundingClientRect(),x=fcx+((e.clientX-r.left)/r.width-.5)*WW,y=fcy+(.5-(e.clientY-r.top)/r.height)*WH,k=NM.find(k=>cur[k]&&inside(cur[k],x,y));if(k)muscle(k);else if(S.mus)muscle(S.mus)});
+$('#bone').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setBone(+b.dataset.b);setFace();panel(false)}});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;S.mus=null;if(onBack())setFace();targets();goView();panel(false)}});
+$('#cover').addEventListener('click',()=>{S.cover=!S.cover;targets()});
+function theme(){const c=getComputedStyle(document.documentElement);G0.set(...c.getPropertyValue('--ghost').split(',').map(Number));shU.uS.value=+c.getPropertyValue('--shadow');wake()}
+theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// ---------- language & animal links: preserve animal on language switch and file:// support
+{const sel=$('#lang'),f=location.protocol==='file:'?'index.html':'';
+  // the single file holds every page: the next one is written into the same window, so this one has to stop first
+  const leave=(a,k)=>{const h=a===A.id?location.hash:'';gone=true;R.dispose();R.forceContextLoss();ONEFILE(a,k,h)};
+  if(window.ONEFILE)document.querySelectorAll('.animals a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.a!==A.id)leave(a.dataset.a,L.code)}));
+  const depth=(L.code==='en'?0:1)+(A.id==='cow'?0:1), up='../'.repeat(depth);
+  const go=k=>{try{localStorage.setItem('lang',k)}catch(e){}if(window.ONEFILE){leave(A.id,k);return}const ps=[];if(k!=='en')ps.push(k);if(A.id!=='cow')ps.push(A.id);location.href=up+(ps.length?ps.join('/')+'/':'')+f+location.hash};
+  sel.addEventListener('change',()=>go(sel.value));let had=null;try{had=localStorage.getItem('lang')}catch(e){}
+  const want=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGS[x]);
+  if(!had&&want&&want!==L.code){const b=$('#langhint');b.innerHTML=`<i>${LANGS[want]}</i><b>${sel.querySelector(`[value=${want}]`).textContent}</b>`;b.setAttribute('aria-label',LANGS[want]);b.lang=want;b.hidden=false;b.addEventListener('click',()=>go(want))}
+  if(f&&!window.ONEFILE)document.querySelectorAll('.animals a').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.endsWith('.html'))a.setAttribute('href',h+f)});}
+let BOOT=true;const hs=()=>decodeURIComponent(location.hash.slice(1));
+size();choose(byId[hs()]?hs():L.start);
+addEventListener('hashchange',()=>{const h=hs();if(byId[h]&&h!==S.cut)choose(h)});
+let n=0;(function b(){if(n++<3)requestAnimationFrame(b);else BOOT=false})();requestAnimationFrame(frame);
+})();
+
+</script>
+
+</body>
+</html>

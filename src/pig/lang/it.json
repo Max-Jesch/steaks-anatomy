@@ -1,0 +1,453 @@
+{
+ "code": "it",
+ "own": "Italiano",
+ "suggest": "Vedi in italiano",
+ "locale": "it_IT",
+ "home": "it",
+ "lower": true,
+ "unit": "kg",
+ "latin": true,
+ "rows": [
+  "us",
+  "de",
+  "at",
+  "fr",
+  "uk"
+ ],
+ "start": "rib-chop",
+ "g": 72,
+ "short": {
+  "uk": "G. Bretagna"
+ },
+ "animals": {
+  "cow": "Manzo",
+  "pig": "Maiale",
+  "deer": "Cervo"
+ },
+ "page": {
+  "title": "{{NAME}} — Maiale: trova ogni taglio suino in 3D",
+  "description": "Gira un maiale in 3D, clicca su un muscolo e scopri quale taglio diventa. Fai scorrere il coltello lungo la schiena dal capocollo al carrè fino alla braciola di lombo. Con i tagli tedeschi DLG e i nomi in Austria, Francia, Italia, Spagna, Grecia e Gran Bretagna.",
+  "alt": "Un maiale dal corpo trasparente, con lo scheletro visibile e la lombata suina segnata in rosso sulla schiena, accanto a una braciola di maiale disegnata",
+  "slogan": "Trova ogni taglio nel maiale.",
+  "intro": "Scegli un taglio o clicca sull’animale. Trascina per girarlo.",
+  "mouse": "Rotella per ingrandire. Trascina con Maiusc o il tasto destro per spostare.",
+  "canvas": "Maiale in 3D. Trascina per girarlo, scorri o pizzica per ingrandire, trascina con il tasto destro o con due dita per spostarlo, clicca su un muscolo per vedere il suo taglio.",
+  "language": "Lingua",
+  "animal": "Animale",
+  "view": "Vista",
+  "v_cut": "Questo taglio",
+  "v_all": "Tutti i muscoli",
+  "v_org": "Organi",
+  "v_hide": "Maiale intero",
+  "cover": "Muscoli sottili di copertura",
+  "sys": "Tagliare il maiale all’americana o alla tedesca",
+  "sys_us": "USA<span></span>",
+  "sys_de": "Germania<span></span>",
+  "cuts": "Tagli",
+  "face": "Sezione della braciola di maiale",
+  "knife": "Fai scorrere il coltello sulla schiena",
+  "bone": "Osso",
+  "boneless": "Senza osso",
+  "bonein": "Con osso",
+  "slice": "Che cosa c’è in questa fetta",
+  "acc": "Quanto è preciso?",
+  "acc1": "Il corpo è un modello anatomico di un suino domestico da macello di circa 115 kg (Sus scrofa domesticus) fatto con scansioni 3D di ossa e organi veri. Omero, bacino, cuore e cervello sono di maiale. Cranio e mandibola sono di cinghiale, rimodellati come maiale domestico. Scapola, tibia e ossa delle dita sono di bufalo d’acqua, il femore è di bovino e la maggior parte delle vertebre è di cervo, tutto adattato alle proporzioni di un maiale. Avambraccio, perone, costole, carpo, metacarpi e metatarsi e gli altri organi sono modellati da libri di anatomia. Ogni muscolo collega le sue reali inserzioni ed è stato proporzionato alle rese in carne magra pubblicate (~26 kg per mezzana).",
+  "acc2": "I confini americani seguono la norma USDA IMPS Series 400 (spalla staccata tra la 2ª e la 3ª costola; lombata fino al sacro). I confini tedeschi seguono le regole DLG (Nacken staccato tra la 4ª e la 5ª costola; Stielkotelett costole 5–14; Lendenkotelett L1–L5). Le sezioni della schiena riflettono un occhio del lombo di ~45 cm² con il tipico lardo dorsale a tre strati.",
+  "acc3": "Nessun veterinario ha controllato il modello, che rappresenta un suino da macello plausibile e non la scansione di un singolo animale. I moderni suini commerciali Landrace e Yorkshire hanno spesso 15 o 16 costole; qui è mostrato lo standard veterinario classico di 14 costole e 6 vertebre lombari.",
+  "acc4": "I confini dei Paesi sul righello seguono i manuali di riferimento (USDA IMPS 400, DLG, AMA, INAPORC/CIV, AHDB). Le macellerie vere spostano spesso il taglio di una costola e i nomi cambiano da una regione all’altra: nel dubbio, mostra l’immagine al tuo macellaio.",
+  "sources": "Fonti",
+  "scans": "Scansioni",
+  "s_steak": "UNL Porcine Myology",
+  "s_usda": "norma suina USDA IMPS Series 400",
+  "s_rank": "tenerezza dei muscoli suini (Wheeler 2000, Seong 2009, UNL)",
+  "s_ama": "banca dati AMA dei tagli suini austriaci e tedeschi",
+  "s_dlg": "regole di taglio DLG per la Germania",
+  "s_at": "tagli suini AMA per l’Austria",
+  "s_fr": "tagli suini francesi INAPORC / CIV",
+  "s_uk": "guida ai tagli suini AHDB",
+  "s_es": "tagli suini spagnoli INTERPORC",
+  "s_gr": "guide greche di macelleria suina",
+  "s_scans": "RISD Nature Lab (cranio di cinghiale, vertebra lombare), julianmalik (mandibola di cinghiale), portlandmuseum (omero e bacino di maiale), Visible Heart Laboratories (cuore di maiale), tyork22 (cervello di maiale), Piotr Osypiński (bufalo d’acqua), msorrel, ebauer4 e khiggins (vertebre e astragalo di cervo), tutti con licenza {{CCBY}} e rimodellati. Femore: Smithsonian, CC0.",
+  "s_all": "Link a tutti"
+ },
+ "ui": {
+  "err3d": "La libreria 3D non si è caricata. Controlla la connessione e ricarica la pagina.",
+  "errgl": "In questo browser la grafica 3D è disattivata, quindi il maiale non può essere disegnato.",
+  "nocut": "nessun taglio proprio",
+  "rib": "Costola {0}",
+  "lumbar": "Vertebra lombare {0}",
+  "cm": "cm",
+  "off": "<b>Senza l’osso</b> non è più una sola braciola. L’occhio superiore è la lonza disossata e il piccolo tondo sotto è il filetto.",
+  "disc": "<b>Tra due vertebre.</b> Gli anelli chiari sono il disco.",
+  "short": "Qui l’ala della vertebra è corta, perciò l’osso a T è piccolo.",
+  "yours1": "<b>Lato spalla (coppa):</b> le costole 1–5 portano un cappello spesso, il muscolo complexus e ricca marezzatura — braciole succose che reggono fuoco vivo o brasatura.",
+  "yours2": "<b>Centro del carrè:</b> le costole 6–14 danno le classiche costolette con osso curvo, un occhio di lombo pulito e una fascia ordinata di lardo bianco.",
+  "yours3": "<b>Lato lombare (lonza):</b> dietro la costola 14 compare la vertebra a T con il filetto sotto — cuoci con dolcezza fino a 62–63 °C.",
+  "where": "Dove",
+  "job": "A che serve",
+  "plate": "Nel piatto",
+  "cook": "Come si cucina",
+  "also": "Chiamato anche {0}.",
+  "slice_us": "Questa fetta negli USA: {0}",
+  "in_us": "Negli USA: {0}",
+  "butcher": "Dal macellaio italiano: {0}",
+  "butcher_from": "Dal macellaio italiano: {0}, dal pezzo {1}",
+  "part": "Senza un nome proprio in Italia, fa parte del pezzo {0}",
+  "noname": "Senza un nome fisso dal macellaio italiano",
+  "europe": "In Europa",
+  "other": "In altri Paesi",
+  "here": "Questa fetta si chiama {0}.",
+  "and": " e ",
+  "here_alt": "{0} se restano l’osso e il filetto",
+  "tender": "Tenerezza",
+  "unranked": "Questo taglio non era incluso nella prova di tenerezza degli 11 muscoli.",
+  "rank": "posto {0} su {1}",
+  "tied": "a pari merito al posto {0} su {1}",
+  "most": "Più tenero",
+  "tough": "Più duro",
+  "tick": "Ogni trattino è un muscolo suino ordinato secondo la forza di taglio Warner-Bratzler da cotto (cilindro da 1,27 cm). I maiali giovani di 6 mesi hanno un collagene più morbido del manzo, quindi i valori risultano nel complesso più bassi."
+ },
+ "in": {
+  "us": "{0} negli USA",
+  "de": "{0} in Germania",
+  "at": "{0} in Austria",
+  "fr": "{0} in Francia",
+  "uk": "{0} in Gran Bretagna",
+  "gr": "{0} in Grecia"
+ },
+ "lands": {
+  "us": "USA",
+  "de": "Germania",
+  "at": "Austria",
+  "fr": "Francia",
+  "it": "Italia",
+  "es": "Spagna",
+  "gr": "Grecia",
+  "uk": "Gran Bretagna"
+ },
+ "tok": {
+  "bone": "con l’osso",
+  "sliced": "a fette",
+  "some": "in alcune regioni"
+ },
+ "groups": [
+  "Lombo e costole",
+  "Spalla e capocollo",
+  "Pancetta e lardo",
+  "Coscia (prosciutto)",
+  "Testa, stinco, piedi e coda"
+ ],
+ "degroups": [
+  "Lombata e coppa",
+  "Coscia (prosciutto)",
+  "Spalla",
+  "Pancetta e costine",
+  "Testa, stinco e coda"
+ ],
+ "face": {
+  "long": [
+   "Occhio del lombo",
+   "Un unico muscolo lungo e chiaro dal collo all’anca. Delicato, di fibra fine e magro: toglilo dal fuoco a 62–63 °C."
+  ],
+  "spin": [
+   "Cappello",
+   "Più scuro e marezzato dell’occhio. Più spesso dal lato della spalla, si assottiglia fino a sparire prima dell’ultima costola."
+  ],
+  "comp": [
+   "Complexus",
+   "Un muscolo che solleva il collo e si spinge nelle costolette di coppa (costole 1–5). Vederlo garantisce una fetta più succosa."
+  ],
+  "mult": [
+   "Multifidus",
+   "Una striscia stretta di fibre corte aderente al processo spinoso di ogni vertebra."
+  ],
+  "ilio": [
+   "Muscolo del bordo",
+   "Un piccolo ovale lungo il margine esterno dell’occhio che lega una costola all’altra."
+  ],
+  "psoas": [
+   "Filetto",
+   "Sta appeso sotto la colonna lombare e lavora pochissimo. Il taglio più tenero del maiale, più spesso verso l’anca."
+  ],
+  "glut": [
+   "Scamone",
+   "Il principale muscolo dell’anca si sovrappone al lombo sulle ultime vertebre lombari: è qui che iniziano le braciole di scamone."
+  ]
+ },
+ "organs": {
+  "lungs": [
+   "Polmoni",
+   "Sei lobi (quattro a destra, due a sinistra) con un bronco tracheale separato in alto a destra. Cotti nel Beuschel austriaco e nel soffritto napoletano; vietati come alimento negli USA."
+  ],
+  "heart": [
+   "Cuore",
+   "Sorprendentemente vicino per dimensioni e struttura al cuore umano. Magro, compatto e apprezzato brasato o ripieno."
+  ],
+  "windpipe": [
+   "Trachea",
+   "Circa 34 rigidi anelli di cartilagine la tengono aperta; un ramo laterale alimenta direttamente il lobo polmonare superiore destro."
+  ],
+  "gullet": [
+   "Esofago",
+   "Porta il cibo direttamente dalla bocca allo stomaco: a differenza dei bovini, il maiale non rumina."
+  ],
+  "tongue": [
+   "Lingua",
+   "Lunga e flessibile per grufolare e assaggiare. Lessata, spellata e servita fredda a fette o in gelatina."
+  ],
+  "diaphragm": [
+   "Diaframma",
+   "La parete respiratoria tra torace e addome. Il suo bordo muscolare tenero è il Kronfleisch o skirt."
+  ],
+  "stomach": [
+   "Stomaco",
+   "Una sola camera semplice — non quattro come nella mucca — con una piccola tasca cieca (diverticolo) in alto. In Germania viene farcito nel Pfälzer Saumagen."
+  ],
+  "smallint": [
+   "Intestino tenue",
+   "Lungo circa 15–18 metri in un suino da macello, qui accorciato. Il classico budello naturale per salsicce e bratwurst."
+  ],
+  "largeint": [
+   "Intestino crasso",
+   "Avvolto in una vistosa elica conica sul lato sinistro della pancia, con accanto il cieco sacculato."
+  ],
+  "liver": [
+   "Fegato",
+   "Profondamente diviso in quattro lobi principali con un fine disegno marezzato. Base della Leberwurst tedesca e del pâté francese."
+  ],
+  "gall": [
+   "Cistifellea",
+   "Annidata tra il lobo destro e quello centrale del fegato, conserva la bile per digerire i grassi."
+  ],
+  "spleen": [
+   "Milza",
+   "Una fascia lunga, stretta e a forma di lingua adagiata sul lato sinistro dello stomaco."
+  ],
+  "kidneys": [
+   "Reni",
+   "Lisci e a forma di fagiolo, diversi dai reni a 20 lobi del manzo. Saltati velocemente a fettine o in umido."
+  ],
+  "bladder": [
+   "Vescica",
+   "Raccoglie l’urina da entrambi i reni. Pulita, si usa per tradizione per stagionare il culatello."
+  ],
+  "womb": [
+   "Utero",
+   "Due corna sorprendentemente lunghe e arrotolate, adatte a portare cucciolate di dieci o più lattonzoli."
+  ],
+  "brain": [
+   "Cervello e midollo spinale",
+   "Ricco e delicato; cucinato per tradizione in Austria come Hirn mit Ei (cervello con uova) e nel Sud degli USA con uova strapazzate."
+  ],
+  "arteries": [
+   "Arterie",
+   "Portano il sangue ossigenato via dal cuore."
+  ],
+  "veins": [
+   "Vene",
+   "Riportano il sangue al cuore."
+  ],
+  "mammary": [
+   "Ghiandole mammarie",
+   "Due file parallele da 12 a 16 capezzoli che corrono lungo la pancia dal petto all’inguine."
+  ]
+ },
+ "cuts": {
+  "blade-chop": [
+   "L’estremità anteriore della lombata suina, costole 3–5, subito dietro la scapola.",
+   "Sostiene la parte anteriore della spina dorsale e aiuta a reggere il collo corto e muscoloso.",
+   "Diversi muscoli chiari e scuri intrecciati di marezzatura, spesso con un arco di osso della scapola.",
+   "Rosola a fuoco vivo o brasa dolcemente. La marezzatura in più la mantiene molto più succosa di una braciola centrale."
+  ],
+  "rib-chop": [
+   "Lungo la parte alta della schiena, costole 6–14, curva sopra la gabbia toracica.",
+   "Stabilizza la spina dorsale mentre il maiale cammina e grufola, senza lavori pesanti.",
+   "Un occhio rosa chiaro pulito, incorniciato da una costola curva e coperto da una fascia ordinata di lardo bianco.",
+   "Padella rovente o arrosto intero come carrè o arista. Toglila a 62–63 °C così il magro resta succoso."
+  ],
+  "loin-chop": [
+   "Il tratto lombare dietro l’ultima costola (L1–L4), segato attraverso una vertebra a T.",
+   "L’osso è mezza vertebra lombare: sopra l’ala laterale poggia la lonza, sotto pende il filetto.",
+   "La T-bone del maiale: un ovale chiaro di lombo da un lato dell’osso e un tenero medaglione di filetto dall’altro.",
+   "Fuoco forte e veloce, poi riposo. Tieni il lato più piccolo del filetto lontano dal calore più intenso."
+  ],
+  "sirloin-chop": [
+   "La parte posteriore della lombata, dove i lombi incontrano l’osso dell’anca (da L5 al sacro).",
+   "Collega la spina dorsale alle zampe posteriori e avvia la spinta dell’anca.",
+   "Un’ampia combinazione di lonza, filetto e carne d’anca più scura attorno a un cuneo d’osso pelvico.",
+   "Griglia velocemente o brasa con calma intera come arrosto."
+  ],
+  "tenderloin": [
+   "Nascosto dentro il corpo sotto la colonna lombare, invisibile da fuori.",
+   "Porta in avanti la zampa posteriore quasi senza sforzo. È il muscolo più tenero del maiale.",
+   "Un cilindro sottile e setoso di carne chiara, quasi privo di grasso o nervi duri.",
+   "Rosola in fretta e porta subito a 62 °C. Non confonderlo mai con l’arista o la lonza, molto più grandi."
+  ],
+  "baby-back-ribs": [
+   "La parte alta e curva delle costole 5–14, che resta quando si stacca la lonza disossata.",
+   "Sottili strati di muscolo tra le costole muovono il torace a ogni respiro.",
+   "Ossa corte e arcuate con tenere strisce di carne di lombo in mezzo.",
+   "Cuoci piano e a bassa temperatura in affumicatore o forno finché la carne si stacca netta dall’osso."
+  ],
+  "country-ribs": [
+   "Tagliate per il lungo dal lato carnoso della coppa e dalla parte alta della spalla: non sono vere costole.",
+   "Unisce collo, spina dorsale e scapola in un unico blocco molto marezzato.",
+   "Strisce spesse e carnose stratificate di grasso, a volte con un pezzetto di cartilagine scapolare.",
+   "Arrosto lento, brasatura in salsa o affumicatura dolce e prolungata."
+  ],
+  "boston-butt": [
+   "La parte alta della spalla e il capocollo sopra la scapola, dal cranio fino alla seconda costola.",
+   "Regge la testa pesante mentre grufola e sospende la gabbia toracica tra le zampe anteriori.",
+   "Muscoli chiari e scuri riccamente marezzati, percorsi da collagene e vene di grasso.",
+   "Il re del pulled pork, delle carnitas e della coppa stagionata. Cuocilo a lungo e piano finché si sfilaccia."
+  ],
+  "picnic": [
+   "La metà inferiore della spalla anteriore, che avvolge l’omero fino al gomito.",
+   "Regge il peso anteriore del maiale e raddrizza il gomito a ogni passo.",
+   "Muscoli più scuri e sodi rivestiti all’esterno da una spessa cotenna con grasso.",
+   "Arrostisci intera con la cotenna per un pernil croccante, affumica per pulled pork o macina per salsicce."
+  ],
+  "spareribs": [
+   "La parte bassa del costato e lo sterno, staccati nettamente dall’interno della pancetta.",
+   "Incornicia il petto e segue il respiro. Eliminando la cartilagine dello sterno si ottengono le costine St. Louis.",
+   "Ossa più lunghe, piatte e grasse delle baby back, ricche di gusto pieno di maiale.",
+   "Affumica o inforna a bassa temperatura per 4–6 ore finché diventano tenere."
+  ],
+  "pork-belly": [
+   "La parte inferiore disossata del tronco, da dietro la spalla fino alla coscia.",
+   "Quattro strati sottili e incrociati di muscoli addominali sostengono il peso dei visceri.",
+   "Fasce alternate di magro saporito e grasso bianco cremoso sotto una cotenna spessa.",
+   "Sala e affumica per bacon, brasa con soia e spezie, o arrostisci piano e finisci a fuoco forte per cotenna croccante."
+  ],
+  "fatback": [
+   "Lo spesso strato di grasso bianco puro che giace direttamente sopra il lombo e le costole sotto la pelle.",
+   "Isola il maiale e immagazzina energia in tre distinti strati di tessuto connettivo.",
+   "Grasso sodo, bianco neve, completamente privo di fibre muscolari.",
+   "Scioglilo in strutto limpido, emulsionalo negli insaccati o stagionalo con erbe come il lardo italiano."
+  ],
+  "ham-inside": [
+   "La grande faccia interna della coscia, rivolta verso la linea mediana.",
+   "Spinge il maiale in avanti e avvicina le zampe posteriori.",
+   "Un blocco ampio, magro e di grana uniforme con pochissimo grasso interno.",
+   "Il taglio classico per fettine e cotolette di maiale, arrosti magri e prosciutto cotto."
+  ],
+  "ham-outside": [
+   "Corre lungo la faccia esterna della coscia dalla groppa fino al ginocchio.",
+   "Il più grande muscolo singolo della zampa posteriore: alimenta ogni spinta da terra.",
+   "Carne soda, leggermente più scura, coperta da uno strato liscio di grasso esterno e cotenna.",
+   "Stagionala intera in un prosciutto con osso, brasala piano in casseruola o tagliala per spezzatino."
+  ],
+  "ham-eye": [
+   "Il bordo posteriore arrotondato della coscia, subito sotto la coda.",
+   "Piega il ginocchio e tira indietro la zampa.",
+   "Un cilindro liscio e magro: nei maiali giovani da macello è sorprendentemente tenero.",
+   "Arrostiscilo rosato e affettalo sottile, oppure lascialo in un prosciutto intero."
+  ],
+  "ham-knuckle": [
+   "Avvolge la parte anteriore del femore subito sopra la rotula.",
+   "Raddrizza il ginocchio e sostiene il peso da fermo.",
+   "Un fascio compatto e tenero di quattro muscoli puliti intorno al femore.",
+   "Il taglio più tenero della coscia: ideale per scaloppine, cotolette e arrosti veloci."
+  ],
+  "ham-hock": [
+   "La parte bassa e muscolosa delle zampe, sopra il garretto dietro e sopra il carpo davanti.",
+   "Muove i piedi a quattro dita tramite fasci fitti di tendini.",
+   "Carne scura e saporita avvolta in pelle ricca di collagene attorno a ossa robuste.",
+   "Lessa salmistrato per zuppe ed Eisbein, o arrostisci piano e rendi croccante la cotenna per la Schweinshaxe bavarese."
+  ],
+  "trotters": [
+   "I piedi a quattro dita sotto le articolazioni del carpo e della caviglia.",
+   "Due unghioni principali reggono il peso e due più piccoli stanno dietro.",
+   "Quasi solo pelle, tendini, cartilagine e osso: la fonte naturale più ricca di gelatina.",
+   "Fai sobbollire per ore per un brodo setoso da ramen tonkotsu, coppa di testa o zampetti in umido."
+  ],
+  "cheek": [
+   "Il muscolo compatto della mascella su entrambi i lati del muso del maiale.",
+   "Lavora duro tutto il giorno masticando e grufolando.",
+   "Piccoli cuscinetti scuri e fittamente marezzati, pieni di fine tessuto connettivo.",
+   "Brasa piano con sidro, birra o vino rosso finché si tagliano con il cucchiaio."
+  ],
+  "jowl": [
+   "Lo spesso cuscinetto grasso sotto la guancia e la gola lungo la mandibola inferiore.",
+   "Protegge mandibola e gola mentre l’animale grufola nel terreno.",
+   "Grasso bianco denso, sodo e setoso striato di nastri di magro saporito.",
+   "Stagiona a secco con pepe nero per il guanciale romano, oppure affumica come guanciale affumicato."
+  ],
+  "tail": [
+   "La coda arricciata di circa 20 piccole vertebre dietro la groppa.",
+   "Scaccia le mosche e segnala l’umore.",
+   "Pelle che diventa croccante, ricco grasso sottocutaneo e piccoli anelli di carne tenera intorno all’osso.",
+   "Brasa finché diventa tenera e glassata, affumica per i fagioli o finisci croccante sulla griglia."
+  ]
+ },
+ "eu": {
+  "blade-chop": "Gli USA staccano la spalla dopo la 2ª costola, lasciando le costole 3 e 4 sulla lombata come blade chops. Germania, Austria, Francia e Gran Bretagna tagliano dopo la 4ª costola, così quelle fette marezzate restano nel capocollo.",
+  "rib-chop": "Germania e Austria dividono la schiena all’ultima costola tra Stielkotelett (costato) e Lendenkotelett (lombare). La Gran Bretagna chiama semplicemente loin l’intero tratto dalla 5ª costola a L5.",
+  "loin-chop": "I macellai francesi chiamano «filet» questa lonza esterna e riservano «filet mignon» al filetto sottostante. In Germania il nome regionale Lummer indica lo stesso tratto lombare.",
+  "sirloin-chop": "Un classico scontro di confini: negli USA l’anca resta sul fondo della lombata come sirloin chops, mentre Germania (Hüfte), Austria (Schlussbraten), Italia (scamone) e Gran Bretagna (chump) la staccano con la coscia.",
+  "tenderloin": "Lo stesso tenero muscolo interno ovunque. In Francia è filet mignon — mai confonderlo con il semplice «filet» (il lombo). In Grecia si chiama psaronefri.",
+  "baby-back-ribs": "Meno comuni nei banchi tradizionali tedeschi perché le costole restano di norma sullo Stielkotelett. Chiedi al macellaio costine di lombo, Kotelettrippchen o Loin Ribs.",
+  "country-ribs": "Non sono vere costole, ma tagli ricavati dal lato carnoso della coppa e dalla parte alta della spalla. Il taglio tedesco più vicino al banco è la Dicke Rippe.",
+  "boston-butt": "Due trappole famose: il «Boston butt» americano è la parte alta della spalla e il capocollo, non il posteriore — prende il nome dai barili coloniali. E lo «spare rib» britannico tradizionale è proprio questo capocollo, non le costine della pancia.",
+  "picnic": "I macellai europei dividono il quarto anteriore nettamente in capocollo (Nacken) e spalla (Schulter/Bug), invece del taglio orizzontale americano in Boston butt e picnic.",
+  "spareribs": "Staccate direttamente dal lato interno della pancetta. Poiché in Gran Bretagna «spare rib» indicava tradizionalmente il collo, i supermercati oggi le etichettano come belly ribs o American spare ribs.",
+  "pork-belly": "La pancetta fresca diventa bacon americano, pancetta italiana, panceta spagnola e croccante Wammerl bavarese.",
+  "fatback": "Puro lardo dorsale in tre strati, venduto fresco in Germania come grüner Speck o stagionato con rosmarino nelle conche di marmo come il lardo italiano.",
+  "ham-inside": "Il taglio d’elezione per le cotolette dallo Schinken tedesco e dallo Schlögel austriaco; in Italia è la fesa.",
+  "ham-outside": "In Germania e Austria questo muscolo esterno della coscia si vende spesso unito al vicino magatello (Rolle) per arrosti e prosciutto.",
+  "ham-eye": "Il pulito muscolo cilindrico sul retro della coscia (magatello o girello), lasciato di solito intero dentro il prosciutto.",
+  "ham-knuckle": "Il fronte arrotondato a quattro muscoli della coscia (noce) — chiamato thick flank in Gran Bretagna anche se sta nella coscia e non nella pancia.",
+  "ham-hock": "Un solo taglio, due classici tedeschi: il nord lo salmistra e lo lessa chiaro come Eisbein; Baviera e Austria lo arrostiscono fresco con cotenna croccante come Schweinshaxe o Stelze.",
+  "trotters": "Gli stessi zampetti a quattro dita ovunque, apprezzati dovunque si preparino brodi ricchi di gelatina o soppressate.",
+  "cheek": "Il muscolo magro e ricco di collagene della mascella — distinto dal guanciale grasso che sta subito sotto.",
+  "jowl": "In Italia questo cuscinetto grasso della gola si stagiona a secco nel guanciale; nella Germania settentrionale finisce nella Leberwurst e nei piatti invernali di cavolo riccio.",
+  "tail": "Lo stesso taglio ovunque, ricco di cotenna e collagene."
+ },
+ "decuts": {
+  "de-nacken": {
+   "w": "Dalla testa fino alla 4ª costola, tagliato nettamente tra la 4ª e la 5ª costola secondo le regole DLG.",
+   "l": "Muscoli chiari e scuri riccamente marezzati, percorsi da venature di grasso.",
+   "c": "Il classico tedesco alla griglia (Nackensteak), intero arrosto (Kammbraten) o per pulled pork.",
+   "x": "Germania, Austria, Francia e Gran Bretagna separano il capocollo dopo la 4ª costola. Gli USA tagliano dopo la 2ª e lo uniscono alla parte alta della spalla nel Boston butt."
+  },
+  "de-stielkotelett": {
+   "w": "Il lungo costato dalla 5ª fino all’ultima costola (14ª costola), con l’osso curvo lasciato attaccato.",
+   "c": "In padella o alla griglia a costolette, oppure intero con l’osso come Kasseler o Krustenbraten.",
+   "x": "Inizia già dalla 5ª costola secondo le regole DLG, mentre la rib chop centrale americana parte una costola più indietro."
+  },
+  "de-lendenkotelett": {
+   "w": "Il tratto lombare dietro l’ultima costola (L1–L5), sopra il filetto.",
+   "c": "Rosolatura breve e viva con l’osso (con un pezzo di filetto sotto) oppure disossato come Lummerbraten.",
+   "x": "Passa a «Con osso» e il filetto compare sotto l’osso a T, proprio come una mini T-bone di manzo."
+  },
+  "de-huefte": {
+   "c": "Arrostiscilo rosato o taglialo in bistecche e medaglioni teneri.",
+   "x": "In Germania la Hüfte appartiene alla coscia (Schinken), non alla lombata. I macellai USA la lasciano sul fondo della lombata come sirloin."
+  },
+  "de-oberschale": {
+   "c": "Prima scelta per cotolette di maiale (Schweineschnitzel), involtini (Rouladen) e arrosti magri."
+  },
+  "de-unterschale": {
+   "w": "La faccia esterna e posteriore della coscia.",
+   "c": "Arrosto brasato, prosciutto salmistrato o cubetti per spezzatino.",
+   "x": "Si vende spesso con la Rolle (magatello) ancora attaccata."
+  },
+  "de-nuss": {
+   "c": "Cotolette tenere, medaglioni e arrosti magri della domenica."
+  },
+  "de-schulter": {
+   "w": "L’intera spalla anteriore con scapola e omero, separata dal capocollo.",
+   "c": "Classico Schäufele, Krustenbraten, gulasch e salsicce bratwurst.",
+   "x": "La Germania separa l’intera spalla (Schulter/Bug) verticalmente dal collo, invece della divisione orizzontale americana Boston butt / picnic."
+  },
+  "de-dicke-rippe": {
+   "w": "Lo spesso costato anteriore e petto nascosto sotto la spalla (costole 1–5).",
+   "l": "Generosi strati di carne succosa e grasso sopra le prime costole.",
+   "c": "Classico arrosto lento di maiale, brasato alla birra scura o affumicato.",
+   "x": "Un tipico taglio tedesco senza un gemello esatto negli USA: il più vicino alle country-style ribs e alla punta anteriore della pancetta."
+  },
+  "de-bauch": {
+   "c": "Krustenbraten con cotenna croccante, pancetta brasata, bacon affumicato o strisce alla griglia."
+  }
+ }
+}

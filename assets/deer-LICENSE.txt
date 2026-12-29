@@ -1,0 +1,33 @@
+The 3D red deer stag in Steak's Anatomy
+(assets/deer.js, src/deer/data.json and pictures of the deer)
+
+This model is not covered by the MIT licence of the rest of the project. It is
+shared under Creative Commons Attribution 4.0 (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may copy, change and publish it, also commercially, if you credit the
+sources and say what you changed. All scans were repaired, reshaped to fit one
+~140 kg European red deer stag (Cervus elaphus) and simplified.
+
+CC BY
+- Red deer skull & mandible (Cervus elaphus): laboratorinatura (Museu de
+  Ciencies Naturals de Barcelona)
+  https://sketchfab.com/3d-models/0ef7864f14964b3085ce6fec0b98e9fc
+  https://sketchfab.com/3d-models/1c1bd6842b934b309c363b14dc491365
+- Red deer antlers: tuliii
+  https://sketchfab.com/3d-models/45356277d64f4bcb8df290bc98f46f0a
+- Cervine heart: Visible Heart Laboratories
+  https://sketchfab.com/3d-models/dc9c67f8136e42708aff938e0a733a01
+- Deer vertebrae, sacrum, pelvis, femur, radius/ulna, tibia, metacarpal: ebauer4
+  https://sketchfab.com/ebauer4
+- Deer scapula, vertebrae, calcaneus, talus, phalanges: msorrel
+  https://sketchfab.com/msorrel
+- Deer cervical vertebrae: khiggins
+  https://sketchfab.com/3d-models/89622c14bea94d3480da514ecea4c4fe
+- Humerus (cattle): spogna
+  https://sketchfab.com/3d-models/675694971dcb44e09f32353604a7a01d
+- Distal phalanges and one hock bone (water buffalo): Piotr Osypinski
+  https://zenodo.org/records/10294842
+
+Modelled, not scanned: ribs, breastbone and all organs except the heart. The
+metatarsal is a reshaped metacarpal.

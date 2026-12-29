@@ -1,4 +1,5 @@
 debug.html
+offline/
 src/*.pkl
 src/*.npz
 src/*.npy

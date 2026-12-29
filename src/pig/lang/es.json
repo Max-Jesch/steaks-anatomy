@@ -1,0 +1,453 @@
+{
+ "code": "es",
+ "own": "Español",
+ "suggest": "Ver en español",
+ "locale": "es_ES",
+ "home": "es",
+ "lower": true,
+ "unit": "kg",
+ "latin": true,
+ "rows": [
+  "us",
+  "de",
+  "at",
+  "fr",
+  "uk"
+ ],
+ "start": "rib-chop",
+ "g": 72,
+ "short": {
+  "uk": "G. Bretaña"
+ },
+ "animals": {
+  "cow": "Vacuno",
+  "pig": "Cerdo",
+  "deer": "Ciervo"
+ },
+ "page": {
+  "title": "{{NAME}} — Cerdo: encuentra cada corte porcino en 3D",
+  "description": "Gira un cerdo en 3D, haz clic en cualquier músculo y mira en qué corte se convierte. Desliza el cuchillo por el lomo desde la aguja hasta la chuleta de palo y la de riñonada. Con cortes alemanes DLG y los nombres en Austria, Francia, Italia, España, Grecia y Gran Bretaña.",
+  "alt": "Un cerdo con el cuerpo transparente, el esqueleto visible y el lomo de cerdo marcado en rojo en la espalda, junto a una chuleta de cerdo dibujada",
+  "slogan": "Encuentra cada corte en el cerdo.",
+  "intro": "Elige un corte o haz clic en el animal. Arrastra para girarlo.",
+  "mouse": "Rueda para acercarte. Arrastra con Mayús o el botón derecho para mover.",
+  "canvas": "Cerdo en 3D. Arrastra para girarlo, desplaza o pellizca para acercarte, arrastra con el botón derecho o con dos dedos para moverlo y haz clic en un músculo para ver su corte.",
+  "language": "Idioma",
+  "animal": "Animal",
+  "view": "Vista",
+  "v_cut": "Este corte",
+  "v_all": "Todos los músculos",
+  "v_org": "Órganos",
+  "v_hide": "Cerdo entero",
+  "cover": "Músculos finos de cubierta",
+  "sys": "Despiezar el cerdo al estilo de Estados Unidos o de Alemania",
+  "sys_us": "EE. UU.<span></span>",
+  "sys_de": "Alemania<span></span>",
+  "cuts": "Cortes",
+  "face": "Sección de la chuleta de cerdo",
+  "knife": "Desliza el cuchillo por el lomo",
+  "bone": "Hueso",
+  "boneless": "Sin hueso",
+  "bonein": "Con hueso",
+  "slice": "Qué hay en esta loncha",
+  "acc": "¿Es exacto?",
+  "acc1": "El cuerpo es un modelo anatómico de un cerdo doméstico comercial de unos 115 kg (Sus scrofa domesticus) hecho con escaneos 3D de huesos y órganos reales. El húmero, la pelvis, el corazón y el cerebro son de cerdo. El cráneo y la mandíbula son de jabalí, remodelados como cerdo doméstico. La escápula, la tibia y los huesos de los dedos son de búfalo de agua, el fémur es de vacuno y la mayoría de las vértebras son de ciervo, todo ajustado a las proporciones de un cerdo. El antebrazo, el peroné, las costillas, el carpo, los metacarpos y metatarsos y los demás órganos están modelados a partir de libros de anatomía. Cada músculo va entre sus inserciones reales y se ajustó a los rendimientos magros publicados (~26 kg por canal media).",
+  "acc2": "Los límites estadounidenses siguen la norma USDA IMPS Series 400 (paletilla separada entre las costillas 2 y 3; lomo hasta el sacro). Los límites alemanes siguen las reglas DLG (Nacken separado entre las costillas 4 y 5; Stielkotelett costillas 5–14; Lendenkotelett L1–L5). Las secciones del lomo muestran un ojo de unos 45 cm² con el tocino dorsal típico en tres capas.",
+  "acc3": "Ningún veterinario ha revisado el modelo, y representa un cerdo comercial verosímil más que el escaneo de un animal concreto. Los cerdos comerciales modernos Landrace y Yorkshire suelen tener 15 o 16 costillas; aquí se muestra el patrón veterinario clásico de 14 costillas y 6 vértebras lumbares.",
+  "acc4": "Los límites de cada país en la regla siguen los manuales de despiece (USDA IMPS 400, DLG, AMA, INAPORC/CIV, AHDB). Las carnicerías reales mueven las fronteras una costilla y los nombres cambian según la región: ante la duda, enséñale la imagen a tu carnicero.",
+  "sources": "Fuentes",
+  "scans": "Escaneos",
+  "s_steak": "UNL Porcine Myology",
+  "s_usda": "norma de porcino USDA IMPS Series 400",
+  "s_rank": "ternura de músculos porcinos (Wheeler 2000, Seong 2009, UNL)",
+  "s_ama": "base de datos AMA de cortes porcinos de Austria y Alemania",
+  "s_dlg": "reglas de despiece DLG para Alemania",
+  "s_at": "cortes de cerdo AMA para Austria",
+  "s_fr": "cortes de cerdo franceses INAPORC / CIV",
+  "s_uk": "guía de despiece de porcino AHDB",
+  "s_es": "cortes españoles de cerdo INTERPORC",
+  "s_gr": "guías griegas de carnicería porcina",
+  "s_scans": "RISD Nature Lab (cráneo de jabalí, vértebra lumbar), julianmalik (mandíbula de jabalí), portlandmuseum (húmero y pelvis de cerdo), Visible Heart Laboratories (corazón de cerdo), tyork22 (cerebro de cerdo), Piotr Osypiński (búfalo de agua), msorrel, ebauer4 y khiggins (vértebras y astrágalo de ciervo), todos con licencia {{CCBY}} y remodelados para encajar. Fémur: Smithsonian, CC0.",
+  "s_all": "Enlaces a todos"
+ },
+ "ui": {
+  "err3d": "La biblioteca 3D no se ha cargado. Comprueba la conexión y recarga la página.",
+  "errgl": "Este navegador tiene desactivados los gráficos 3D, así que no se puede dibujar el cerdo.",
+  "nocut": "sin corte propio",
+  "rib": "Costilla {0}",
+  "lumbar": "Vértebra lumbar {0}",
+  "cm": "cm",
+  "off": "<b>Sin el hueso</b> ya no es una sola chuleta. El ojo superior es cinta de lomo deshuesada y el medallón pequeño de abajo es el solomillo.",
+  "disc": "<b>Entre dos vértebras.</b> Los anillos claros son el disco.",
+  "short": "Aquí el ala de la vértebra es corta, por eso el hueso en T es pequeño.",
+  "yours1": "<b>Extremo de aguja (paletilla):</b> las costillas 1 a 5 llevan una tapa gruesa, el músculo complexus y mucho veteado; chuletas jugosas que aguantan fuego fuerte o guiso.",
+  "yours2": "<b>Centro del costillar:</b> las costillas 6 a 14 dan las clásicas chuletas de palo con costilla curva, un ojo de lomo limpio y una banda ordenada de tocino blanco.",
+  "yours3": "<b>Extremo lumbar (riñonada):</b> detrás de la costilla 14 aparece la vértebra en T con el solomillo debajo; cocínala con mimo hasta 62–63 °C.",
+  "where": "Dónde",
+  "job": "Su función",
+  "plate": "En el plato",
+  "cook": "Cómo se hace",
+  "also": "También se llama {0}.",
+  "slice_us": "Esta loncha en Estados Unidos: {0}",
+  "in_us": "En Estados Unidos: {0}",
+  "butcher": "En una carnicería española: {0}",
+  "butcher_from": "En una carnicería española: {0}, de la pieza {1}",
+  "part": "Sin nombre propio en España, forma parte de la pieza {0}",
+  "noname": "Sin nombre fijo en una carnicería española",
+  "europe": "En Europa",
+  "other": "En otros países",
+  "here": "Esta loncha se llama {0}.",
+  "and": " y ",
+  "here_alt": "{0} si se dejan el hueso y el solomillo",
+  "tender": "Ternura",
+  "unranked": "Este corte no formó parte de la prueba de ternura de los 11 músculos.",
+  "rank": "puesto {0} de {1}",
+  "tied": "empatado en el puesto {0} de {1}",
+  "most": "Más tierno",
+  "tough": "Más duro",
+  "tick": "Cada marca es un músculo de cerdo ordenado por la fuerza de corte Warner-Bratzler tras la cocción (cilindro de 1,27 cm). Los cerdos jóvenes de 6 meses tienen un colágeno más blando que el vacuno, por lo que los valores son menores en conjunto."
+ },
+ "in": {
+  "us": "{0} en Estados Unidos",
+  "de": "{0} en Alemania",
+  "at": "{0} en Austria",
+  "fr": "{0} en Francia",
+  "uk": "{0} en Gran Bretaña",
+  "gr": "{0} en Grecia"
+ },
+ "lands": {
+  "us": "EE. UU.",
+  "de": "Alemania",
+  "at": "Austria",
+  "fr": "Francia",
+  "it": "Italia",
+  "es": "España",
+  "gr": "Grecia",
+  "uk": "Gran Bretaña"
+ },
+ "tok": {
+  "bone": "con hueso",
+  "sliced": "en lonchas",
+  "some": "en algunas regiones"
+ },
+ "groups": [
+  "Lomo y costillas",
+  "Paletilla y aguja",
+  "Panceta y tocino",
+  "Jamón (pierna trasera)",
+  "Cabeza, codillo, manitas y rabo"
+ ],
+ "degroups": [
+  "Lomo y aguja",
+  "Jamón (pierna)",
+  "Paletilla",
+  "Panceta y costillas",
+  "Cabeza, codillo y rabo"
+ ],
+ "face": {
+  "long": [
+   "Ojo del lomo",
+   "Un músculo largo y rosado del cuello a la cadera. Suave, de fibra fina y magro: retíralo del fuego a 62–63 °C."
+  ],
+  "spin": [
+   "Tapa",
+   "Más oscura y más veteada que el ojo. Más gruesa hacia la aguja y desaparece antes de la última costilla."
+  ],
+  "comp": [
+   "Complexus",
+   "Un músculo que levanta el cuello y llega hasta las chuletas de aguja (costillas 1 a 5). Verlo garantiza una chuleta más jugosa."
+  ],
+  "mult": [
+   "Multifidus",
+   "Una tira estrecha de fibras cortas pegada a la apófisis espinosa de cada vértebra."
+  ],
+  "ilio": [
+   "Músculo del borde",
+   "Un pequeño óvalo en el borde exterior del ojo que enlaza costilla con costilla."
+  ],
+  "psoas": [
+   "Solomillo",
+   "Cuelga bajo la columna lumbar y apenas trabaja. Es el corte más tierno del cerdo y se engrosa hacia la cadera."
+  ],
+  "glut": [
+   "Cadera",
+   "El gran músculo de la cadera se monta sobre el lomo en las últimas vértebras lumbares: aquí empiezan las chuletas de cadera."
+  ]
+ },
+ "organs": {
+  "lungs": [
+   "Pulmones",
+   "Seis lóbulos (cuatro derechos y dos izquierdos) con un bronquio traqueal independiente arriba a la derecha. Se guisan en el Beuschel austriaco y el soffritto italiano; prohibidos como alimento en EE. UU."
+  ],
+  "heart": [
+   "Corazón",
+   "Sorprendentemente parecido en tamaño y forma al corazón humano. Magro, denso y muy apreciado estofado o relleno."
+  ],
+  "windpipe": [
+   "Tráquea",
+   "Unos 34 anillos rígidos de cartílago la mantienen abierta; una rama lateral ventila directamente el lóbulo superior derecho."
+  ],
+  "gullet": [
+   "Esófago",
+   "Lleva la comida directo de la boca al estómago: a diferencia del vacuno, el cerdo no rumia."
+  ],
+  "tongue": [
+   "Lengua",
+   "Larga y flexible para hozar y saborear. Se cuece, se pela y se sirve fría en lonchas o en áspic."
+  ],
+  "diaphragm": [
+   "Diafragma",
+   "La pared respiratoria que separa tórax y abdomen. Su borde muscular tierno es el Kronfleisch o entraña."
+  ],
+  "stomach": [
+   "Estómago",
+   "Una sola cámara —no cuatro como en la vaca— con un pequeño saco ciego (divertículo) arriba. En Alemania se rellena para hacer Pfälzer Saumagen."
+  ],
+  "smallint": [
+   "Intestino delgado",
+   "De unos 15 a 18 metros en un cerdo comercial, acortado aquí. La tripa natural clásica para salchichas y embutidos."
+  ],
+  "largeint": [
+   "Intestino grueso",
+   "Enrollado en una llamativa hélice cónica en el lado izquierdo del vientre, con el ciego saculado al lado."
+  ],
+  "liver": [
+   "Hígado",
+   "Profundamente dividido en cuatro lóbulos principales con un fino dibujo marmoleado. Base de la Leberwurst alemana y el paté francés."
+  ],
+  "gall": [
+   "Vesícula biliar",
+   "Alojada entre los lóbulos derecho y central del hígado, almacena la bilis para digerir las grasas."
+  ],
+  "spleen": [
+   "Bazo",
+   "Una cinta larga, estrecha y con forma de lengua pegada al costado izquierdo del estómago."
+  ],
+  "kidneys": [
+   "Riñones",
+   "Lisos y con forma de alubia, distintos de los riñones de 20 lóbulos de la vaca. Salteados en láminas para riñones al jerez o guisos."
+  ],
+  "bladder": [
+   "Vejiga",
+   "Recoge la orina de ambos riñones. Limpia, se usa tradicionalmente para curar el culatello italiano."
+  ],
+  "womb": [
+   "Útero",
+   "Dos cuernos sorprendentemente largos y enrollados, hechos para gestar camadas de diez o más lechones."
+  ],
+  "brain": [
+   "Cerebro y médula espinal",
+   "Rico y delicado; se cocina por tradición en Austria como Hirn mit Ei (sesos con huevo) y en el sur de EE. UU. en revueltos."
+  ],
+  "arteries": [
+   "Arterias",
+   "Llevan la sangre oxigenada desde el corazón."
+  ],
+  "veins": [
+   "Venas",
+   "Traen la sangre de vuelta al corazón."
+  ],
+  "mammary": [
+   "Glándulas mamarias",
+   "Dos filas paralelas de 12 a 16 pezones a lo largo del vientre, del pecho a la ingle."
+  ]
+ },
+ "cuts": {
+  "blade-chop": [
+   "El extremo delantero del lomo de cerdo, costillas 3 a 5, justo detrás de la escápula.",
+   "Sostiene la columna delantera y ayuda a sujetar el cuello corto y musculoso.",
+   "Varios músculos oscuros y pálidos entretejidos con grasa infiltrada, a menudo con un arco de hueso de la escápula.",
+   "Márcala fuerte o guísala despacio. Su veteado la mantiene mucho más jugosa que una chuleta central."
+  ],
+  "rib-chop": [
+   "A lo largo de la parte alta de la espalda, costillas 6 a 14, curvada sobre el costillar.",
+   "Estabiliza la columna mientras el cerdo camina y hoza, con poco esfuerzo pesado.",
+   "Un ojo limpio de color rosa pálido enmarcado por una costilla curva y rematado por una capa ordenada de tocino blanco.",
+   "Sartén caliente o entera asada como carré. Sácala a 62–63 °C para que el ojo magro quede jugoso."
+  ],
+  "loin-chop": [
+   "La zona lumbar detrás de la última costilla (L1 a L4), serrada a través de una vértebra en T.",
+   "El hueso es media vértebra lumbar: el lomo descansa encima de su ala lateral y el solomillo cuelga debajo.",
+   "El T-bone de cerdo: un óvalo claro de cinta de lomo a un lado del hueso y un medallón tierno de solomillo al otro.",
+   "Fuego fuerte y breve, y después reposo. Aparta el lado pequeño del solomillo del calor más intenso."
+  ],
+  "sirloin-chop": [
+   "La parte trasera del lomo donde la zona lumbar se une al hueso de la cadera (L5 al sacro).",
+   "Enlaza la columna con las patas traseras e inicia el empuje de la cadera.",
+   "Una mezcla ancha de lomo, solomillo y carne más oscura de cadera alrededor de una cuña de hueso pélvico.",
+   "Parrilla rápida o asado suave en cazuela como pieza entera."
+  ],
+  "tenderloin": [
+   "Escondido dentro del cuerpo bajo la columna lumbar, invisible desde fuera.",
+   "Lleva la pata trasera hacia delante casi sin esfuerzo. Es el músculo más tierno del cerdo.",
+   "Un cilindro estrecho y sedoso de carne pálida, casi sin grasa ni nervios duros.",
+   "Séllalo rápido y ásalo brevemente hasta 62 °C. No lo confundas con la cinta de lomo, mucho más grande."
+  ],
+  "baby-back-ribs": [
+   "La parte superior curva de las costillas 5 a 14 que queda al levantar el lomo deshuesado.",
+   "Láminas finas de músculo entre las costillas mueven el pecho con cada respiración.",
+   "Huesos cortos y arqueados con tiras tiernas de carne de lomo entre ellos.",
+   "Despacio y a baja temperatura en ahumador u horno hasta que la carne se desprenda limpiamente del hueso."
+  ],
+  "country-ribs": [
+   "Cortadas a lo largo del extremo carnoso de la aguja y la parte alta de la paletilla; no son costillas verdaderas.",
+   "Une el cuello, la columna y la escápula en un bloque muy veteado.",
+   "Tiras gruesas y carnosas con capas de grasa, a veces con un trozo de cartílago de la escápula.",
+   "Asado lento, guiso en salsa o ahumado despacio y a baja temperatura."
+  ],
+  "boston-butt": [
+   "La parte superior de la paletilla y la aguja sobre la escápula, desde el cráneo hasta la segunda costilla.",
+   "Sujeta la cabeza pesada al hozar y suspende la caja torácica entre las patas delanteras.",
+   "Músculos claros y oscuros muy veteados, atravesados por colágeno y vetas de grasa.",
+   "El rey del pulled pork, las carnitas y la coppa curada. Cocínalo lento y bajo hasta que se deshebre."
+  ],
+  "picnic": [
+   "La mitad inferior de la paletilla delantera, envolviendo el húmero hasta el codo.",
+   "Soporta el peso delantero del cerdo y extiende el codo en cada paso.",
+   "Músculos más oscuros y firmes cubiertos por una corteza gruesa de piel y grasa por fuera.",
+   "Ásala entera con piel para un pernil crujiente, ahúmala para pulled pork o pícala para embutido."
+  ],
+  "spareribs": [
+   "La parte baja del costillar y el esternón, separada limpiamente del interior de la panceta.",
+   "Enmarca el pecho y acompaña la respiración. Quitando el cartílago del esternón salen las costillas estilo St. Louis.",
+   "Huesos más largos, planos y grasos que las baby backs, llenos de sabor intenso a cerdo.",
+   "Ahúmalas o hornéalas despacio durante 4 a 6 horas hasta que queden tiernas."
+  ],
+  "pork-belly": [
+   "La parte inferior deshuesada del tronco, desde detrás de la paletilla hasta el jamón.",
+   "Cuatro capas finas y cruzadas de músculos abdominales sostienen el peso de las vísceras.",
+   "Bandas alternas de magro jugoso y grasa blanca cremosa bajo una piel gruesa.",
+   "Cúrala y ahúmala para beicon, guísala con soja y especias, o ásala despacio y dale un golpe fuerte para torrezno crujiente."
+  ],
+  "fatback": [
+   "La gruesa lámina de grasa blanca pura que cubre directamente el lomo y las costillas bajo la piel.",
+   "Aísla al cerdo y guarda energía en tres capas bien diferenciadas de tejido conjuntivo.",
+   "Grasa firme, blanca como la nieve y sin una sola fibra muscular.",
+   "Fúndela en manteca limpia, emulsiónala en embutidos o cúrala con hierbas como el lardo italiano."
+  ],
+  "ham-inside": [
+   "La gran cara interior del muslo, orientada hacia la línea media.",
+   "Impulsa al cerdo hacia delante y junta las patas traseras.",
+   "Un bloque ancho, magro y de fibra uniforme con muy poca grasa interna.",
+   "El corte clásico para escalopes finos de cerdo, asados magros y jamón cocido."
+  ],
+  "ham-outside": [
+   "Recorre la cara exterior del muslo desde la grupa hacia la rodilla.",
+   "El mayor músculo individual de la pierna trasera; impulsa cada zancada desde el suelo.",
+   "Carne firme y algo más oscura cubierta por una capa lisa de grasa exterior y corteza.",
+   "Cúrala entera en un jamón con hueso, guísala despacio en cazuela o córtala para estofado."
+  ],
+  "ham-eye": [
+   "El borde trasero redondeado del muslo, justo debajo del rabo.",
+   "Dobla la rodilla y lleva la pata hacia atrás.",
+   "Un cilindro liso y magro; en cerdos jóvenes comerciales resulta sorprendentemente tierno.",
+   "Ásalo rosado y córtalo fino, o cúralo formando parte de un jamón entero."
+  ],
+  "ham-knuckle": [
+   "Envuelve la parte delantera del fémur justo por encima de la rótula.",
+   "Extiende la rodilla y aguanta el peso al estar de pie.",
+   "Un paquete compacto y tierno de cuatro músculos limpios alrededor del fémur.",
+   "El corte más tierno del jamón: ideal para escalopes, libritos y asados rápidos."
+  ],
+  "ham-hock": [
+   "La parte baja y musculosa de las patas, encima del corvejón atrás y del carpo delante.",
+   "Acciona los pies de cuatro dedos mediante haces densos de tendones.",
+   "Carne oscura y sabrosa envuelta en piel rica en colágeno alrededor de huesos recios.",
+   "Cuece curado para potajes y Eisbein, o asa despacio y tuesta la piel al final para una Schweinshaxe bávara."
+  ],
+  "trotters": [
+   "Los pies de cuatro dedos por debajo de las articulaciones del carpo y del tarso.",
+   "Dos pezuñas principales cargan el peso y dos más pequeñas quedan detrás.",
+   "Casi todo piel, tendón, cartílago y hueso: la fuente más rica de gelatina natural.",
+   "Cuécelas durante horas para un caldo sedoso de ramen tonkotsu, queso de cabeza o manitas guisadas."
+  ],
+  "cheek": [
+   "El músculo compacto de la mandíbula a cada lado de la cara del cerdo.",
+   "Trabaja duro todo el día masticando y hozando.",
+   "Almohadillas pequeñas, oscuras y muy veteadas, llenas de fino tejido conjuntivo.",
+   "Estófalas despacio en sidra, cerveza o vino tinto hasta que se partan con cuchara."
+  ],
+  "jowl": [
+   "La gruesa almohadilla grasa bajo la carrillera y la garganta a lo largo de la mandíbula inferior.",
+   "Amortigua la mandíbula y la garganta mientras hoza en la tierra.",
+   "Grasa blanca densa, firme y sedosa veteada con cintas de magro sabroso.",
+   "Cúrala en seco con pimienta negra para guanciale romano, o ahúmala como papada curada."
+  ],
+  "tail": [
+   "El rabo rizado de unas 20 vértebras pequeñas detrás de la grupa.",
+   "Espanta moscas y expresa el estado de ánimo.",
+   "Piel fácil de dorar, grasa subcutánea sabrosa y pequeños anillos de carne tierna alrededor del hueso.",
+   "Guísalo hasta que quede meloso y tierno, ahúmalo para legumbres o dale un toque crujiente a la brasa."
+  ]
+ },
+ "eu": {
+  "blade-chop": "Estados Unidos separa la paletilla tras la costilla 2, dejando las costillas 3 y 4 en el lomo como blade chops. Alemania, Austria, Francia y Gran Bretaña cortan tras la costilla 4, así que esas chuletas veteadas se quedan en la aguja.",
+  "rib-chop": "Alemania y Austria dividen la espalda en la última costilla en Stielkotelett (costillar) y Lendenkotelett (riñonada). Gran Bretaña llama simplemente loin a todo el tramo de la costilla 5 a la L5.",
+  "loin-chop": "Los carniceros franceses llaman «filet» a esta cinta de lomo exterior y reservan «filet mignon» para el solomillo de debajo. En Alemania el nombre regional Lummer designa este mismo tramo lumbar.",
+  "sirloin-chop": "Un choque clásico de fronteras: en EE. UU. la cadera queda al final del lomo como sirloin chops, mientras que Alemania (Hüfte), Austria (Schlussbraten), España (cadera) y Gran Bretaña (chump) la separan con el jamón.",
+  "tenderloin": "El mismo músculo interior tierno en todas partes. En Francia es filet mignon: no lo confundas con «filet» a secas (el lomo). En Grecia se llama psaronefri.",
+  "baby-back-ribs": "Menos habituales en carnicerías alemanas tradicionales porque el hueso suele quedarse en el Stielkotelett. Pide Kotelettrippchen, Loin Ribs o costillar alto.",
+  "country-ribs": "No son costillas de verdad, sino tiras del extremo carnoso de la aguja y la parte alta de la paletilla. El corte alemán más cercano en mostrador es la Dicke Rippe.",
+  "boston-butt": "Dos trampas famosas: el «Boston butt» americano es la aguja y la parte alta de la paletilla, no el trasero —debe el nombre a los barriles coloniales—. Y el «spare rib» británico tradicional es este corte de aguja, no las costillas de la panceta.",
+  "picnic": "Los carniceros europeos dividen el cuarto delantero limpiamente en aguja (Nacken) y paletilla (Schulter/Bug), en lugar del corte horizontal americano en Boston butt y picnic.",
+  "spareribs": "Sacadas directamente de la cara interna de la panceta. Como en Gran Bretaña «spare rib» designaba tradicionalmente la aguja, hoy los supermercados las rotulan como belly ribs o American spare ribs.",
+  "pork-belly": "La panceta fresca se convierte en beicon americano, pancetta italiana, panceta española y crujiente Wammerl bávaro.",
+  "fatback": "Tocino dorsal puro en tres capas, vendido fresco en Alemania como grüner Speck o curado con romero en piletas de mármol como el lardo italiano.",
+  "ham-inside": "La pieza reina para escalopes del Schinken alemán y del Schlögel austriaco; en España es la tapa.",
+  "ham-outside": "En Alemania y Austria este músculo exterior del muslo se vende a menudo unido al redondo vecino (Rolle) para asados y jamón curado.",
+  "ham-eye": "El músculo cilíndrico limpio de la parte trasera del jamón (redondo), normalmente dejado dentro de un jamón curado entero.",
+  "ham-knuckle": "El frente redondeado de cuatro músculos del muslo (babilla): en Gran Bretaña se llama thick flank aunque esté en la pierna y no en la falda.",
+  "ham-hock": "Un mismo corte, dos clásicos alemanes: el norte lo cura y cuece pálido como Eisbein; Baviera y Austria lo asan fresco con corteza crujiente como Schweinshaxe o Stelze.",
+  "trotters": "Las mismas manitas de cuatro dedos en todas partes, apreciadas dondequiera que se hagan caldos gelatinosos o guisos tradicionales.",
+  "cheek": "El músculo magro y rico en colágeno de la mandíbula, bien distinto de la papada grasa que hay justo debajo.",
+  "jowl": "En Italia esta almohadilla grasa de la garganta se cura en seco para hacer guanciale; en el norte de Alemania va a la Leberwurst y a los guisos invernales de col rizada.",
+  "tail": "El mismo corte en todas partes, rico en piel y colágeno."
+ },
+ "decuts": {
+  "de-nacken": {
+   "w": "Desde la cabeza hasta la costilla 4, cortado limpiamente entre la 4.ª y la 5.ª costilla según las reglas DLG.",
+   "l": "Músculos claros y oscuros muy veteados, atravesados por vetas de grasa.",
+   "c": "El clásico alemán de la parrilla (Nackensteak), entero al horno (Kammbraten) o para pulled pork.",
+   "x": "Alemania, Austria, Francia y Gran Bretaña separan la aguja tras la costilla 4. Estados Unidos corta tras la costilla 2 y la une a la parte alta de la paletilla como Boston butt."
+  },
+  "de-stielkotelett": {
+   "w": "El largo costillar desde la costilla 5 hasta la última (costilla 14), con la costilla curva intacta.",
+   "c": "A la sartén o a la parrilla en chuletas, o entero con hueso como Kasseler o Krustenbraten.",
+   "x": "Empieza en la costilla 5 según las normas DLG, mientras que la chuleta de costilla central de EE. UU. empieza una costilla más atrás."
+  },
+  "de-lendenkotelett": {
+   "w": "La zona lumbar detrás de la última costilla (L1 a L5), sobre el solomillo.",
+   "c": "Sellado breve y fuerte con hueso (con un trozo de solomillo debajo) o deshuesado como Lummerbraten.",
+   "x": "Cambia a «Con hueso» y el solomillo aparece bajo el hueso en T, como un pequeño T-bone de vacuno."
+  },
+  "de-huefte": {
+   "c": "Ásala rosada o córtala en filetes y medallones tiernos.",
+   "x": "En Alemania la Hüfte pertenece al jamón (Schinken), no al lomo. Los carniceros de EE. UU. la dejan en la parte trasera del lomo como sirloin."
+  },
+  "de-oberschale": {
+   "c": "Primera opción para escalopes de cerdo (Schweineschnitzel), rollitos (Rouladen) y asados magros."
+  },
+  "de-unterschale": {
+   "w": "La cara exterior y trasera del jamón.",
+   "c": "Asado en cazuela, jamón curado o dados para estofar.",
+   "x": "A menudo se vende con la Rolle (el redondo) todavía unida."
+  },
+  "de-nuss": {
+   "c": "Escalopes tiernos, medallones y asados magros de domingo."
+  },
+  "de-schulter": {
+   "w": "Toda la paletilla delantera con escápula y húmero, separada de la aguja.",
+   "c": "Clásico Schäufele, Krustenbraten, gulasch y salchichas bratwurst.",
+   "x": "Alemania separa toda la paletilla (Schulter/Bug) verticalmente de la aguja, en vez de la división horizontal estadounidense en Boston butt y picnic."
+  },
+  "de-dicke-rippe": {
+   "w": "El grueso costillar delantero y pecho bajo la paletilla (costillas 1 a 5).",
+   "l": "Capas generosas de carne jugosa y grasa sobre las primeras costillas.",
+   "c": "Clásico asado lento de cerdo, estofado con cerveza negra o ahumado.",
+   "x": "Un corte puramente alemán sin gemelo exacto en EE. UU.: lo más cercano son las country-style ribs y la punta delantera de la panceta."
+  },
+  "de-bauch": {
+   "c": "Krustenbraten de corteza crujiente, panceta estofada, beicon ahumado o tiras a la parrilla."
+  }
+ }
+}

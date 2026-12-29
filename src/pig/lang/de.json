@@ -1,0 +1,453 @@
+{
+ "code": "de",
+ "own": "Deutsch",
+ "suggest": "Auf Deutsch ansehen",
+ "locale": "de_DE",
+ "home": "de",
+ "lower": false,
+ "unit": "kg",
+ "latin": true,
+ "rows": [
+  "de",
+  "us",
+  "at",
+  "fr",
+  "uk"
+ ],
+ "start": "de-stielkotelett",
+ "g": 80,
+ "short": {
+  "uk": "Britannien"
+ },
+ "animals": {
+  "cow": "Rind",
+  "pig": "Schwein",
+  "deer": "Hirsch"
+ },
+ "page": {
+  "title": "{{NAME}} — Schwein: Finde jedes Teilstück in 3D",
+  "description": "Dreh ein Schwein in 3D, klick auf einen Muskel und sieh, welches Teilstück daraus wird. Schieb das Messer am Rücken entlang vom Nacken über das Stielkotelett bis zum Lendenkotelett. Mit deutscher DLG-Schnittführung und den Namen in Österreich, Frankreich, Italien, Spanien, Griechenland und Großbritannien.",
+  "alt": "Ein Schwein mit durchsichtigem Körper, darin das Skelett und der rot markierte Schweinerücken, daneben ein gezeichnetes Schweinekotelett",
+  "slogan": "Finde jedes Teilstück im Schwein.",
+  "intro": "Wähl ein Teilstück oder klick aufs Tier. Ziehen dreht es.",
+  "mouse": "Scrollen zoomt. Ziehen mit Shift oder der rechten Maustaste verschiebt.",
+  "canvas": "Schwein in 3D. Ziehen dreht es, Scrollen oder zwei Finger zoomen, Ziehen mit der rechten Maustaste oder zwei Fingern verschiebt es, ein Klick auf einen Muskel zeigt sein Teilstück.",
+  "language": "Sprache",
+  "animal": "Tier",
+  "view": "Ansicht",
+  "v_cut": "Teilstück",
+  "v_all": "Alle Muskeln",
+  "v_org": "Organe",
+  "v_hide": "Ganzes Schwein",
+  "cover": "Dünne Deckmuskeln",
+  "sys": "Schwein nach amerikanischem oder deutschem Schnitt zerlegen",
+  "sys_us": "US<span>-Cuts</span>",
+  "sys_de": "Deutsch<span>land</span>",
+  "cuts": "Teilstücke",
+  "face": "Querschnitt des Schweinekoteletts",
+  "knife": "Messer am Rücken verschieben",
+  "bone": "Knochen",
+  "boneless": "Ohne Knochen",
+  "bonein": "Mit Knochen",
+  "slice": "Was auf dieser Scheibe liegt",
+  "acc": "Wie genau ist das?",
+  "acc1": "Der Körper ist ein anatomisches Modell eines rund 115 kg schweren Mastschweins (Sus scrofa domesticus) aus 3D-Scans echter Knochen und Organe. Oberarm, Becken, Herz und Gehirn stammen vom Schwein. Schädel und Kiefer sind vom Wildschwein und wurden zum Hausschwein umgeformt. Schulterblatt, Schienbein und Zehenknochen stammen vom Wasserbüffel, der Oberschenkel vom Rind und die meisten Wirbel vom Hirsch, alles angepasst an die Proportionen eines Schweins. Unterarm, Wadenbein, Rippen, Handwurzel und Mittelfuß sowie die übrigen Organe sind nach Anatomiebüchern modelliert. Jeder Muskel verläuft zwischen seinen echten Ansatzpunkten und wurde auf veröffentlichte Magerfleischgewichte (~26 kg pro Hälfte) skaliert.",
+  "acc2": "Die amerikanischen Teilstückgrenzen folgen der USDA-Vorschrift IMPS Series 400 (Schulter ab zwischen Rippe 2 und 3; Rücken bis zum Kreuzbein). Die deutschen Grenzen folgen den DLG-Regeln (Nacken ab zwischen Rippe 4 und 5; Stielkotelett Rippe 5–14; Lendenkotelett L1–L5). Die Rückenquerschnitte zeigen ein rund 45 cm² großes Kotelettauge mit typischem dreischichtigem Rückenspeck.",
+  "acc3": "Kein Tierarzt hat das Modell geprüft, und es zeigt ein plausibles Mastschwein, nicht den Scan eines einzelnen Tiers. Moderne Landrasse- und Yorkshire-Schweine haben oft 15 oder 16 Rippen; hier ist der klassische veterinärmedizinische Standard mit 14 Rippen und 6 Lendenwirbeln dargestellt.",
+  "acc4": "Die Ländergrenzen auf dem Lineal folgen den Lehrbuchregeln (USDA IMPS 400, DLG, AMA, INAPORC/CIV, AHDB). In echten Läden verschieben sich Grenzen um eine Rippe, und regionale Namen wechseln – zeig deinem Metzger im Zweifel das Bild.",
+  "sources": "Quellen",
+  "scans": "Scans",
+  "s_steak": "UNL Porcine Myology",
+  "s_usda": "USDA IMPS Series 400 für Schweinefleisch",
+  "s_rank": "Zartheit von Schweinemuskeln (Wheeler 2000, Seong 2009, UNL)",
+  "s_ama": "AMA-Datenbank für österreichische und deutsche Schweineteilstücke",
+  "s_dlg": "DLG-Schnittführung für Deutschland",
+  "s_at": "AMA-Schweineteilstücke für Österreich",
+  "s_fr": "INAPORC / CIV französische Schweineteilstücke",
+  "s_uk": "AHDB-Leitfaden für Schweinefleisch",
+  "s_es": "INTERPORC spanische Schweineteilstücke",
+  "s_gr": "griechische Metzgerei-Leitfäden für Schweinefleisch",
+  "s_scans": "RISD Nature Lab (Wildschweinschädel, Lendenwirbel), julianmalik (Wildschweinkiefer), portlandmuseum (Oberarm und Becken vom Schwein), Visible Heart Laboratories (Schweineherz), tyork22 (Schweinegehirn), Piotr Osypiński (Wasserbüffel), msorrel, ebauer4 und khiggins (Hirschwirbel und Sprungbein), alle {{CCBY}} und passend umgeformt. Oberschenkel: Smithsonian, CC0.",
+  "s_all": "Links zu allen"
+ },
+ "ui": {
+  "err3d": "Die 3D-Bibliothek wurde nicht geladen. Prüf die Verbindung und lade die Seite neu.",
+  "errgl": "In diesem Browser ist 3D-Grafik ausgeschaltet, deshalb lässt sich das Schwein nicht zeichnen.",
+  "nocut": "kein eigenes Teilstück",
+  "rib": "Rippe {0}",
+  "lumbar": "Lendenwirbel {0}",
+  "cm": "cm",
+  "off": "<b>Vom Knochen gelöst</b> ist das kein einzelnes Kotelett mehr. Das obere Auge ist Schweinelachs ohne Knochen, das kleine runde Stück darunter das Schweinefilet.",
+  "disc": "<b>Zwischen zwei Wirbeln.</b> Die hellen Ringe sind die Bandscheibe.",
+  "short": "Der Querfortsatz ist hier kurz, deshalb ist der T-Knochen klein.",
+  "yours1": "<b>Nackenseite (Schulterende):</b> Rippe 1 bis 5 tragen einen dicken Deckel, den Complexus und viel Marmorierung – saftige Koteletts für starke Hitze oder zum Schmoren.",
+  "yours2": "<b>Mittleres Stielkotelett:</b> Rippe 6 bis 14 liefern klassische Koteletts mit gebogenem Rippenknochen, sauberem Kotelettauge und einem gleichmäßigen Rand aus weißem Rückenspeck.",
+  "yours3": "<b>Lendenende:</b> Hinter Rippe 14 erscheint der T-förmige Wirbel mit dem Filet darunter – sanft bis 62–63 °C garen.",
+  "where": "Wo",
+  "job": "Aufgabe",
+  "plate": "Auf dem Teller",
+  "cook": "Zubereitung",
+  "also": "Auch {0}.",
+  "slice_us": "Diese Scheibe in den USA: {0}",
+  "in_us": "In den USA: {0}",
+  "butcher": "Beim deutschen Metzger: {0}",
+  "butcher_from": "Beim deutschen Metzger: {0}, Teilstück: {1}",
+  "part": "In Deutschland ohne eigenen Namen, gehört zum Teilstück {0}",
+  "noname": "Beim deutschen Metzger ohne festen Namen",
+  "europe": "In Europa",
+  "other": "In anderen Ländern",
+  "here": "Diese Scheibe heißt {0}.",
+  "and": " und ",
+  "here_alt": "{0}, wenn Knochen und Filet dranbleiben",
+  "tender": "Zartheit",
+  "unranked": "Dieses Teilstück war nicht Teil der Zartheits-Messreihe der 11 Muskeln.",
+  "rank": "Platz {0} von {1}",
+  "tied": "geteilter Platz {0} von {1}",
+  "most": "Am zartesten",
+  "tough": "Am zähesten",
+  "tick": "Jeder Strich ist ein Schweinemuskel, geordnet nach der Warner-Bratzler-Scherkraft im gegarten Zustand (1,27-cm-Kern). Junge, sechs Monate alte Schweine haben weicheres Kollagen als Rinder, weshalb die Werte insgesamt niedriger liegen."
+ },
+ "in": {
+  "us": "{0} in den USA",
+  "de": "{0} in Deutschland",
+  "at": "{0} in Österreich",
+  "fr": "{0} in Frankreich",
+  "uk": "{0} in Großbritannien",
+  "gr": "{0} in Griechenland"
+ },
+ "lands": {
+  "us": "USA",
+  "de": "Deutschland",
+  "at": "Österreich",
+  "fr": "Frankreich",
+  "it": "Italien",
+  "es": "Spanien",
+  "gr": "Griechenland",
+  "uk": "Großbritannien"
+ },
+ "tok": {
+  "bone": "mit Knochen",
+  "sliced": "in Scheiben",
+  "some": "in manchen Regionen"
+ },
+ "groups": [
+  "Rücken und Rippen",
+  "Schulter und Nacken",
+  "Bauch und Speck",
+  "Schinken (Keule)",
+  "Kopf, Haxe, Füße und Schwanz"
+ ],
+ "degroups": [
+  "Rücken und Nacken",
+  "Schinken (Keule)",
+  "Schulter (Bug)",
+  "Bauch und Rippen",
+  "Kopf, Haxe und Schwanz"
+ ],
+ "face": {
+  "long": [
+   "Kotelettauge",
+   "Ein langer, heller Muskel vom Nacken bis zur Hüfte. Mild, feinfaserig und mager – bei 62–63 °C vom Herd nehmen."
+  ],
+  "spin": [
+   "Deckel",
+   "Dunkler und stärker marmoriert als das Auge. Am Schulterende am dicksten, vor der letzten Rippe auslaufend."
+  ],
+  "comp": [
+   "Complexus",
+   "Ein Muskel zum Heben des Halses, der bis in die vorderen Koteletts (Rippe 1 bis 5) reicht. Wenn du ihn siehst, ist das Stück besonders saftig."
+  ],
+  "mult": [
+   "Multifidus",
+   "Ein schmaler Streifen kurzer Fasern direkt am Dornfortsatz jedes Wirbels."
+  ],
+  "ilio": [
+   "Randmuskel",
+   "Ein kleines Oval am äußeren Rand des Auges, das Rippe mit Rippe verbindet."
+  ],
+  "psoas": [
+   "Filet",
+   "Hängt unter der Lendenwirbelsäule und arbeitet kaum. Das zarteste Stück am ganzen Schwein, zur Hüfte hin dicker."
+  ],
+  "glut": [
+   "Hüfte",
+   "An den letzten Lendenwirbeln schiebt sich der große Hüftmuskel über den Rücken – hier beginnen die Hüftkoteletts."
+  ]
+ },
+ "organs": {
+  "lungs": [
+   "Lunge",
+   "Sechs Lappen (vier rechts, zwei links) mit eigenem oberen rechten Trachealbronchus. Klassisch für österreichisches Beuschel und italienisches Soffritto; in den USA nicht als Lebensmittel zugelassen."
+  ],
+  "heart": [
+   "Herz",
+   "In Größe und Aufbau dem menschlichen Herzen erstaunlich ähnlich. Mager, fest und geschätzt zum Schmoren oder Füllen."
+  ],
+  "windpipe": [
+   "Luftröhre",
+   "Etwa 34 steife Knorpelringe halten sie offen; ein Seitenast versorgt direkt den rechten oberen Lungenlappen."
+  ],
+  "gullet": [
+   "Speiseröhre",
+   "Führt das Futter direkt vom Maul in den Magen – anders als Rinder käuen Schweine nicht wieder."
+  ],
+  "tongue": [
+   "Zunge",
+   "Lang und beweglich zum Wühlen und Schmecken. Gesotten, gehäutet und kalt aufgeschnitten oder in Sülze eingelegt."
+  ],
+  "diaphragm": [
+   "Zwerchfell",
+   "Die Atemwand zwischen Brust- und Bauchraum. Sein zarter Muskelrand ist das Kronfleisch."
+  ],
+  "stomach": [
+   "Magen",
+   "Eine einfache Kammer – nicht vier wie beim Rind – mit einer kleinen Blindsack-Aussackung (Diverticulum) oben. In Deutschland gefüllt als Pfälzer Saumagen."
+  ],
+  "smallint": [
+   "Dünndarm",
+   "Bei einem Mastschwein rund 15 bis 18 Meter lang, hier verkürzt. Der klassische Naturdarm für Bratwurst."
+  ],
+  "largeint": [
+   "Dickdarm",
+   "Auf der linken Bauchseite zu einer auffälligen Kegelspirale aufgerollt, daneben der gekammerte Blinddarm."
+  ],
+  "liver": [
+   "Leber",
+   "Tief in vier Hauptlappen geteilt, mit feiner Läppchenzeichnung. Die Grundlage für deutsche Leberwurst und französische Pastete."
+  ],
+  "gall": [
+   "Gallenblase",
+   "Liegt zwischen dem rechten und mittleren Leberlappen und speichert Galle für die Fettverdauung."
+  ],
+  "spleen": [
+   "Milz",
+   "Ein langer, schmaler, zungenförmiger Streifen an der linken Seite des Magens."
+  ],
+  "kidneys": [
+   "Nieren",
+   "Glatt und bohnenförmig, anders als die 20-lappigen Rindernieren. Kurz gebraten für saure Nierchen oder im Ragout."
+  ],
+  "bladder": [
+   "Harnblase",
+   "Sammelt den Harn aus beiden Nieren. Gereinigt dient sie traditionell als Reifehülle für italienischen Culatello."
+  ],
+  "womb": [
+   "Gebärmutter",
+   "Zwei erstaunlich lange, gewundene Hörner für Würfe von zehn oder mehr Ferkeln."
+  ],
+  "brain": [
+   "Gehirn und Rückenmark",
+   "Reichhaltig und zart; traditionell in Österreich als Hirn mit Ei oder im Süden der USA im Rührei gegessen."
+  ],
+  "arteries": [
+   "Arterien",
+   "Bringen sauerstoffreiches Blut vom Herzen weg."
+  ],
+  "veins": [
+   "Venen",
+   "Bringen das Blut zum Herzen zurück."
+  ],
+  "mammary": [
+   "Gesäuge",
+   "Zwei parallele Reihen mit 12 bis 16 Zitzen entlang des Bauchs von der Brust bis zur Leiste."
+  ]
+ },
+ "cuts": {
+  "blade-chop": [
+   "Das vordere Ende des Schweinerückens, Rippe 3 bis 5, direkt hinter dem Schulterblatt.",
+   "Hält die vordere Wirbelsäule hoch und trägt den kurzen, muskulösen Hals.",
+   "Mehrere dunkle und helle Muskeln mit kräftiger Marmorierung, oft mit einem gebogenen Stück Schulterblattknochen.",
+   "Heiß anbraten oder sanft schmoren. Die starke Marmorierung macht es deutlich saftiger als ein Mittelstück."
+  ],
+  "rib-chop": [
+   "Oben am Rücken, Rippe 6 bis 14, über dem Rippenbogen.",
+   "Stabilisiert die Wirbelsäule beim Laufen und Wühlen und leistet kaum Schwerarbeit.",
+   "Ein sauberes, hellrosa Kotelettauge am gebogenen Rippenknochen mit einem gleichmäßigen Rand aus weißem Rückenspeck.",
+   "Heiße Pfanne oder im Ganzen als Karreebraten. Bei 62–63 °C herausnehmen, damit das magere Auge saftig bleibt."
+  ],
+  "loin-chop": [
+   "Der Lendenrücken hinter der letzten Rippe (L1 bis L4), durch einen T-förmigen Wirbel gesägt.",
+   "Der Knochen ist ein halber Lendenwirbel: über dem Querfortsatz liegt der Rücken, darunter hängt das Filet.",
+   "Das Schweine-T-Bone: ein helles Oval aus Rücken auf der einen Seite des Knochens und ein zartes Filetmedaillon auf der anderen.",
+   "Heiß und kurz braten, dann ruhen lassen. Die kleinere Filetseite weg von der stärksten Hitze halten."
+  ],
+  "sirloin-chop": [
+   "Das hintere Ende des Rückens, wo die Lende auf den Hüftknochen trifft (L5 bis Kreuzbein).",
+   "Verbindet die Wirbelsäule mit den Hinterbeinen und leitet den Schub aus der Hüfte ein.",
+   "Eine breite Mischung aus Rücken, Filet und dunklerem Hüftmuskel rund um ein Stück Hüftknochen.",
+   "Kurz grillen oder im Ganzen sanft als Hüftbraten schmoren."
+  ],
+  "tenderloin": [
+   "Im Körperinneren unter der Lendenwirbelsäule, von außen nicht zu sehen.",
+   "Schwingt das Hinterbein fast mühelos nach vorn. Der zarteste Muskel im ganzen Schwein.",
+   "Ein schlanker, seidiger Zylinder aus hellem Fleisch mit kaum Fett und ohne zähe Sehnen.",
+   "Kurz scharf anbraten und rasch auf 62 °C ziehen lassen. Nicht mit dem viel größeren Schweinelachs verwechseln."
+  ],
+  "baby-back-ribs": [
+   "Der obere, gebogene Teil der Rippen 5 bis 14, der übrig bleibt, wenn der Lachs ausgelöst wird.",
+   "Dünne Muskelschichten zwischen den Rippen bewegen bei jedem Atemzug den Brustkorb.",
+   "Kurze, gebogene Knochen mit zarten Streifen Rückenfleisch dazwischen.",
+   "Langsam bei niedriger Hitze im Smoker oder Ofen garen, bis sich das Fleisch sauber vom Knochen löst."
+  ],
+  "country-ribs": [
+   "Längs aus dem fleischigen Nackenende von Rücken und oberer Schulter geschnitten – eigentlich gar keine Rippen.",
+   "Verbindet Hals, Wirbelsäule und Schulterblatt zu einem stark marmorierten Block.",
+   "Dicke, fleischige Streifen mit Fett durchzogen, manchmal mit einem Stück Schulterblattknorpel.",
+   "Langsam braten, in Soße schmoren oder bei niedriger Hitze smoken."
+  ],
+  "boston-butt": [
+   "Obere Schulter und Nacken über dem Schulterblatt, vom Kopf bis zur zweiten Rippe.",
+   "Trägt den schweren Kopf beim Wühlen und hängt den Brustkorb zwischen den Vorderbeinen auf.",
+   "Reich marmorierte dunkle und helle Muskeln, durchzogen von Kollagen und Fettadern.",
+   "Das ideale Stück für Pulled Pork, Carnitas und luftgetrocknete Coppa. Langsam garen, bis es zerfällt."
+  ],
+  "picnic": [
+   "Die untere Hälfte der Vorderschulter rund um den Oberarmknochen bis hinunter zum Ellbogen.",
+   "Trägt das vordere Gewicht des Schweins und streckt bei jedem Schritt den Ellbogen.",
+   "Dunklere, festere Muskeln mit dicker Schwarte und Fettschicht an der Außenseite.",
+   "Mit Schwarte im Ganzen knusprig braten (Pernil), für Pulled Pork smoken oder zu Wurst verarbeiten."
+  ],
+  "spareribs": [
+   "Der untere Teil des Rippenbogens samt Brustbein, sauber von der Innenseite des Schweinebauchs abgelöst.",
+   "Rahmt den Brustkorb ein und bewegt sich beim Atmen. Ohne Brustbeinknorpel entstehen St.-Louis-Style-Ribs.",
+   "Längere, flachere und fettere Knochen als Baby Back Ribs, mit kräftigem Schweinearoma.",
+   "4 bis 6 Stunden bei niedriger Hitze smoken oder im Ofen weich garen."
+  ],
+  "pork-belly": [
+   "Die knochenlose Unterseite des Rumpfes von hinter der Schulter bis zum Hinterbein.",
+   "Vier dünne, kreuzweise verlaufende Schichten Bauchmuskulatur tragen das Gewicht der Eingeweide.",
+   "Abwechselnde Streifen aus saftigem Magerfleisch und weißem Fett unter einer kräftigen Schwarte.",
+   "Pökeln und räuchern für Speck und Bacon, in Soja und Gewürzen schmoren oder langsam braten und knusprig aufpoppen."
+  ],
+  "fatback": [
+   "Die dicke Schicht aus reinem weißem Fett direkt über Rücken und Rippen unter der Haut.",
+   "Isoliert das Schwein und speichert Energie in drei klaren Bindegewebsschichten.",
+   "Festes, schneeweißes Fett ganz ohne Muskelfasern.",
+   "Zu klarem Schmalz auslassen, für Wurst emulgieren oder mit Kräutern als italienischen Lardo reifen."
+  ],
+  "ham-inside": [
+   "Die große Innenseite des Oberschenkels zur Körpermitte hin.",
+   "Schiebt das Schwein nach vorn und zieht die Hinterbeine zusammen.",
+   "Ein breiter, magerer, gleichmäßig gefaserter Muskelblock mit sehr wenig Innenfett.",
+   "Der Klassiker für dünne Schweineschnitzel, magere Braten und Kochschinken."
+  ],
+  "ham-outside": [
+   "Zieht über die Außenseite des Oberschenkels von der Hüfte hinunter zum Knie.",
+   "Der größte einzelne Muskel im Hinterbein; er liefert den Schub beim Abstoßen.",
+   "Festes, etwas dunkleres Fleisch mit einer glatten Schicht Außenfett und Schwarte.",
+   "Im Ganzen als Knochenschinken pökeln, langsam als Schmorbraten garen oder für Gulasch würfeln."
+  ],
+  "ham-eye": [
+   "Die gerundete hintere Kante des Oberschenkels direkt unterhalb des Schwanzes.",
+   "Beugt das Knie und zieht das Bein nach hinten.",
+   "Ein glatter, magerer Zylinder, bei jungen Mastschweinen überraschend zart.",
+   "Rosa braten und dünn aufschneiden oder als Teil eines ganzen Schinkens pökeln."
+  ],
+  "ham-knuckle": [
+   "Umfasst die Vorderseite des Oberschenkelknochens direkt über der Kniescheibe.",
+   "Streckt das Knie und trägt das Gewicht im Stehen.",
+   "Ein kompaktes, zartes Bündel aus vier sauberen Muskeln rund um das Femur.",
+   "Das zarteste Schinkenstück: ideal für Schnitzel, Medaillons und kurze Braten."
+  ],
+  "ham-hock": [
+   "Die muskulösen Unterbeine hinten über dem Sprunggelenk und vorn über dem Vorderfußgelenk.",
+   "Bewegt die vierzehigen Füße über dichte Sehnenbündel.",
+   "Kräftiges, dunkles Fleisch in kollagenreicher Schwarte rund um starke Unterbeinknochen.",
+   "Gepökelt als Eisbein oder für Eintöpfe sieden, oder langsam braten und knusprig als bayerische Schweinshaxe servieren."
+  ],
+  "trotters": [
+   "Die vierzehigen Füße unterhalb von Vorderfuß- und Sprunggelenk.",
+   "Zwei Hauptklauen tragen das Gewicht, zwei kleinere Afterklauen sitzen dahinter.",
+   "Fast nur Haut, Sehnen, Knorpel und Knochen – die reichste natürliche Gelatinequelle.",
+   "Stundenlang zu samtiger Tonkotsu-Ramenbrühe auskochen, für Sülze nutzen oder schmoren."
+  ],
+  "cheek": [
+   "Der kompakte Kaumuskel an beiden Seiten des Schweinekopfs.",
+   "Arbeitet den ganzen Tag beim Kauen und Wühlen.",
+   "Kleine, dunkle, fein marmorierte Polster voller zartem Bindegewebe.",
+   "Langsam in Apfelwein, Bier oder Rotwein schmoren, bis ein Löffel mühelos durchgeht."
+  ],
+  "jowl": [
+   "Das dicke Fettpolster unterhalb der Backe und entlang des Unterkiefers am Hals.",
+   "Polstert Kiefer und Kehle beim Wühlen im Boden.",
+   "Festes, seidiges weißes Fett, durchzogen von würzigen Magerfleischstreifen.",
+   "Mit schwarzem Pfeffer zu römischem Guanciale lufttrocknen oder als Speck räuchern."
+  ],
+  "tail": [
+   "Der gekringelte Schwanz aus etwa 20 kleinen Wirbeln hinter der Kruppe.",
+   "Verscheucht Fliegen und zeigt die Stimmung.",
+   "Knusprig werdende Haut, reiches Unterhautfett und kleine Ringe zarten Fleischs um den Knochen.",
+   "Klebrig-zart schmoren, für Bohneneintöpfe räuchern oder auf dem Grill kross vollenden."
+  ]
+ },
+ "eu": {
+  "blade-chop": "In den USA wird die Schulter nach Rippe 2 abgetrennt, sodass Rippe 3 und 4 als Blade Chops am Rücken bleiben. Deutschland, Österreich, Frankreich und Großbritannien schneiden erst nach Rippe 4 – diese marmorierten Scheiben bleiben dort im Nacken.",
+  "rib-chop": "Deutschland und Österreich teilen den Rücken an der letzten Rippe in Stielkotelett (Rippenbereich) und Lendenkotelett (Lendenbereich). Großbritannien nennt den ganzen Abschnitt von Rippe 5 bis L5 schlicht Loin.",
+  "loin-chop": "Französische Metzger nennen diesen äußeren Rücken „filet“ und sagen zum eigentlichen Filet darunter „filet mignon“. In Deutschland meint der regionale Name Lummer genau diesen Lendenabschnitt.",
+  "sirloin-chop": "Ein klassischer Grenzkonflikt: US-Metzger lassen die Hüfte als Sirloin Chop am hinteren Rücken, während Deutschland (Hüfte), Österreich (Schlussbraten) und Großbritannien (Chump) sie zum Schinken zählen.",
+  "tenderloin": "Überall derselbe zarte Innenmuskel. In Frankreich heißt er Filet mignon – nicht mit bloßem „filet“ (dem Rücken) verwechseln. In Griechenland heißt er Psaronefri.",
+  "baby-back-ribs": "An traditionellen deutschen Theken seltener, weil die Rippenknochen meist am Stielkotelett bleiben. Frag beim Metzger nach Kotelettrippchen oder Loin Ribs.",
+  "country-ribs": "Gar keine echten Rippen, sondern aus dem fleischigen Nackenende von Rücken und oberer Schulter geschnitten. Am nächsten kommt an deutschen Theken die Dicke Rippe.",
+  "boston-butt": "Zwei berühmte Fallen: Der amerikanische „Boston butt“ sitzt an Schulter und Nacken, nicht am Hinterteil – benannt nach kolonialen Pökelfässern. Und britisches „spare rib“ meinte traditionell genau diesen Nackenbraten, keine Bauchrippen.",
+  "picnic": "Europäische Metzger trennen das Vorderviertel sauber in Nacken und Schulter (Bug), statt es waagerecht wie in den USA in Boston Butt und Picnic zu teilen.",
+  "spareribs": "Direkt von der Innenseite des Schweinebauchs abgelöst. Weil „spare rib“ in Großbritannien traditionell den Nacken meinte, heißen sie im Supermarkt heute oft Belly Ribs oder American Spare Ribs.",
+  "pork-belly": "Aus rohem Schweinebauch werden amerikanischer Bacon, italienische Pancetta, spanische Panceta und bayerisches knuspriges Wammerl.",
+  "fatback": "Reiner dreischichtiger Rückenspeck, in Deutschland frisch als Grüner Speck verkauft oder in Italien mit Rosmarin im Marmorbecken zu Lardo gereift.",
+  "ham-inside": "Das klassische Schnitzelstück aus dem deutschen Schinken und dem österreichischen Schlögel.",
+  "ham-outside": "In Deutschland und Österreich wird dieser äußere Schenkelmuskel oft zusammen mit der benachbarten Rolle für Braten und Schinken verkauft.",
+  "ham-eye": "Der schlanke, zylindrische Muskel hinten im Schinken, meist im ganzen Schinken belassen.",
+  "ham-knuckle": "Die runde viermuskelige Vorderseite des Oberschenkels – in Großbritannien irreführend „thick flank“ genannt, obwohl sie in der Keule und nicht im Bauch sitzt.",
+  "ham-hock": "Ein Stück, zwei deutsche Klassiker: Im Norden gepökelt und hell gesotten als Eisbein, in Bayern und Österreich frisch mit krosser Kruste gebraten als Schweinshaxe oder Stelze.",
+  "trotters": "Überall dieselben vierzehigen Füße, geschätzt überall dort, wo kräftige Gelatinebrühen oder Sülzen gekocht werden.",
+  "cheek": "Der magere, kollagenreiche Kaumuskel – klar zu unterscheiden von der fetten Fettbacke direkt darunter.",
+  "jowl": "In Italien wird dieses fette Kehlpolster zu Guanciale gereift; in Norddeutschland wandert es in Leberwurst und Grünkohl.",
+  "tail": "Überall dasselbe Stück, reich an Schwarte und Kollagen."
+ },
+ "decuts": {
+  "de-nacken": {
+   "w": "Vom Kopf bis zur 4. Rippe, nach DLG-Regeln sauber zwischen 4. und 5. Rippe abgetrennt.",
+   "l": "Stark marmorierte dunkle und helle Muskeln, durchzogen von Fettadern.",
+   "c": "Der deutsche Grillklassiker (Nackensteak), im Ganzen als Kammbraten oder als Pulled Pork.",
+   "x": "Deutschland, Österreich, Frankreich und Großbritannien trennen den Nacken nach Rippe 4 ab. Die USA schneiden nach Rippe 2 und fassen ihn mit der oberen Schulter zum Boston Butt zusammen."
+  },
+  "de-stielkotelett": {
+   "w": "Der lange Rippenrücken von der 5. bis zur letzten Rippe (Rippe 14) mit dem gebogenen Rippenknochen.",
+   "c": "Als Koteletts aus Pfanne oder Grill, oder im Ganzen am Knochen als Kasseler oder Krustenbraten.",
+   "x": "Beginnt nach DLG-Regeln schon an Rippe 5, während ein amerikanisches Center Rib Chop eine Rippe weiter hinten anfängt."
+  },
+  "de-lendenkotelett": {
+   "w": "Der Lendenrücken hinter der letzten Rippe (L1 bis L5), über dem Schweinefilet.",
+   "c": "Kurz und heiß am Knochen braten (mit einem Stück Filet darunter) oder ausgelöst als Lummerbraten.",
+   "x": "Schalte auf „Mit Knochen“, dann liegt das Filet unter dem T-Knochen – wie ein kleines Rinder-T-Bone."
+  },
+  "de-huefte": {
+   "c": "Rosa braten oder in zarte Steaks und Medaillons schneiden.",
+   "x": "In Deutschland gehört die Hüfte zum Schinken, nicht zum Rücken. US-Metzger lassen sie als Sirloin am hinteren Rücken."
+  },
+  "de-oberschale": {
+   "c": "Erste Wahl für Schweineschnitzel, Rouladen und magere Braten."
+  },
+  "de-unterschale": {
+   "w": "Die äußere und hintere Seite des Schinkens.",
+   "c": "Schmorbraten, gepökelter Schinken oder Gulaschwürfel.",
+   "x": "Wird oft noch zusammen mit der Rolle (Semerrolle) verkauft."
+  },
+  "de-nuss": {
+   "c": "Zarte Schnitzel, Medaillons und magere Sonntagsbraten."
+  },
+  "de-schulter": {
+   "w": "Das gesamte Vorderbein mit Schulterblatt und Oberarm, vom Nacken getrennt.",
+   "c": "Klassisches Schäufele, Krustenbraten, Gulasch und Bratwurst.",
+   "x": "Deutschland trennt die ganze Schulter (Bug) senkrecht vom Nacken ab, statt sie wie in den USA waagerecht in Boston Butt und Picnic zu teilen."
+  },
+  "de-dicke-rippe": {
+   "w": "Der dicke, fleischige vordere Brustkorb unterhalb der Schulter (Rippe 1 bis 5).",
+   "l": "Üppige Schichten aus saftigem Fleisch und Fett über den vorderen Rippen.",
+   "c": "Klassischer langsam gebratener Schweinebraten, mit Dunkelbier geschmort oder geräuchert.",
+   "x": "Ein typisch deutsches Stück ohne exaktes US-Gegenstück – am nächsten liegen Country-Style Ribs und die vordere Bauchspitze."
+  },
+  "de-bauch": {
+   "c": "Krustenbraten mit krosser Schwarte, geschmorter Schweinebauch, geräucherter Speck oder Grillscheiben."
+  }
+ }
+}

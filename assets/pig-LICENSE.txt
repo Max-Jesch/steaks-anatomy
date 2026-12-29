@@ -1,0 +1,36 @@
+The 3D pig in Steak's Anatomy
+(assets/pig.js, src/pig/data.json and pictures of the pig)
+
+This model is not covered by the MIT licence of the rest of the project. It is
+shared under Creative Commons Attribution 4.0 (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may copy, change and publish it, also commercially, if you credit the
+sources and say what you changed. All scans were repaired, reshaped to fit one
+~115 kg domestic market pig (Sus scrofa domesticus) and simplified.
+
+CC BY
+- Wild boar cranium, loin vertebra: RISD Nature Lab
+  https://sketchfab.com/3d-models/9e41b058930a4d7889c6e4006ba13e80
+  https://sketchfab.com/3d-models/6438949e18864e919f6401bd521437bd
+- Wild boar lower jaw: julianmalik
+  https://sketchfab.com/3d-models/2efe52a8f95248369131b49de0b51fa1
+- Pig humerus and pelvis: portlandmuseum
+  https://sketchfab.com/3d-models/e9f71612b27b40e78cc1fa903ee56423
+  https://sketchfab.com/3d-models/e1ee1a8086ed4bbaa9873341a9f9b448
+- Pig heart: Visible Heart Laboratories
+  https://sketchfab.com/3d-models/a83d71eb78104078a501ae569b481ad9
+- Pig brain: tyork22
+  https://sketchfab.com/3d-models/f6a8bb1ea7c54b4690d7b42859eceebe
+- Shoulder blade, shin, heel, hock and toe bones (water buffalo): Piotr Osypinski
+  https://zenodo.org/records/10294842
+- Neck and chest vertebrae, sacrum, talus (deer): msorrel, ebauer4, khiggins
+  https://sketchfab.com/msorrel
+  https://sketchfab.com/ebauer4
+  https://sketchfab.com/3d-models/89622c14bea94d3480da514ecea4c4fe
+
+CC0
+- Thigh bone (cattle): Smithsonian 3D, USNM PAL 710293
+
+Modelled, not scanned: radius, ulna, fibula, wrist, metacarpals, metatarsals,
+ribs, breastbone and all organs except heart and brain.

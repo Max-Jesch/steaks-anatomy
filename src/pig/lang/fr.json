@@ -1,0 +1,453 @@
+{
+ "code": "fr",
+ "own": "Français",
+ "suggest": "Voir en français",
+ "locale": "fr_FR",
+ "home": "fr",
+ "lower": true,
+ "unit": "kg",
+ "latin": true,
+ "rows": [
+  "us",
+  "fr",
+  "de",
+  "at",
+  "uk"
+ ],
+ "start": "rib-chop",
+ "g": 74,
+ "short": {
+  "uk": "Gr.-Bretagne"
+ },
+ "animals": {
+  "cow": "Bœuf",
+  "pig": "Porc",
+  "deer": "Cerf"
+ },
+ "page": {
+  "title": "{{NAME}} — Porc : trouvez chaque morceau en 3D",
+  "description": "Faites tourner un porc en 3D, cliquez sur un muscle et voyez quel morceau il devient. Faites glisser le couteau le long du dos, de l’échine au carré de côtes puis à la côte filet. Avec la découpe allemande DLG et les noms en Autriche, en France, en Italie, en Espagne, en Grèce et en Grande-Bretagne.",
+  "alt": "Un porc au corps transparent, squelette visible et longe de porc marquée en rouge sur le dos, à côté d’une côte de porc dessinée",
+  "slogan": "Trouvez chaque morceau dans le porc.",
+  "intro": "Choisissez un morceau ou cliquez sur l’animal. Glissez pour le tourner.",
+  "mouse": "Molette pour zoomer. Glissez avec Maj ou le bouton droit pour déplacer.",
+  "canvas": "Porc en 3D. Glissez pour le tourner, faites défiler ou pincez pour zoomer, glissez avec le bouton droit ou deux doigts pour le déplacer, cliquez sur un muscle pour voir son morceau.",
+  "language": "Langue",
+  "animal": "Animal",
+  "view": "Vue",
+  "v_cut": "Ce morceau",
+  "v_all": "Tous les muscles",
+  "v_org": "Organes",
+  "v_hide": "Porc entier",
+  "cover": "Muscles fins de surface",
+  "sys": "Découper le porc à l’américaine ou à l’allemande",
+  "sys_us": "É.-Unis<span></span>",
+  "sys_de": "Allemagne<span></span>",
+  "cuts": "Morceaux",
+  "face": "Coupe de la côte de porc",
+  "knife": "Glissez le couteau sur le dos",
+  "bone": "Os",
+  "boneless": "Désossé",
+  "bonein": "Avec os",
+  "slice": "Ce qu’il y a sur cette tranche",
+  "acc": "Est-ce exact ?",
+  "acc1": "Le corps est un modèle anatomique d’un porc charcutier d’environ 115 kg (Sus scrofa domesticus) construit à partir de scans 3D d’os et d’organes réels. L’humérus, le bassin, le cœur et le cerveau viennent du porc. Le crâne et la mâchoire viennent du sanglier et ont été remodelés en porc domestique. L’omoplate, le tibia et les os des doigts viennent du buffle d’eau, le fémur d’un bovin et la plupart des vertèbres du cerf, le tout adapté aux proportions d’un porc. L’avant-bras, le péroné, les côtes, le carpe, les métacarpes et métatarses ainsi que les autres organes sont modelés d’après des livres d’anatomie. Chaque muscle relie ses vraies attaches et a été dimensionné d’après les rendements en viande maigre publiés (~26 kg par demi-carcasse).",
+  "acc2": "Les limites américaines suivent la norme USDA IMPS Series 400 (épaule séparée entre les côtes 2 et 3 ; longe jusqu’au sacrum). Les limites allemandes suivent les règles DLG (Nacken séparé entre les côtes 4 et 5 ; Stielkotelett côtes 5–14 ; Lendenkotelett L1–L5). Les coupes du dos reflètent une noix de côte d’environ 45 cm² avec le lard dorsal typique en trois couches.",
+  "acc3": "Aucun vétérinaire n’a vérifié le modèle : il représente un porc charcutier plausible plutôt que le scan d’un individu unique. Les porcs commerciaux Landrace et Yorkshire ont souvent 15 ou 16 côtes ; la référence vétérinaire classique à 14 côtes et 6 vertèbres lombaires est montrée ici.",
+  "acc4": "Les limites des pays sur la règle suivent les manuels de référence (USDA IMPS 400, DLG, AMA, INAPORC/CIV, AHDB). Les vraies boucheries décalent souvent la coupe d’une côte et les noms varient selon les régions : en cas de doute, montrez l’image à votre boucher.",
+  "sources": "Sources",
+  "scans": "Scans",
+  "s_steak": "UNL Porcine Myology",
+  "s_usda": "norme porcine USDA IMPS Series 400",
+  "s_rank": "tendreté des muscles porcins (Wheeler 2000, Seong 2009, UNL)",
+  "s_ama": "base AMA des morceaux de porc d’Autriche et d’Allemagne",
+  "s_dlg": "règles de découpe DLG pour l’Allemagne",
+  "s_at": "morceaux de porc AMA pour l’Autriche",
+  "s_fr": "découpe française du porc INAPORC / CIV",
+  "s_uk": "guide de découpe du porc AHDB",
+  "s_es": "morceaux espagnols du porc INTERPORC",
+  "s_gr": "guides grecs de boucherie porcine",
+  "s_scans": "RISD Nature Lab (crâne de sanglier, vertèbre lombaire), julianmalik (mâchoire de sanglier), portlandmuseum (humérus et bassin de porc), Visible Heart Laboratories (cœur de porc), tyork22 (cerveau de porc), Piotr Osypiński (buffle d’eau), msorrel, ebauer4 et khiggins (vertèbres et talus de cerf), tous sous licence {{CCBY}} et remodelés. Fémur : Smithsonian, CC0.",
+  "s_all": "Tous les liens"
+ },
+ "ui": {
+  "err3d": "La bibliothèque 3D ne s’est pas chargée. Vérifiez la connexion et rechargez la page.",
+  "errgl": "Les graphismes 3D sont désactivés dans ce navigateur, le porc ne peut donc pas être dessiné.",
+  "nocut": "pas de morceau à part",
+  "rib": "Côte {0}",
+  "lumbar": "Vertèbre lombaire {0}",
+  "cm": "cm",
+  "off": "<b>Sans l’os</b>, ce n’est plus une seule côte. La noix supérieure est la longe désossée et le petit rond en dessous est le filet mignon.",
+  "disc": "<b>Entre deux vertèbres.</b> Les anneaux pâles sont le disque.",
+  "short": "L’aile de la vertèbre est courte ici, l’os en T est donc petit.",
+  "yours1": "<b>Côté échine (épaule) :</b> les côtes 1 à 5 portent une calotte épaisse, le muscle complexus et un fort persillage — des côtes juteuses qui supportent feu vif ou braisage.",
+  "yours2": "<b>Milieu du carré de côtes :</b> les côtes 6 à 14 donnent les côtes classiques à os courbé, avec une noix bien nette et une bande régulière de lard blanc.",
+  "yours3": "<b>Côté filet (lombaires) :</b> derrière la côte 14 apparaît la vertèbre en T avec le filet mignon niché dessous — cuisez doucement à 62–63 °C.",
+  "where": "Où",
+  "job": "Son rôle",
+  "plate": "Dans l’assiette",
+  "cook": "Cuisson",
+  "also": "Aussi appelé {0}.",
+  "slice_us": "Cette tranche aux États-Unis : {0}",
+  "in_us": "Aux États-Unis : {0}",
+  "butcher": "Chez le boucher français : {0}",
+  "butcher_from": "Chez le boucher français : {0}, morceau : {1}",
+  "part": "Pas de nom propre en France, fait partie du morceau {0}",
+  "noname": "Pas de nom établi chez le boucher français",
+  "europe": "En Europe",
+  "other": "Dans d’autres pays",
+  "here": "Cette tranche s’appelle {0}.",
+  "and": " et ",
+  "here_alt": "{0} si on laisse l’os et le filet mignon",
+  "tender": "Tendreté",
+  "unranked": "Ce morceau ne faisait pas partie du classement de tendreté des 11 muscles.",
+  "rank": "rang {0} sur {1}",
+  "tied": "ex æquo au rang {0} sur {1}",
+  "most": "Le plus tendre",
+  "tough": "Le plus dur",
+  "tick": "Chaque trait représente un muscle de porc classé selon la force de cisaillement Warner-Bratzler après cuisson (carotte de 1,27 cm). Les jeunes porcs de 6 mois ont un collagène plus tendre que le bœuf, d’où des valeurs globalement plus basses."
+ },
+ "in": {
+  "us": "{0} aux États-Unis",
+  "de": "{0} en Allemagne",
+  "at": "{0} en Autriche",
+  "fr": "{0} en France",
+  "uk": "{0} en Grande-Bretagne",
+  "gr": "{0} en Grèce"
+ },
+ "lands": {
+  "us": "États-Unis",
+  "de": "Allemagne",
+  "at": "Autriche",
+  "fr": "France",
+  "it": "Italie",
+  "es": "Espagne",
+  "gr": "Grèce",
+  "uk": "Gr.-Bretagne"
+ },
+ "tok": {
+  "bone": "avec os",
+  "sliced": "en tranches",
+  "some": "dans certaines régions"
+ },
+ "groups": [
+  "Longe et côtes",
+  "Épaule et échine",
+  "Poitrine et lard",
+  "Jambon (cuisse)",
+  "Tête, jarret, pieds et queue"
+ ],
+ "degroups": [
+  "Dos et échine",
+  "Jambon (cuisse)",
+  "Épaule",
+  "Poitrine et côtes",
+  "Tête, jarret et queue"
+ ],
+ "face": {
+  "long": [
+   "Noix de côte",
+   "Un long muscle pâle du cou à la hanche. Doux, à grain fin et maigre — retirez-le du feu à 62–63 °C."
+  ],
+  "spin": [
+   "Calotte",
+   "Plus sombre et plus persillée que la noix. Épaisse côté épaule, elle s’amincit puis disparaît avant la dernière côte."
+  ],
+  "comp": [
+   "Complexus",
+   "Un muscle releveur du cou qui se prolonge dans les côtes d’échine (côtes 1 à 5). Sa présence promet une côte plus juteuse."
+  ],
+  "mult": [
+   "Multifidus",
+   "Une étroite bande de fibres courtes plaquée contre l’apophyse épineuse de chaque vertèbre."
+  ],
+  "ilio": [
+   "Muscle du bord",
+   "Un petit ovale au bord externe de la noix reliant les côtes entre elles."
+  ],
+  "psoas": [
+   "Filet mignon",
+   "Suspendu sous la colonne lombaire, il ne travaille presque pas. Le morceau le plus tendre du porc, qui s’épaissit vers la hanche."
+  ],
+  "glut": [
+   "Pointe de filet",
+   "Le principal muscle de la hanche recouvre la longe aux dernières vertèbres lombaires — c’est là que commence le quasi."
+  ]
+ },
+ "organs": {
+  "lungs": [
+   "Poumons",
+   "Six lobes (quatre à droite, deux à gauche) avec une bronche trachéale distincte en haut à droite. Cuisinés dans le Beuschel autrichien et le soffritto italien ; interdits à la vente alimentaire aux États-Unis."
+  ],
+  "heart": [
+   "Cœur",
+   "Remarquablement proche du cœur humain par sa taille et son organisation. Maigre, dense et apprécié braisé ou farci."
+  ],
+  "windpipe": [
+   "Trachée",
+   "Environ 34 anneaux de cartilage rigides la maintiennent ouverte ; une branche latérale alimente directement le lobe supérieur droit."
+  ],
+  "gullet": [
+   "Œsophage",
+   "Achemine les aliments directement de la bouche à l’estomac — contrairement aux bovins, le porc ne rumine pas."
+  ],
+  "tongue": [
+   "Langue",
+   "Longue et souple pour fouiller et goûter. Pochée, pelée et servie froide en tranches ou en gelée."
+  ],
+  "diaphragm": [
+   "Diaphragme",
+   "La paroi respiratoire séparant le thorax de l’abdomen. Son bord musculaire tendre donne le Kronfleisch ou hampe."
+  ],
+  "stomach": [
+   "Estomac",
+   "Une seule poche simple — pas quatre comme chez la vache — surmontée d’un petit cul-de-sac (diverticule). Farci en Allemagne pour le Pfälzer Saumagen."
+  ],
+  "smallint": [
+   "Intestin grêle",
+   "Environ 15 à 18 mètres chez un porc charcutier, raccourci ici. Le boyau naturel classique pour la saucisse à rôtir."
+  ],
+  "largeint": [
+   "Gros intestin",
+   "Enroulé en une étonnante hélice conique du côté gauche du ventre, flanqué du cæcum bosselé."
+  ],
+  "liver": [
+   "Foie",
+   "Profondément découpé en quatre grands lobes au dessin finement lobulé. La base du pâté de foie français et de la Leberwurst allemande."
+  ],
+  "gall": [
+   "Vésicule biliaire",
+   "Nichée entre les lobes droit et central du foie, elle stocke la bile qui digère les graisses."
+  ],
+  "spleen": [
+   "Rate",
+   "Une longue bande étroite en forme de langue qui épouse le côté gauche de l’estomac."
+  ],
+  "kidneys": [
+   "Rognons",
+   "Lisses et en forme de haricot, contrairement aux rognons à 20 lobes du bœuf. Sautés vivement en tranches ou mijotés."
+  ],
+  "bladder": [
+   "Vessie",
+   "Recueille l’urine des deux reins. Nettoyée, elle sert traditionnellement d’enveloppe d’affinage au culatello italien."
+  ],
+  "womb": [
+   "Utérus",
+   "Deux cornes remarquablement longues et enroulées, conçues pour porter des portées de dix porcelets ou plus."
+  ],
+  "brain": [
+   "Cerveau et moelle épinière",
+   "Riche et délicat ; cuisiné par tradition en Autriche en Hirn mit Ei (cervelle aux œufs) et dans le Sud américain en œufs brouillés."
+  ],
+  "arteries": [
+   "Artères",
+   "Emportent le sang oxygéné loin du cœur."
+  ],
+  "veins": [
+   "Veines",
+   "Ramènent le sang vers le cœur."
+  ],
+  "mammary": [
+   "Glandes mammaires",
+   "Deux rangées parallèles de 12 à 16 tétines courant le long du ventre, de la poitrine à l’aine."
+  ]
+ },
+ "cuts": {
+  "blade-chop": [
+   "L’avant de la longe de porc, côtes 3 à 5, juste derrière l’omoplate.",
+   "Maintient l’avant de la colonne et aide à porter un cou court et musclé.",
+   "Plusieurs muscles sombres et pâles entrelacés de persillage, souvent accompagnés d’un arc d’os d’omoplate.",
+   "Saisissez à feu vif ou braisez doucement. Son persillage la garde bien plus juteuse qu’une côte première."
+  ],
+  "rib-chop": [
+   "Le long du haut du dos, côtes 6 à 14, épousant la courbure de la cage thoracique.",
+   "Stabilise la colonne quand le porc marche et fouille le sol, sans fournir de gros efforts.",
+   "Une noix rose pâle bien nette bordée d’une côte courbée et coiffée d’une bande régulière de bardière blanche.",
+   "À la poêle bien chaude ou rôti entier en carré de porc. Retirez à 62–63 °C pour préserver le moelleux."
+  ],
+  "loin-chop": [
+   "Le dos lombaire derrière la dernière côte (L1 à L4), scié à travers une vertèbre en T.",
+   "L’os est une demi-vertèbre lombaire : la longe repose sur son aile latérale et le filet mignon pend dessous.",
+   "Le T-bone du porc : un ovale pâle de longe d’un côté de l’os et un tendre médaillon de filet mignon de l’autre.",
+   "Vif et rapide, puis laissez reposer. Gardez le petit côté filet mignon à l’écart de la chaleur la plus forte."
+  ],
+  "sirloin-chop": [
+   "L’arrière de la longe, là où le bas du dos rejoint l’os de la hanche (de L5 au sacrum).",
+   "Relie la colonne aux pattes arrière et amorce la poussée de la hanche.",
+   "Un large mélange de longe, de filet mignon et de viande de hanche plus sombre autour d’un coin d’os iliaque.",
+   "Grillez rapidement ou braisez doucement entier en rôti."
+  ],
+  "tenderloin": [
+   "Caché à l’intérieur du corps sous la colonne lombaire, invisible de l’extérieur.",
+   "Ramène la patte arrière vers l’avant presque sans effort. C’est le muscle le plus tendre du porc.",
+   "Un cylindre étroit et soyeux de viande pâle, presque sans gras ni nerf.",
+   "Saisissez vivement et rôtissez vite jusqu’à 62 °C. Ne le confondez pas avec le rôti dans le filet (la longe), bien plus gros."
+  ],
+  "baby-back-ribs": [
+   "La partie supérieure courbée des côtes 5 à 14, dégagée lorsqu’on lève la longe désossée.",
+   "De fines couches de muscle entre les côtes animent la cage thoracique à chaque respiration.",
+   "Des os courts et arqués garnis de tendres bandes de longe entre les côtes.",
+   "Cuisez lentement à basse température au fumoir ou au four jusqu’à ce que la viande se détache net de l’os."
+  ],
+  "country-ribs": [
+   "Fendues dans la longueur du bout charnu de l’échine et du haut de l’épaule — ce ne sont pas de vraies côtes.",
+   "Réunit le cou, la colonne et l’omoplate en un bloc richement persillé.",
+   "D’épaisses bandes charnues striées de gras, contenant parfois un bout de cartilage d’omoplate.",
+   "Rôtissez lentement, braisez en sauce ou fumez doucement à basse température."
+  ],
+  "boston-butt": [
+   "Le haut de l’épaule et l’échine au-dessus de l’omoplate, du crâne jusqu’à la deuxième côte.",
+   "Soutient la tête lourde quand l’animal fouille et suspend la cage thoracique entre les pattes avant.",
+   "Des muscles clairs et sombres richement persillés, traversés de collagène et de veines de gras.",
+   "Le roi du pulled pork, des carnitas et de la coppa sèche. Cuisez longuement à feu doux jusqu’à l’effilochage."
+  ],
+  "picnic": [
+   "La moitié inférieure de l’épaule avant, entourant l’humérus jusqu’au coude.",
+   "Porte le poids avant du porc et déplie le coude à chaque pas.",
+   "Des muscles plus sombres et plus fermes revêtus d’une épaisse couenne et de gras à l’extérieur.",
+   "Rôtissez entier avec la couenne pour un pernil croustillant, fumez pour le pulled pork ou hachez pour la saucisse."
+  ],
+  "spareribs": [
+   "Le bas de la cage thoracique et le sternum, levés proprement sur la face interne de la poitrine.",
+   "Encadre le thorax et suit la respiration. En parant le cartilage du sternum, on obtient les travers façon St. Louis.",
+   "Des os plus longs, plus plats et plus gras que les baby backs, riches en saveur porcine.",
+   "Fumez ou enfournez à basse température pendant 4 à 6 heures jusqu’à tendreté."
+  ],
+  "pork-belly": [
+   "Le dessous désossé du tronc, de l’arrière de l’épaule jusqu’à la cuisse.",
+   "Quatre fines couches croisées de muscles abdominaux portent le poids des viscères.",
+   "Des strates alternées de maigre savoureux et de gras blanc crémeux sous une couenne épaisse.",
+   "Salez et fumez pour le bacon ou le lard, braisez au soja et aux épices, ou rôtissez lentement puis saisissez fort pour une couenne soufflée."
+  ],
+  "fatback": [
+   "L’épaisse nappe de gras blanc pur posée directement sur la longe et les côtes sous la peau.",
+   "Isole le porc et stocke l’énergie en trois couches distinctes de tissu conjonctif.",
+   "Un gras ferme, blanc neige, totalement dépourvu de fibres musculaires.",
+   "Faites-le fondre en saindoux pur, émulsionnez-le en charcuterie ou affinez-le aux herbes comme le lardo italien."
+  ],
+  "ham-inside": [
+   "La grande face interne de la cuisse, tournée vers l’axe du corps.",
+   "Propulse le porc vers l’avant et rapproche les pattes arrière.",
+   "Un bloc large, maigre et au grain régulier, presque sans gras interne.",
+   "Le morceau classique pour les escalopes fines, les rôtis maigres et le jambon blanc."
+  ],
+  "ham-outside": [
+   "Balaie la face externe de la cuisse, de la croupe jusqu’au genou.",
+   "Le plus grand muscle isolé de la patte arrière ; il donne la puissance à chaque poussée.",
+   "Une viande ferme, un peu plus sombre, couverte d’une couche lisse de gras externe et de couenne.",
+   "Salez entier dans un jambon à l’os, braisez lentement en cocotte ou détaillez pour un sauté."
+  ],
+  "ham-eye": [
+   "Le bord arrière arrondi de la cuisse, juste sous la queue.",
+   "Plie le genou et tire la patte vers l’arrière.",
+   "Un cylindre lisse et maigre, étonnamment tendre chez les jeunes porcs charcutiers.",
+   "Rôtissez rosé et tranchez finement, ou laissez-le dans un jambon entier salé."
+  ],
+  "ham-knuckle": [
+   "Enveloppe l’avant du fémur juste au-dessus de la rotule.",
+   "Tend le genou et soutient le poids en position debout.",
+   "Un faisceau compact et tendre de quatre muscles nets autour du fémur.",
+   "Le morceau le plus tendre du jambon : parfait pour les escalopes, les médaillons et les rôtis rapides."
+  ],
+  "ham-hock": [
+   "Le bas musclé des pattes, au-dessus de la cheville à l’arrière et du poignet à l’avant.",
+   "Actionne les pieds à quatre doigts par de denses faisceaux de tendons.",
+   "Une viande sombre et riche gainée d’une peau gorgée de collagène autour d’os robustes.",
+   "Pochez demi-sel pour la choucroute et l’Eisbein, ou rôtissez lentement puis faites croustiller la couenne façon Schweinshaxe bavaroise."
+  ],
+  "trotters": [
+   "Les pieds à quatre doigts situés sous les articulations du poignet et de la cheville.",
+   "Deux sabots principaux portent le poids et deux ergots plus petits se tiennent derrière.",
+   "Presque uniquement peau, tendons, cartilage et os — la source naturelle la plus riche en gélatine.",
+   "Laissez frémir des heures pour un bouillon soyeux de ramen tonkotsu, un fromage de tête ou des pieds braisés."
+  ],
+  "cheek": [
+   "Le muscle compact de la mâchoire de chaque côté de la tête du porc.",
+   "Travaille dur toute la journée à mâcher et fouiller.",
+   "De petits coussins sombres et très persillés, riches en fin tissu conjonctif.",
+   "Braisez doucement au cidre, à la bière ou au vin rouge jusqu’à ce qu’une cuillère les traverse."
+  ],
+  "jowl": [
+   "L’épais coussin gras sous la joue et la gorge, le long de la mâchoire inférieure.",
+   "Protège la mâchoire et la gorge quand le porc fouille la terre.",
+   "Un gras blanc dense, ferme et soyeux parcouru de rubans de maigre savoureux.",
+   "Affinez à sec au poivre noir pour un guanciale romain, ou fumez façon gorge fumée."
+  ],
+  "tail": [
+   "La queue en tire-bouchon d’environ 20 petites vertèbres derrière la croupe.",
+   "Chasse les mouches et traduit l’humeur.",
+   "Peau prête à croustiller, riche gras sous-cutané et petits anneaux de viande tendre autour de l’os.",
+   "Braisez jusqu’à ce qu’elle soit fondante et laquée, fumez pour les haricots ou terminez-la croustillante sur le gril."
+  ]
+ },
+ "eu": {
+  "blade-chop": "Les États-Unis coupent l’épaule après la côte 2, laissant les côtes 3 et 4 sur la longe comme blade chops. La France, l’Allemagne, l’Autriche et la Grande-Bretagne coupent après la côte 4 : ces tranches persillées restent donc dans l’échine.",
+  "rib-chop": "L’Allemagne et l’Autriche partagent le dos à la dernière côte entre Stielkotelett (côtes) et Lendenkotelett (lombaires). La Grande-Bretagne appelle simplement loin toute la longueur de la côte 5 à L5.",
+  "loin-chop": "En France, les bouchers appellent cette longe externe « filet » et réservent « filet mignon » au psoas caché dessous. En Allemagne, le nom régional Lummer désigne ce même tronçon lombaire.",
+  "sirloin-chop": "Un classique conflit de frontières : les bouchers américains laissent la hanche à l’arrière de la longe en sirloin chops, tandis que l’Allemagne (Hüfte), l’Autriche (Schlussbraten) et la Grande-Bretagne (chump) la détachent avec le jambon.",
+  "tenderloin": "Le même muscle interne tendre partout. En France, c’est le filet mignon — à ne jamais confondre avec le simple « filet » (la longe). En Grèce, on l’appelle psaronefri.",
+  "baby-back-ribs": "Moins fréquents sur les étals allemands traditionnels, car les os restent d’ordinaire sur le Stielkotelett. Demandez des travers de dos, des Kotelettrippchen ou des Loin Ribs.",
+  "country-ribs": "Ce ne sont pas de vraies côtes, mais des bandes taillées dans le bout charnu de l’échine et du haut de l’épaule. Le morceau allemand le plus proche à l’étal est la Dicke Rippe.",
+  "boston-butt": "Deux pièges célèbres : le « Boston butt » américain est le haut de l’épaule et l’échine, pas l’arrière — nommé d’après les tonneaux de salaison coloniaux. Et le « spare rib » britannique traditionnel désigne cette échine, pas les travers de poitrine.",
+  "picnic": "Les bouchers européens séparent nettement le quartier avant en échine (Nacken) et épaule (Schulter/Bug), plutôt que par la coupe horizontale américaine Boston butt / picnic.",
+  "spareribs": "Levés directement sur la face interne de la poitrine. En Grande-Bretagne, « spare rib » désignant autrefois l’échine, les magasins les nomment désormais belly ribs ou American spare ribs.",
+  "pork-belly": "La poitrine fraîche devient bacon américain, pancetta italienne, panceta espagnole et Wammerl bavarois croustillant.",
+  "fatback": "Lard dorsal pur en trois couches, vendu frais en Allemagne comme grüner Speck ou affiné au romarin dans le marbre pour le lardo italien.",
+  "ham-inside": "Le morceau de choix pour les escalopes dans le Schinken allemand et le Schlögel autrichien ; en France, c’est la noix.",
+  "ham-outside": "En Allemagne et en Autriche, ce muscle externe de la cuisse se vend souvent attaché à la noix pâtissière voisine (Rolle) pour les rôtis et le jambon.",
+  "ham-eye": "Le muscle cylindrique net à l’arrière du jambon (noix pâtissière), d’ordinaire laissé entier dans un jambon salé.",
+  "ham-knuckle": "L’avant arrondi à quatre muscles de la cuisse (pointe) — appelé thick flank en Grande-Bretagne bien qu’il appartienne au jambon et non au flanc.",
+  "ham-hock": "Un seul morceau, deux classiques allemands : le nord le sale et le poche pâle en Eisbein ; la Bavière et l’Autriche le rôtissent frais avec une couenne soufflée en Schweinshaxe ou Stelze.",
+  "trotters": "Les mêmes pieds à quatre doigts partout, prisés dès qu’il s’agit de bouillons gélatineux ou de fromage de tête.",
+  "cheek": "Le muscle maigre et riche en collagène de la mâchoire — bien distinct de la gorge grasse située juste dessous.",
+  "jowl": "En Italie, ce coussin gras de la gorge sèche en guanciale ; dans le nord de l’Allemagne, il entre dans la Leberwurst et les potées hivernales au chou frisé.",
+  "tail": "Le même morceau partout, riche en couenne et en collagène."
+ },
+ "decuts": {
+  "de-nacken": {
+   "w": "De la tête à la 4e côte, coupé net entre la 4e et la 5e côte selon les règles DLG.",
+   "l": "Des muscles clairs et sombres fortement persillés, parcourus de veines de gras.",
+   "c": "Le grand classique allemand du barbecue (Nackensteak), entier en rôti (Kammbraten) ou en pulled pork.",
+   "x": "L’Allemagne, l’Autriche, la France et la Grande-Bretagne séparent l’échine après la 4e côte. Les États-Unis coupent après la 2e et la réunissent au haut de l’épaule en Boston butt."
+  },
+  "de-stielkotelett": {
+   "w": "Le long carré de côtes, de la 5e à la dernière côte (14e côte), avec la côte courbée laissée en place.",
+   "c": "Poêlé ou grillé en côtes, ou rôti entier sur l’os en Kasseler ou Krustenbraten.",
+   "x": "Commence dès la 5e côte selon la règle DLG, alors que la côte de porc américaine centrale débute une côte plus loin."
+  },
+  "de-lendenkotelett": {
+   "w": "Le dos lombaire derrière la dernière côte (L1 à L5), au-dessus du filet mignon.",
+   "c": "Saisi vif et court sur l’os (avec un morceau de filet mignon dessous) ou désossé en Lummerbraten.",
+   "x": "Passez sur « Avec os » et le filet mignon apparaît sous l’os en T, comme un mini T-bone de bœuf."
+  },
+  "de-huefte": {
+   "c": "Rôtissez-la rosée ou détaillez-la en steaks et médaillons tendres.",
+   "x": "En Allemagne, la Hüfte appartient au jambon (Schinken), pas à la longe. Les bouchers américains la laissent à l’arrière de la longe en sirloin."
+  },
+  "de-oberschale": {
+   "c": "Premier choix pour les escalopes panées (Schweineschnitzel), les paupiettes (Rouladen) et les rôtis maigres."
+  },
+  "de-unterschale": {
+   "w": "La face externe et arrière du jambon.",
+   "c": "Rôti braisé, jambon salé ou cubes à mijoter.",
+   "x": "Souvent vendue avec la Rolle (noix pâtissière) encore attachée."
+  },
+  "de-nuss": {
+   "c": "Escalopes tendres, médaillons et rôtis maigres du dimanche."
+  },
+  "de-schulter": {
+   "w": "Toute l’épaule avant avec omoplate et humérus, séparée de l’échine.",
+   "c": "Classique Schäufele, Krustenbraten, goulasch et saucisses bratwurst.",
+   "x": "L’Allemagne sépare toute l’épaule (Schulter/Bug) verticalement de l’échine, au lieu du partage horizontal américain Boston butt / picnic."
+  },
+  "de-dicke-rippe": {
+   "w": "L’épais train de côtes avant et la poitrine glissés sous l’épaule (côtes 1 à 5).",
+   "l": "De généreuses couches de viande juteuse et de gras sur les premières côtes.",
+   "c": "Classique rôti de porc lent, braisé à la bière brune ou fumé.",
+   "x": "Un morceau typiquement allemand sans jumeau exact aux États-Unis — le plus proche des country-style ribs et de l’avant de la poitrine."
+  },
+  "de-bauch": {
+   "c": "Krustenbraten à couenne croustillante, poitrine braisée, lard fumé ou tranches à griller."
+  }
+ }
+}
